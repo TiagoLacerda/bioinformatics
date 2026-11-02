@@ -48,3 +48,7 @@ latex.out/
 
 # Overleaf metadata files (if syncing)
 .overleaf/
+
+*.bbl
+*.bcf
+*.xml
