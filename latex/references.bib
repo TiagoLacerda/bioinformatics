@@ -1,0 +1,228 @@
+@inproceedings{10.1007/978-3-319-43681-4_11,
+  author    = {El-Kebir, Mohammed
+               and Raphael, Benjamin J.
+               and Shamir, Ron
+               and Sharan, Roded
+               and Zaccaria, Simone
+               and Zehavi, Meirav
+               and Zeira, Ron},
+  editor    = {Frith, Martin 
+               and Storm Pedersen, Christian N{\o}rgaard},
+  title     = {Copy-Number Evolution Problems: Complexity and Algorithms},
+  booktitle = {Algorithms in Bioinformatics},
+  year      = {2016},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  pages     = {137--149},
+  abstract  = {Cancer is an evolutionary process characterized by the accumulation of somatic mutations in a population of cells that form a tumor. One frequent type of mutations are copy number aberrations, which alter the number of copies of genomic regions. The number of copies of each position along a chromosome constitutes the chromosome's copy-number profile. Understanding how such profiles evolve in cancer can assist in both diagnosis and prognosis. We model the evolution of a tumor by segmental deletions and amplifications, and gauge distance from profile {\$}{\$}{\backslash}mathbf {\{}a{\}}{\$}{\$}to {\$}{\$}{\backslash}mathbf {\{}b{\}}{\$}{\$}by the minimum number of events needed to transform {\$}{\$}{\backslash}mathbf {\{}a{\}}{\$}{\$}into {\$}{\$}{\backslash}mathbf {\{}b{\}}{\$}{\$}. Given two profiles, our first problem aims to find a parental profile that minimizes the sum of distances to its children. Given k profiles, the second, more general problem, seeks a phylogenetic tree, whose k leaves are labeled by the k given profiles and whose internal vertices are labeled by ancestral profiles such that the sum of edge distances is minimum. For the former problem we give a pseudo-polynomial dynamic programming algorithm that is linear in the profile length, and an integer linear program formulation. For the latter problem we show it is NP-hard and give an integer linear program formulation. We assess the efficiency and quality of our algorithms on simulated instances.},
+  isbn      = {978-3-319-43681-4}
+}
+
+@article{Jiao2014,
+  author   = {Jiao, Wei
+              and Vembu, Shankar
+              and Deshwar, Amit G.
+              and Stein, Lincoln
+              and Morris, Quaid},
+  title    = {Inferring clonal evolution of tumors from single nucleotide somatic mutations},
+  journal  = {BMC Bioinformatics},
+  year     = {2014},
+  month    = {Feb},
+  day      = {01},
+  volume   = {15},
+  number   = {1},
+  pages    = {35},
+  abstract = {High-throughput sequencing allows the detection and quantification of frequencies of somatic single nucleotide variants (SNV) in heterogeneous tumor cell populations. In some cases, the evolutionary history and population frequency of the subclonal lineages of tumor cells present in the sample can be reconstructed from these SNV frequency measurements. But automated methods to do this reconstruction are not available and the conditions under which reconstruction is possible have not been described.},
+  issn     = {1471-2105},
+  doi      = {10.1186/1471-2105-15-35},
+  url      = {https://doi.org/10.1186/1471-2105-15-35}
+}
+
+@article{10.1093/bioinformatics/btv003,
+  author   = {Malikic, Salem and McPherson, Andrew W. and Donmez, Nilgun and Sahinalp, Cenk S.},
+  title    = {Clonality inference in multiple tumor samples using phylogeny},
+  journal  = {Bioinformatics},
+  volume   = {31},
+  number   = {9},
+  pages    = {1349-1356},
+  year     = {2015},
+  month    = {05},
+  abstract = {Motivation: Intra-tumor heterogeneity presents itself through the evolution of subclones during cancer progression. Although recent research suggests that this heterogeneity has clinical implications, in silico determination of the clonal subpopulations remains a challenge.Results: We address this problem through a novel combinatorial method, named clonality inference in tumors using phylogeny (CITUP), that infers clonal populations and their frequencies while satisfying phylogenetic constraints and is able to exploit data from multiple samples. Using simulated datasets and deep sequencing data from two cancer studies, we show that CITUP predicts clonal frequencies and the underlying phylogeny with high accuracy.Availability and implementation: CITUP is freely available at: http://sourceforge.net/projects/citup/.Contact:  cenk@sfu.caSupplementary information:  Supplementary data are available at Bioinformatics online.},
+  issn     = {1367-4803},
+  doi      = {10.1093/bioinformatics/btv003},
+  url      = {https://doi.org/10.1093/bioinformatics/btv003},
+  eprint   = {https://academic.oup.com/bioinformatics/article-pdf/31/9/1349/50306467/bioinformatics_31_9_1349.pdf}
+}
+
+@article{10.1093/bioinformatics/btv261,
+  author   = {El-Kebir, Mohammed and Oesper, Layla and Acheson-Field, Hannah and Raphael, Benjamin J.},
+  title    = {Reconstruction of clonal trees and tumor composition from multi-sample sequencing data},
+  journal  = {Bioinformatics},
+  volume   = {31},
+  number   = {12},
+  pages    = {i62-i70},
+  year     = {2015},
+  month    = {06},
+  abstract = {Motivation: DNA sequencing of multiple samples from the same tumor provides data to analyze the process of clonal evolution in the population of cells that give rise to a tumor.Results: We formalize the problem of reconstructing the clonal evolution of a tumor using single-nucleotide mutations as the variant allele frequency (VAF) factorization problem. We derive a combinatorial characterization of the solutions to this problem and show that the problem is NP-complete. We derive an integer linear programming solution to the VAF factorization problem in the case of error-free data and extend this solution to real data with a probabilistic model for errors. The resulting AncesTree algorithm is better able to identify ancestral relationships between individual mutations than existing approaches, particularly in ultra-deep sequencing data when high read counts for mutations yield high confidence VAFs.Availability and implementation: An implementation of AncesTree is available at: http://compbio.cs.brown.edu/software.Contact:  braphael@brown.eduSupplementary information:  Supplementary data are available at Bioinformatics online.},
+  issn     = {1367-4803},
+  doi      = {10.1093/bioinformatics/btv261},
+  url      = {https://doi.org/10.1093/bioinformatics/btv261},
+  eprint   = {https://academic.oup.com/bioinformatics/article-pdf/31/12/i62/49014148/bioinformatics_31_12_i62.pdf}
+}
+
+@article{Popic2015,
+  author   = {Popic, Victoria
+              and Salari, Raheleh
+              and Hajirasouliha, Iman
+              and Kashef-Haghighi, Dorna
+              and West, Robert B.
+              and Batzoglou, Serafim},
+  title    = {Fast and scalable inference of multi-sample cancer lineages},
+  journal  = {Genome Biology},
+  year     = {2015},
+  month    = {May},
+  day      = {06},
+  volume   = {16},
+  number   = {1},
+  pages    = {91},
+  abstract = {Somatic variants can be used as lineage markers for the phylogenetic reconstruction of cancer evolution. Since somatic phylogenetics is complicated by sample heterogeneity, novel specialized tree-building methods are required for cancer phylogeny reconstruction. We present LICHeE (Lineage Inference for Cancer Heterogeneity and Evolution), a novel method that automates the phylogenetic inference of cancer progression from multiple somatic samples. LICHeE uses variant allele frequencies of somatic single nucleotide variants obtained by deep sequencing to reconstruct multi-sample cell lineage trees and infer the subclonal composition of the samples. LICHeE is open source and available at http://viq854.github.io/lichee.},
+  issn     = {1465-6906},
+  doi      = {10.1186/s13059-015-0647-8},
+  url      = {https://doi.org/10.1186/s13059-015-0647-8}
+}
+
+@article{Yuan2015,
+  author   = {Yuan, Ke
+              and Sakoparnig, Thomas
+              and Markowetz, Florian
+              and Beerenwinkel, Niko},
+  title    = {BitPhylogeny: a probabilistic framework for reconstructing intra-tumor phylogenies},
+  journal  = {Genome Biology},
+  year     = {2015},
+  month    = {Feb},
+  day      = {13},
+  volume   = {16},
+  number   = {1},
+  pages    = {36},
+  abstract = {Cancer has long been understood as a somatic evolutionary process, but many details of tumor progression remain elusive. Here, we present BitPhylogeny, a probabilistic framework to reconstruct intra-tumor evolutionary pathways. Using a full Bayesian approach, we jointly estimate the number and composition of clones in the sample as well as the most likely tree connecting them. We validate our approach in the controlled setting of a simulation study and compare it against several competing methods. In two case studies, we demonstrate how BitPhylogeny reconstructs tumor phylogenies from methylation patterns in colon cancer and from single-cell exomes in myeloproliferative neoplasm.},
+  issn     = {1465-6906},
+  doi      = {10.1186/s13059-015-0592-6},
+  url      = {https://doi.org/10.1186/s13059-015-0592-6}
+}
+
+@article{10.1371/journal.pcbi.1003740,
+  doi       = {10.1371/journal.pcbi.1003740},
+  author    = {Chowdhury, Salim Akhter AND Shackney, Stanley E. AND Heselmeyer-Haddad, Kerstin AND Ried, Thomas AND Schäffer, Alejandro A. AND Schwartz, Russell},
+  journal   = {PLOS Computational Biology},
+  publisher = {Public Library of Science},
+  title     = {Algorithms to Model Single Gene, Single Chromosome, and Whole Genome Copy Number Changes Jointly in Tumor Phylogenetics},
+  year      = {2014},
+  month     = {07},
+  volume    = {10},
+  url       = {https://doi.org/10.1371/journal.pcbi.1003740},
+  pages     = {1-19},
+  abstract  = {We present methods to construct phylogenetic models of tumor progression at the cellular level that include copy number changes at the scale of single genes, entire chromosomes, and the whole genome. The methods are designed for data collected by fluorescence in situ hybridization (FISH), an experimental technique especially well suited to characterizing intratumor heterogeneity using counts of probes to genetic regions frequently gained or lost in tumor development. Here, we develop new provably optimal methods for computing an edit distance between the copy number states of two cells given evolution by copy number changes of single probes, all probes on a chromosome, or all probes in the genome. We then apply this theory to develop a practical heuristic algorithm, implemented in publicly available software, for inferring tumor phylogenies on data from potentially hundreds of single cells by this evolutionary model. We demonstrate and validate the methods on simulated data and published FISH data from cervical cancers and breast cancers. Our computational experiments show that the new model and algorithm lead to more parsimonious trees than prior methods for single-tumor phylogenetics and to improved performance on various classification tasks, such as distinguishing primary tumors from metastases obtained from the same patient population.},
+  number    = {7}
+}
+
+@inproceedings{10.1007/978-3-662-48221-6_8,
+  author    = {Zhou, Jun
+               and Lin, Yu
+               and Rajan, Vaibhav
+               and Hoskins, William
+               and Tang, Jijun},
+  editor    = {Pop, Mihai
+               and Touzet, H{\'e}l{\`e}ne},
+  title     = {Maximum Parsimony Analysis of Gene Copy Number Changes},
+  booktitle = {Algorithms in Bioinformatics},
+  year      = {2015},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {108--120},
+  abstract  = {Evolution of cancer cells are characterized by large scale and rapid changes in the chromosomal landscape. The fluorescence in situ hybridization (FISH) technique provides a way to measure the copy numbers of preselected genes in a group of cells and has been found to be a reliable source of data to model the evolution of tumor cells. Chowdhury et al. [1, 2] recently develop a theoreticallly sound and scalable model for tumor progression driven by gains and losses in cell count patterns obtained by FISH probes. Their model aims to find the Rectilinear Steiner Minimum Tree (RSMT) that describes progression of FISH cell count patterns over its branches in a parsimonious manner. This model is found to effectively model tumor evolution and is also useful in tumor classification. However the RSMT problem is NP--complete and efficient heuristics are necessary to obtain useful solutions, especially for large datasets. In this paper we design a new algorithm for the RSMT problem, based on Maximum Parsimony phylogeny inference. Experimental results from both simulated and real tumor data show that our approach outperforms previous heuristics for the RSMT problem, thus obtaining better models for tumor evolution.},
+  isbn      = {978-3-662-48221-6}
+}
+
+@article{10.1371/journal.pcbi.1003535,
+  doi       = {10.1371/journal.pcbi.1003535},
+  author    = {Schwarz, Roland F. AND Trinh, Anne AND Sipos, Botond AND Brenton, James D. AND Goldman, Nick AND Markowetz, Florian},
+  journal   = {PLOS Computational Biology},
+  publisher = {Public Library of Science},
+  title     = {Phylogenetic Quantification of Intra-tumour Heterogeneity},
+  year      = {2014},
+  month     = {04},
+  volume    = {10},
+  url       = {https://doi.org/10.1371/journal.pcbi.1003535},
+  pages     = {1-11},
+  abstract  = {Intra-tumour genetic heterogeneity is the result of ongoing evolutionary change within each cancer. The expansion of genetically distinct sub-clonal populations may explain the emergence of drug resistance, and if so, would have prognostic and predictive utility. However, methods for objectively quantifying tumour heterogeneity have been missing and are particularly difficult to establish in cancers where predominant copy number variation prevents accurate phylogenetic reconstruction owing to horizontal dependencies caused by long and cascading genomic rearrangements. To address these challenges, we present MEDICC, a method for phylogenetic reconstruction and heterogeneity quantification based on a Minimum Event Distance for Intra-tumour Copy-number Comparisons. Using a transducer-based pairwise comparison function, we determine optimal phasing of major and minor alleles, as well as evolutionary distances between samples, and are able to reconstruct ancestral genomes. Rigorous simulations and an extensive clinical study show the power of our method, which outperforms state-of-the-art competitors in reconstruction accuracy, and additionally allows unbiased numerical quantification of tumour heterogeneity. Accurate quantification and evolutionary inference are essential to understand the functional consequences of tumour heterogeneity. The MEDICC algorithms are independent of the experimental techniques used and are applicable to both next-generation sequencing and array CGH data.},
+  number    = {4}
+}
+
+@article{zeira2017linear,
+  author  = {Zeira, R. and Zehavi, M. and Shamir, R.},
+  title   = {A Linear-Time Algorithm for the Copy Number Transformation Problem},
+  journal = {Journal of Computational Biology},
+  year    = {2017},
+  volume  = {24},
+  number  = {12},
+  pages   = {1179--1194},
+  doi     = {10.1089/cmb.2017.0060}
+}
+
+@article{Ciriello2013,
+  author   = {Ciriello, Giovanni
+              and Miller, Martin L.
+              and Aksoy, B{\"u}lent Arman
+              and Senbabaoglu, Yasin
+              and Schultz, Nikolaus
+              and Sander, Chris},
+  title    = {Emerging landscape of oncogenic signatures across human cancers},
+  journal  = {Nature Genetics},
+  year     = {2013},
+  month    = {Oct},
+  day      = {01},
+  volume   = {45},
+  number   = {10},
+  pages    = {1127-1133},
+  abstract = {Chris Sander and colleagues have extracted significant functional events from 12 tumor types. Tumors can be classified as being driven largely by either mutation or copy number changes, and, within this division, subclasses of cross-tissue patterns of events are discerned that suggest sets of combinatorial therapies.},
+  issn     = {1546-1718},
+  doi      = {10.1038/ng.2762},
+  url      = {https://doi.org/10.1038/ng.2762}
+}
+
+@article{Fisher2013,
+  author   = {Fisher, R.
+              and Pusztai, L.
+              and Swanton, C.},
+  title    = {Cancer heterogeneity: implications for targeted therapeutics},
+  journal  = {British Journal of Cancer},
+  year     = {2013},
+  month    = {Feb},
+  day      = {01},
+  volume   = {108},
+  number   = {3},
+  pages    = {479-485},
+  abstract = {Developments in genomic techniques have provided insight into the remarkable genetic complexity of malignant tumours. There is increasing evidence that solid tumours may comprise of subpopulations of cells with distinct genomic alterations within the same tumour, a phenomenon termed intra-tumour heterogeneity. Intra-tumour heterogeneity is likely to have implications for cancer therapeutics and biomarker discovery, particularly in the era of targeted treatment, and evidence for a relationship between intra-tumoural heterogeneity and clinical outcome is emerging. Our understanding of the processes that exacerbate intra-tumoural heterogeneity, both iatrogenic and tumour specific, is likely to increase with the development and more widespread implementation of advanced sequencing technologies, and adaptation of clinical trial design to include comprehensive tissue collection protocols. The current evidence for intra-tumour heterogeneity and its relevance to cancer therapeutics will be presented in this mini-review.},
+  issn     = {1532-1827},
+  doi      = {10.1038/bjc.2012.581},
+  url      = {https://doi.org/10.1038/bjc.2012.581}
+}
+
+@article{cordonnier,
+  abstract      = {During cancer progression, malignant cells accumulate somatic mutations that can lead to genetic aberrations. In particular, evolutionary events akin to segmental duplications or deletions can alter the copy-number profile (CNP) of a set of genes in a genome. Our aim is to compute the evolutionary distance between two cells for which only CNPs are known. This asks for the minimum number of segmental amplifications and deletions to turn one CNP into another. This was recently formalized into a model where each event is assumed to alter a copy-number by 1 or −1, even though these events can affect large portions of a chromosome.},
+  author        = {Cordonnier, Garance and Lafond, Manuel},
+  date          = {2020/04/16},
+  date-added    = {2026-10-07 21:02:46 -0300},
+  date-modified = {2026-10-07 21:02:46 -0300},
+  doi           = {10.1186/s12864-020-6611-3},
+  id            = {Cordonnier2020},
+  isbn          = {1471-2164},
+  journal       = {BMC Genomics},
+  number        = {2},
+  pages         = {198},
+  title         = {Comparing copy-number profiles under multi-copy amplifications and deletions},
+  url           = {https://doi.org/10.1186/s12864-020-6611-3},
+  volume        = {21},
+  year          = {2020},
+  bdsk-url-1    = {https://doi.org/10.1186/s12864-020-6611-3}
+}

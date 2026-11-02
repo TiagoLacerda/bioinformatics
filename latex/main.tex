@@ -1,0 +1,401 @@
+\documentclass{beamer}
+
+\usepackage{amsmath}
+\usepackage[portuguese]{babel} 
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{references.bib}
+\usepackage{graphicx}
+
+
+% \usefonttheme[onlymath]{serif}
+\usefonttheme{serif}
+\definecolor{primary}{HTML}{E12885}
+
+\setbeamercolor{structure}{fg=primary}
+
+% \setbeamercolor{bibliography entry author}{fg=black}
+% \setbeamercolor{bibliography entry title}{fg=bla`ck}
+% \setbeamercolor{bibliography entry journal}{fg=black}
+% \setbeamercolor{bibliography entry note}{fg=black}
+
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}{}
+\setbeamertemplate{frametitle continuation}{}
+
+\title{Problemas em \textit{Copy-Number Profiles}}
+\author{Tiago Maia de Lacerda Brasil}
+\institute{PPGC - IC/UFF}
+\date{2026}
+
+\begin{document}
+
+% TODO: 
+% TODO: Keywords (CNP, CNT, etc)
+% TODO: String de busca (https://youtu.be/XFRmnjh7Ph0?t=1242)
+% TODO: Fontes de busca (https://youtu.be/XFRmnjh7Ph0?t=1311)
+%   - Provavelmente aqui o meu é o manual, onde vou inspecionando as referencias do artigo central. Ou snowballing, onde leio keywords abstract e conclusao, seed set é as referencias do artigo central
+
+% TODO: qual área, pra que importa (contribuição principal), timeline dos artigos, identificar artigo principal, ilustrar melhor NP-completude
+% TODO: Copy-Number Transformation Problem (evitar colisão da sigla CNTP)
+
+% Enquanto trabalhos anteriores arranjam uma coleção de genomas em uma filogenia, o trabalho estudado constroi a filogenia para as folhas informadas.
+
+
+\frame{\titlepage}
+
+\begin{frame}
+    \frametitle{Trabalho Central}
+
+    \fullcite{10.1007/978-3-319-43681-4_11}
+
+    \begin{itemize}
+        \item Filogenética Computacional
+        \item Estudo da evolução de células tumorais (câncer)
+        \item \textbf{\textit{Copy Number Triplet}}
+        \item \textbf{\textit{Copy Number Tree}}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{Jiao2014}
+
+    \begin{itemize}
+        \item \textit{Single nucleotide variants}
+        \item PhyloSub
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{10.1093/bioinformatics/btv003}
+
+    \begin{itemize}
+        \item CITUP
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{10.1093/bioinformatics/btv261}
+
+    \begin{itemize}
+        \item \textit{Variant allele frequency (VAF)}
+        \item AncesTree
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{Popic2015}
+
+    \begin{itemize}
+        \item \textit{Variant allele frequency (VAF)}
+        \item LICHeE
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{Yuan2015}
+
+    \begin{itemize}
+        \item BitPhilogeny
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{10.1371/journal.pcbi.1003740}
+
+    \begin{itemize}
+        \item FISHtrees
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{10.1007/978-3-662-48221-6_8}
+
+    \begin{itemize}
+        \item \textbf{\textit{Rectilinear Steiner Minimum Tree}}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{10.1371/journal.pcbi.1003535}
+
+    \begin{itemize}
+        \item Formalização do conceito de CNP
+        \item MEDICC
+        \item Sem análise de complexidade
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{zeira2017linear}
+
+    \begin{itemize}
+        \item \textbf{\textit{Copy Number Transformation Problem}}
+    \end{itemize}
+\end{frame}
+
+% TODO: Incluir os textos abaixo? São mais fundamentação de biologia do que computação.
+% \begin{frame}
+%     \frametitle{Trabalhos Relacionados}
+
+%     \fullcite{Ciriello2013}
+
+%     \begin{itemize}
+%         \item 
+%     \end{itemize}
+% \end{frame}
+
+% \begin{frame}
+%     \frametitle{Trabalhos Relacionados}
+
+%     \fullcite{Fisher2013}
+
+%     \begin{itemize}
+%         \item 
+%     \end{itemize}
+% \end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Profile}
+
+    Representação de um cromossomo como uma sequência de \textbf{posições} enumeradas de 1 a $n$ da esquerda para a direita.
+
+    \begin{equation*}
+        \mathbf{y}_i = \left[ y_{i,s} \right]
+    \end{equation*}
+
+    \begin{itemize}
+        \item $1 \le s \le n$
+        \item $y_{i,s} \in \mathbb{N}$ 
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Evento}
+
+    Operação sobre um CNP da forma $(s, t, b)$, onde
+
+    \bigbreak
+
+    \begin{itemize}
+        \item $1 \le s, t \le n$
+        \item $s \le t$
+        \item $b \in \mathbb{Z}$
+    \end{itemize}
+
+    \bigbreak
+
+    Assim, um evento $(s,t,b)$ em um perfil $\mathbf{y}_i$ produz um perfil $\mathbf{y}_i'$ tal que:
+
+    \begin{equation*}
+        y'_{i,\ell} = \begin{cases}
+            \text{max}\{y_{i,\ell} + b, 0\}, &
+            \text{se } s \le \ell \le t \text{ e } y_{i,\ell} \ne 0 \\
+            y_{i,\ell}, &
+            \text{caso contrário}
+        \end{cases}
+    \end{equation*}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Evento}
+
+    \begin{itemize}
+        \item A ordem dos eventos importa
+        \item Uma posição $\ell$, quando perdida, não pode ser recuperada 
+        \item Pode não haver uma sequência de eventos que leve de um determinado perfil a outro
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree}
+
+    Uma \textit{copy-number tree} $T$ é uma árvore binária cheia enraizada, com vértices $V(T)$, raíz $r(T)$, arestas $E(T)$ e folhas $L(T)$, tal que
+
+    \bigbreak
+
+    \begin{itemize}
+        \item Vértices correspondem a clones de cromossomos, ou seja, um perfil $\mathbf{y}_i$
+        \item A raíz corresponde ao \textit{clone normal}. Assumindo ser diploide, corresponde ao cromossomo onde todas as posições têm valor 2.
+        % TODO: Verificar se a ordem da transformação está correta (i em j ou j em i) 
+        \item Arestas entre vértices quaisquer $v_i$ e $v_j$ correspondem a uma sequência de eventos $\sigma(i,j)$ que transformam o vértice $\mathbf{y}_j$ em $\mathbf{y}_i$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Células diploides}
+
+    Células diploides são aquelas cujos \textbf{cromossomos} se organizam em pares de cromossomos homólogos, e assim, para cada característica existem pelo menos \textbf{dois} genes.
+
+    \bigbreak
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.4\textwidth]{Assets/Images/diploid.jpg}
+        \caption{Micrografia eletrônica de uma célula somática.}
+        \label{fig:example}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree}
+
+    \begin{itemize}
+        \item O custo de um evento $(s,t,b)$ é o número de alterações $|b|$
+        \item O custo de uma sequência de eventos, e portanto de uma aresta de $T$, é a soma dos custos dos eventos de $\sigma$, ou seja
+    \end{itemize}    
+
+    \begin{equation*}
+        \delta_\sigma(i,j) = \sum_{(s,t,b) \in \sigma(i,j)}|b|.
+    \end{equation*}
+
+    \begin{itemize}
+        \item O custo $\Delta(T)$ de uma CNT $T$ é a soma dos custos de todas as arestas de $T$.
+        \item Seja $e \in \mathbb{N}$ um limite superior para os valores das posições de qualquer perfil em $T$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree Problem}
+
+    \textbf{CNT}: Dados $\mathbf{c_1, ..., c_k}$ perfis com $n$ posições e um inteiro $e$, encontrar uma CNT $T^*$, tal que
+
+    \bigbreak
+
+    \begin{itemize}
+        \item $T^*$ possui $k$ folhas em que $\mathbf{y_i} = \mathbf{c_i}$ para $i \in \{1,...,k\}$
+        \item $y_{i,s} \le e \text{ para todo } v_i \in V(T^*) \text{ e } s \in \{1,...,n\}$
+        \item $T^*$ tem custo mínimo
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree Problem}
+
+    \begin{itemize}
+        \item $r(T)$ é $\{2,2,...,2\}$ por definição. O mesmo vale para $T^*$
+        \item Para que $T$ seja estritamente binária, é possível separar ou colapsar nós internos sem perda de generalidade
+        % TODO: Explicitar o retorno sendo o menor custo entre as duas instâncias?
+        % TODO: É este o mecanismo quando k não é potência de 2?
+        \item Caso $d(r(T)) = 1$, resolve-se uma segunda instância do problema $(\mathbf{c_1,...,c_k,c_{k+1}}, e)$ onde $\mathbf{c_{k+1}} = \{2,...,2\}$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree Problem}
+
+    \begin{itemize}
+        \item NP-difícil (\textit{Minimum Parsimony Philogeny})
+        \item PLI com $O(k^2n+kn\,log\,e)$ variáveis e $O(k^2n+kn\,log\,e)$ restrições.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Triplet Problem}
+
+    \textbf{CN3}: Dados perfis $\mathbf{u}$ e $\mathbf{v}$ com $n$ posições, encontrar um perfil $\mathbf{m}$ com $n$ posições e duas sequências de eventos $\sigma(\mathbf{m,u})$ e $\sigma(\mathbf{m,v})$ tais que:
+
+    \bigbreak
+
+    \begin{itemize}
+        \item $\sigma(\mathbf{m,u})$ produz $\mathbf{u}$ a partir de $\mathbf{m}$
+        \item $\sigma(\mathbf{m,v})$ produz $\mathbf{v}$ a partir de $\mathbf{m}$
+        \item $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$ é mínimo
+    \end{itemize}
+
+    \bigbreak
+
+    Equivale ao \textit{Copy-Number Tree Problem} com $k = 2$
+\end{frame}
+
+% \begin{frame}
+%     \frametitle{Copy-Number Triplet Problem}
+
+%     \begin{itemize}
+%         % TODO: Classe de problema
+%         \item TODO: Classe de problema
+%     \end{itemize}
+% \end{frame}
+
+% \begin{frame}
+%     \frametitle{Copy-Number Triplet Problem}
+
+%     \begin{itemize}
+%         \item Denota-se $\Delta(\mathbf{u,v})$ o valor mínimo $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$ associado a uma solução $(\mathbf{m}, \sigma(\mathbf{m,u}), \sigma(\mathbf{m,v}))$.
+%         \item Diz-se \textit{ótima} uma trinca $(\mathbf{m}, \sigma(\mathbf{m,u}), \sigma(\mathbf{m,v}))$ que satisfaz $\Delta(\mathbf{u,v})$.
+%         \item $\Delta(\mathbf{u,v})$ é simétrico e finito. Ainda, se $\delta_\sigma(\mathbf{u,v})$ é finito, $\mathbf{m} \leftarrow \mathbf{u}$ é solução trivial para o CN3. O análogo vale para $\delta_\sigma(\mathbf{v,u})$.
+%     \end{itemize}
+% \end{frame}
+
+% \begin{frame}
+%     \frametitle{Copy-Number Triplet Problem}
+
+%     \begin{itemize}
+%         \item $N=\text{max}\{\text{max}_{i=1}^{n}\{u_i\},\text{max}_{i=1}^{n}\{v_i\}\}$
+%         \item Sejam $\alpha \in \{\sigma(\textbf{m,u}),\sigma(\textbf{m,v})\}$ e $w \in \{-,+\}$, então
+        
+%         \begin{equation*}
+%             co(\alpha,w,i)=\sum_{(s,t,b) \, \in \, \alpha \, : \, s \le i \le t, \, sinal(b) \, = \, w} |b|.
+%         \end{equation*}
+%     \end{itemize}
+% \end{frame}
+
+% \begin{frame}
+%     \frametitle{CNT e CN3}
+    
+%     \begin{itemize}
+%         \item Sem perda de generalidade, para qualquer posição $1 \le i \le n$ ao menos um valor entre $u_i$ e $v_i$ é positivo.
+%         % TODO: Introduzir o conceito de sequência ordenada de eventos (possívelmente apenas falado)
+%         \item Dada uma sequência de eventos $\sigma(\mathbf{p,q})$ que transforma $\mathbf{p}$ em $\mathbf{q}$, existe uma sequência \textit{ordenada} que transforma $\mathbf{p}$ em $\mathbf{q}$ com custo no máximo $\delta_\sigma(\mathbf{p,q})$.
+%         \item TODO: PD de custo mínimo de ume sequência de \textbf{p} em \textbf{q}
+%         \item TODO: Lemma 4
+%     \end{itemize}
+% \end{frame}
+
+\begin{frame}
+    \frametitle{CNT e CN3}
+    
+    \begin{itemize}
+        \item DP-Alg1: \textbf{CN3} em tempo $O(nN^{10})$ e espaço $O(nN^5)$
+        \item DP-Alg2: \textbf{CN3} em tempo $O(nN^{7})$  e espaço $O(nN^4)$
+        \item PLI: \textbf{CN3} com $O(n)$ variáveis e $O(n)$ restrições
+        \item PLI: \textbf{CNT} com $O(k^2n+kn\,log\,e)$ variáveis e $O(k^2n+kn\,log\,e)$ restrições.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Relacionados}
+
+    \fullcite{cordonnier}
+
+    \begin{itemize}
+        \item Framework com função de custo por alteração
+        \item NP-hardness para janelas de tamanho arbitrário.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]
+    \frametitle{Referências}
+    \printbibliography
+\end{frame}
+
+\end{document}
