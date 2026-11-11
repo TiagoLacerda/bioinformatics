@@ -53,6 +53,11 @@ namespace
     }
 }
 
+void util::seed(const unsigned &seed)
+{
+    engine().seed(seed);
+}
+
 void util::validate(const std::vector<int> &u)
 {
     for (const int &i : u)
@@ -62,37 +67,6 @@ void util::validate(const std::vector<int> &u)
             throw std::invalid_argument("CNP has a negative position value");
         }
     }
-}
-
-std::vector<std::vector<int>> util::random(const int &k, const int &n, const int &N, const std::optional<unsigned> &seed)
-{
-    if (k < 1 || n < 1 || N < 1)
-    {
-        throw std::invalid_argument("k, n and N must be positive");
-    }
-
-    if (seed)
-    {
-        engine().seed(*seed);
-    }
-
-    std::vector<std::vector<int>> strands;
-
-    std::uniform_int_distribution<int> dist(1, N);
-
-    for (int i = 0; i < k; ++i)
-    {
-        std::vector<int> strand;
-
-        for (int j = 0; j < n; ++j)
-        {
-            strand.push_back(dist(engine()));
-        }
-
-        strands.push_back(strand);
-    }
-
-    return strands;
 }
 
 void util::print(const std::vector<int> &u)
@@ -112,7 +86,7 @@ void util::print(const std::vector<int> &u)
     std::cout << "]\n";
 }
 
-util::Instance util::simulate(const int &k, const int &n, const int &m, const double &rho, const std::optional<unsigned> &seed)
+util::Instance util::random_tree(const int &k, const int &n, const int &m, const double &rho)
 {
     if (k < 1 || n < 1 || m < 1)
     {
@@ -122,11 +96,6 @@ util::Instance util::simulate(const int &k, const int &n, const int &m, const do
     if (rho < 0 || rho > 1)
     {
         throw std::invalid_argument("rho must be between 0 and 1");
-    }
-
-    if (seed)
-    {
-        engine().seed(*seed);
     }
 
     std::vector<std::vector<int>> leaves = {std::vector<int>(n, 2)};
@@ -146,31 +115,85 @@ util::Instance util::simulate(const int &k, const int &n, const int &m, const do
     return {k, n, m, rho, leaves};
 }
 
-std::vector<util::Instance> util::dataset(const std::optional<unsigned> &seed)
+std::pair<std::vector<int>, std::vector<int>> util::random_pair(const int &n, const int &N, const int &k)
 {
-    if (seed)
+    if (n < 1 || N < 1)
     {
-        engine().seed(*seed);
+        throw std::invalid_argument("n and N must be positive");
     }
 
-    std::vector<Instance> instances;
-
-    for (const int k : {4, 6, 8})
+    if (k < 0 || static_cast<long long>(k) > static_cast<long long>(n) * (N - 1))
     {
-        for (const int n : {5, 10, 15, 20, 30, 40})
+        throw std::invalid_argument("k must be between 0 and n(N - 1)");
+    }
+
+    // delta = v - u is built from m blocks of constant, non-zero height that alternate in sign. Every block then adds
+    // twice its height to the total jump size, so the heights must add up to k.
+    std::vector<int> delta(n, 0);
+
+    if (k > 0)
+    {
+        std::uniform_int_distribution<int> blocks((k + N - 2) / (N - 1), std::min(n, k));
+
+        const int m = blocks(engine());
+
+        // Start every height at 1 and hand out the rest one at a time, never above N - 1.
+        std::vector<int> heights(m, 1);
+        std::uniform_int_distribution<int> block(0, m - 1);
+
+        for (int left = k - m; left > 0;)
         {
-            for (const int m : {1, 2, 3})
+            const int b = block(engine());
+
+            if (heights[b] < N - 1)
             {
-                for (const double rho : {0.2, 0.4})
-                {
-                    for (int i = 0; i < 3; ++i)
-                    {
-                        instances.push_back(simulate(k, n, m, rho));
-                    }
-                }
+                ++heights[b];
+                --left;
             }
+        }
+
+        // m distinct sorted starts, each block ending anywhere before the next one starts.
+        std::vector<int> starts(n);
+
+        for (int i = 0; i < n; ++i)
+        {
+            starts[i] = i;
+        }
+
+        std::shuffle(starts.begin(), starts.end(), engine());
+        starts.resize(m);
+        std::sort(starts.begin(), starts.end());
+
+        std::bernoulli_distribution positive(0.5);
+
+        int sign = positive(engine()) ? 1 : -1;
+
+        for (int b = 0; b < m; ++b)
+        {
+            const int limit = b + 1 < m ? starts[b + 1] - 1 : n - 1;
+
+            std::uniform_int_distribution<int> end(starts[b], limit);
+
+            const int t = end(engine());
+
+            for (int l = starts[b]; l <= t; ++l)
+            {
+                delta[l] = sign * heights[b];
+            }
+
+            sign = -sign;
         }
     }
 
-    return instances;
+    std::vector<int> u(n), v(n);
+
+    for (int i = 0; i < n; ++i)
+    {
+        std::uniform_int_distribution<int> value(std::max(1, 1 - delta[i]), std::min(N, N - delta[i]));
+
+        u[i] = value(engine());
+        v[i] = u[i] + delta[i];
+    }
+
+    return {u, v};
 }

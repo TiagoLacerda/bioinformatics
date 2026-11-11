@@ -261,3 +261,99 @@ int cntp::alg1(const std::vector<int> &u, const std::vector<int> &v)
 
     return answer;
 }
+
+int cntp::alg2(const std::vector<int> &u, const std::vector<int> &v)
+{
+    auto [n, p, q] = precompute_shamir(u, v);
+
+    if (n < 0)
+    {
+        return -1;
+    }
+
+    if (n == 0)
+    {
+        return 0;
+    }
+
+    // Row j of Alg1 as (base, a_, b_): flat up to a_, slope 1 up to b_, slope 2 after. Starts as a virtual f(d) = 2d.
+    // w is the paper's u = s - t, Q the most deletions a skipped position since row j needs.
+    int base = 0, a_ = 0, b_ = 0, w_ = 0, Q = 0;
+
+    for (int i = 0; i < n; ++i)
+    {
+        if (q[i] == 0)
+        {
+            Q = std::max(Q, p[i]);
+            continue;
+        }
+
+        const int w = p[i] - q[i];
+        const int R = w_ - w;
+        const int dmin = std::max(w, 0);
+        const int dmax = std::max(p[i] - 1, 0);
+
+        int a, b;
+
+        if (R >= 0)
+        {
+            if (Q <= a_)
+            {
+                a = a_ - R;
+                b = b_;
+            }
+            else if (Q <= b_)
+            {
+                a = Q - R;
+                b = b_;
+            }
+            else
+            {
+                a = b_ - R;
+                b = Q;
+            }
+        }
+        else
+        {
+            if (Q <= a_)
+            {
+                a = a_;
+                b = b_ - R;
+            }
+            else if (Q <= b_)
+            {
+                a = Q;
+                b = b_ - R;
+            }
+            else
+            {
+                a = std::min(Q, b_ - R);
+                b = std::max(Q, b_ - R);
+            }
+        }
+
+        // base is the row's value at dmin, its minimum.
+        base += std::max(Q - a_, 0);
+
+        if (a < dmin && dmin <= b)
+        {
+            base += dmin - a;
+        }
+        else if (b < dmin)
+        {
+            base += 2 * dmin - a - b;
+        }
+
+        a_ = std::max(dmin, std::min(a, dmax));
+        b_ = std::max(a_, std::min(b, dmax));
+        w_ = w;
+        Q = 0;
+    }
+
+    if (base >= infinity)
+    {
+        return -1;
+    }
+
+    return base;
+}

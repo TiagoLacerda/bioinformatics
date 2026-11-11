@@ -1,6 +1,6 @@
 #pragma once
 
-#include <optional>
+#include <utility>
 #include <vector>
 
 namespace util
@@ -13,19 +13,14 @@ namespace util
         std::vector<std::vector<int>> leaves;
     };
 
+    /// @brief Seeds the shared random engine, for reproducible runs.
+    /// @param seed Seed to use.
+    void seed(const unsigned &seed);
+
     /// @brief Checks whether an integer vector is a valid Copy-Number Profile.
     /// @param u Profile to check.
     /// @throws std::invalid_argument if any position is negative.
     void validate(const std::vector<int> &u);
-
-    /// @brief Generates k random profiles with n positions each, values in [1, N].
-    /// @param k Number of profiles.
-    /// @param n Number of positions.
-    /// @param N Maximum position value.
-    /// @param seed If given, re-seeds the shared engine first (for reproducible runs).
-    /// @return The generated profiles.
-    /// @throws std::invalid_argument if k, n or N is not positive.
-    std::vector<std::vector<int>> random(const int &k, const int &n, const int &N, const std::optional<unsigned> &seed = std::nullopt);
 
     /// @brief Prints a profile to std::cout, e.g. [2, 3, 1].
     /// @param u Profile to print.
@@ -36,13 +31,17 @@ namespace util
     /// @param n Number of positions.
     /// @param m Maximum number of events per edge.
     /// @param rho Probability of an event being an amplification.
-    /// @param seed If given, re-seeds the shared engine first (for reproducible runs).
     /// @return The leaf profiles and the parameters that generated them.
     /// @throws std::invalid_argument if k, n or m is not positive, or rho is not a probability.
-    Instance simulate(const int &k, const int &n, const int &m, const double &rho, const std::optional<unsigned> &seed = std::nullopt);
+    Instance random_tree(const int &k, const int &n, const int &m, const double &rho);
 
-    /// @brief Generates the 324 CNT instances of Section 5, 3 for each combination of k, n, m and rho.
-    /// @param seed If given, re-seeds the shared engine first (for reproducible runs).
-    /// @return The simulated instances.
-    std::vector<Instance> dataset(const std::optional<unsigned> &seed = std::nullopt);
+    /// @brief Generates a random pair of zero-free profiles at exactly distance k. With no zeros, the distance is half
+    /// the total jump size of v - u (padded with 0 at both ends), so v - u is built from blocks of alternating sign
+    /// whose heights add up to k.
+    /// @param n Number of positions.
+    /// @param N Maximum position value.
+    /// @param k Distance between the profiles.
+    /// @return The source and target profiles, values in [1, N].
+    /// @throws std::invalid_argument if n or N is not positive, k is negative, or k > n(N - 1).
+    std::pair<std::vector<int>, std::vector<int>> random_pair(const int &n, const int &N, const int &k);
 }

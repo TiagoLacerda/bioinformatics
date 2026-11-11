@@ -4,11 +4,11 @@ INCLUDES := -Iinclude
 
 build:
 	-@if not exist bin mkdir bin
-	g++ -g src/util/util.cpp src/cntp/cntp.cpp src/main.cpp -o bin/main.exe $(FLAGS) $(INCLUDES)
+	g++ -g src/util/util.cpp src/cntp/cntp.cpp src/cnt/cnt.cpp src/benchmarks.cpp -o bin/benchmarks.exe $(FLAGS) $(INCLUDES)
 
 tests:
 	-@if not exist bin mkdir bin
-	g++ -g src/util/util.cpp src/cntp/cntp.cpp src/cntp/cntp.test.cpp -o bin/tests.exe $(FLAGS) $(INCLUDES)
+	g++ -g src/util/util.cpp src/cntp/cntp.cpp src/cnt/cnt.cpp src/cntp/cntp.test.cpp -o bin/tests.exe $(FLAGS) $(INCLUDES)
 	bin\tests.exe
 
 clean:
