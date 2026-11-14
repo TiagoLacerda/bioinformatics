@@ -13,8 +13,15 @@
 \makeatletter
 \renewcommand\floatc@ruled[2]{{\@fs@cfont #2}\par}
 \makeatother
-\renewcommand{\algorithmicrequire}{\textbf{Input:}}
-\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\renewcommand{\algorithmicrequire}{\textbf{Entrada:}}
+\renewcommand{\algorithmicensure}{\textbf{Saída:}}
+\renewcommand{\algorithmicfor}{\textbf{para}}
+\renewcommand{\algorithmicdo}{\textbf{faça}}
+\renewcommand{\algorithmicif}{\textbf{se}}
+\renewcommand{\algorithmicthen}{\textbf{então}}
+\renewcommand{\algorithmicelse}{\textbf{senão}}
+\renewcommand{\algorithmicend}{\textbf{fim}}
+\renewcommand{\algorithmicreturn}{\textbf{retorne}}
 
 % \usefonttheme[onlymath]{serif}
 \usefonttheme{serif}
@@ -216,6 +223,7 @@
     \begin{itemize}
         \item \textbf{Entrada:} dois CNPs $\mathbf{p}$ e $\mathbf{q}$ com $n$ posições.
         \item \textbf{Saída:} número mínimo de CNOs que transformam $\mathbf{p}$ em $\mathbf{q}$ (ou $\infty$, caso não exista tal sequência).
+        \item $N = \max_i \max\{p_i, q_i\}$: maior número de cópias de uma posição em $\mathbf{p}$ ou $\mathbf{q}$.
     \end{itemize}
 
     \bigbreak
@@ -245,10 +253,10 @@
         \begin{algorithmic}
             \Require $\mathbf{p}, \mathbf{q}$ com $n$ posições
             \Ensure custo mínimo de uma sequência que transforma $\mathbf{p}$ em $\mathbf{q}$
-            \For{$i \gets 1, \dots, n$ \textbf{and} $0 \le d, a \le N$}
-                \If{$q_i > 0$ \textbf{and} ($d \ge p_i$ \textbf{or} $q_i \ne p_i - d + a$)}
+            \For{$i \gets 1, \dots, n$ \textbf{e} $0 \le d, a \le N$}
+                \If{$q_i > 0$ \textbf{e} ($d \ge p_i$ \textbf{ou} $q_i \ne p_i - d + a$)}
                     \State $G[i,d,a] \gets \infty$
-                \ElsIf{$q_i = 0$ \textbf{and} $d < p_i$}
+                \ElsIf{$q_i = 0$ \textbf{e} $d < p_i$}
                     \State $G[i,d,a] \gets \infty$
                 \ElsIf{$i = 1$}
                     \State $G[i,d,a] \gets d + a$
@@ -272,37 +280,37 @@
     \begin{itemize}
         \item \textbf{Ordenadas}: todas as deleções precedem todas as amplificações.
         \item \textbf{Alongadas}: não há duas deleções (ou amplificações) em que uma termina na posição $i$ e a outra começa em $i+1$.
-        \item \textbf{Pulam zeros}: as deleções que cobrem um bloco de posições com $t_i = 0$ cobrem também as posições vizinhas, então não é preciso guardar informação dessas posições.
+        \item \textbf{Pulam zeros}: as deleções que cobrem um bloco de posições com $q_i = 0$ cobrem também as posições vizinhas, então não é preciso guardar informação dessas posições.
         \item \textbf{Limitadas}: cada posição é afetada por no máximo $N$ deleções e $N$ amplificações.
     \end{itemize}
 
     \bigbreak
 
-    Como, se $t_i > 0$, o número de amplificações é determinado pelo de deleções ($a = d - u_i$), a dimensão $a$ da DP do Lema 3 pode ser removida.
+    Como, se $q_i > 0$, o número de amplificações é determinado pelo de deleções ($a = d - u_i$), a dimensão $a$ da DP do Lema 3 pode ser removida.
 \end{frame}
 
 \begin{frame}
     \frametitle{Alg1}
 
-    {\small $M[i,d]$: custo mínimo de transformar $s_1, \dots, s_i$ em $t_1, \dots, t_i$, com exatamente $d$ deleções afetando a posição $i$, onde $t_i > 0$ \parencite{zeira2017linear}.}
+    {\small $M[i,d]$: custo mínimo de transformar $p_1, \dots, p_i$ em $q_1, \dots, q_i$, com exatamente $d$ deleções afetando a posição $i$, onde $q_i > 0$ \parencite{zeira2017linear}.}
 
     \begin{itemize}
         \small
-        \item $u_i = s_i - t_i$ e $a(i,d) = d - u_i$
-        \item $prev(i)$: maior $j < i$ tal que $t_j > 0$
-        \item $Q_i = \max_{prev(i) < j < i}\{s_j\}$, ou $0$ se $prev(i) = i - 1$
+        \item $u_i = p_i - q_i$ e $a(i,d) = d - u_i$
+        \item $prev(i)$: maior $j < i$ tal que $q_j > 0$
+        \item $Q_i = \max_{prev(i) < j < i}\{p_j\}$, ou $0$ se $prev(i) = i - 1$
     \end{itemize}
 
     \begin{algorithm}[H]
         \footnotesize
         \caption{Alg1}
         \begin{algorithmic}
-            \Require $S, T$ com $n$ posições, $s_i > 0$ e $t_1, t_n > 0$
-            \Ensure $dist(S, T)$
-            \For{$\max\{u_1, 0\} \le d < s_1$}
+            \Require $\mathbf{p}, \mathbf{q}$ com $n$ posições, $p_i > 0$ e $q_1, q_n > 0$
+            \Ensure $dist(\mathbf{p}, \mathbf{q})$
+            \For{$\max\{u_1, 0\} \le d < p_1$}
                 \State $M[1,d] \gets d + a(1,d)$
             \EndFor
-            \For{$i \gets 2, \dots, n$ \textbf{such that} $t_i > 0$ \textbf{and} $\max\{u_i, 0\} \le d < s_i$}
+            \For{$i \gets 2, \dots, n$ \textbf{tal que} $q_i > 0$ \textbf{e} $\max\{u_i, 0\} \le d < p_i$}
                 \State $M[i,d] \gets \min_{0 \le d' \le N} \{M[prev(i),d'] + \max\{d-d',0\}$
                 \State \hspace{6em} $+ \max\{a(i,d) - a(prev(i),d'),0\}$
                 \State \hspace{6em} $+ \max\{Q_i - \max\{d,d'\},0\}\}$
@@ -355,12 +363,12 @@
         \footnotesize
         \caption{Alg2}
         \begin{algorithmic}
-            \Require $S, T$ com $n$ posições, $s_i > 0$ e $t_1, t_n > 0$
-            \Ensure $dist(S, T)$
-            \State $base_0 \gets 0$; $a_0 \gets 0$; $b_0 \gets 0$
-            \For{$i \gets 1, \dots, n$ \textbf{such that} $t_i > 0$}
+            \Require $\mathbf{p}, \mathbf{q}$ com $n$ posições, $p_i > 0$ e $q_1, q_n > 0$
+            \Ensure $dist(\mathbf{p}, \mathbf{q})$
+            \State $base_0 \gets 0$; $a_0 \gets 0$; $b_0 \gets 0$; $u_0 \gets 0$
+            \For{$i \gets 1, \dots, n$ \textbf{tal que} $q_i > 0$}
                 \State $j \gets prev(i)$
-                \State $(a_i, b_i, base_i) \gets \Call{PiecewiseAlg}{s_i, t_i, Q_i, a_j, b_j, base_j}$
+                \State $(a_i, b_i, base_i) \gets \Call{PiecewiseAlg}{p_i, q_i, Q_i, u_j, a_j, b_j, base_j}$
             \EndFor
             \State \Return $base_n$
         \end{algorithmic}
@@ -378,9 +386,9 @@
         \algtext*{EndIf}
         \caption{PiecewiseAlg}
         \begin{algorithmic}
-            \Require $s_i, t_i, Q_i, a_j, b_j, base_j$
+            \Require $p_i, q_i, Q_i, u_j, a_j, b_j, base_j$
             \Ensure $a_i, b_i, base_i$
-            \State $R_i \gets u_j - u_i$; $d_i^{min} \gets \max\{u_i, 0\}$; $d_i^{max} \gets \max\{s_i - 1, 0\}$
+            \State $R_i \gets u_j - u_i$; $d_i^{min} \gets \max\{u_i, 0\}$; $d_i^{max} \gets \max\{p_i - 1, 0\}$
             \If{$R_i \ge 0$}
                 \If{$Q_i \le a_j$}
                     \State $a_i \gets a_j - R_i$; $b_i \gets b_j$
@@ -399,9 +407,9 @@
                 \EndIf
             \EndIf
             \State $base_i \gets base_j + \max\{Q_i - a_j, 0\} + \begin{cases}
-                0, & \text{if } d_i^{min} \le a_i \\
-                d_i^{min} - a_i, & \text{if } a_i < d_i^{min} \le b_i \\
-                2d_i^{min} - a_i - b_i, & \text{if } b_i < d_i^{min} \le d_i^{max}
+                0, & \text{se } d_i^{min} \le a_i \\
+                d_i^{min} - a_i, & \text{se } a_i < d_i^{min} \le b_i \\
+                2d_i^{min} - a_i - b_i, & \text{se } b_i < d_i^{min} \le d_i^{max}
             \end{cases}$
             \State $a_i \gets \max\{d_i^{min}, \min\{a_i, d_i^{max}\}\}$; $b_i \gets \max\{a_i, \min\{b_i, d_i^{max}\}\}$
         \end{algorithmic}

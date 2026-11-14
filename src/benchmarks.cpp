@@ -10,9 +10,9 @@
 #include <functional>
 #include <iomanip>
 #include <iostream>
-#include <map>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 /// @brief Times one call of an algorithm on a pair of profiles.
@@ -48,7 +48,7 @@ void benchmarks::cntp()
     const int n = 64, repeats = 5;
     const unsigned seed = 42;
 
-    const std::map<std::string, std::function<int(const std::vector<int> &, const std::vector<int> &)>> algorithms = {
+    const std::vector<std::pair<std::string, std::function<int(const std::vector<int> &, const std::vector<int> &)>>> algorithms = {
         {"lemma3", ::cntp::lemma3},
         {"alg1", ::cntp::alg1},
         {"alg2", ::cntp::alg2},
@@ -58,7 +58,7 @@ void benchmarks::cntp()
 
     nlohmann::json results = nlohmann::json::array();
 
-    for (const int N : {1, 2, 4, 8, 16, 32, 64})
+    for (const int N : {2, 4, 8, 16, 32, 64})
     {
         for (const int k : {1, 2, 4, 8, 16, 32, 64})
         {

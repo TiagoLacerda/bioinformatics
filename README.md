@@ -2,11 +2,6 @@
 
 + [doctest](https://github.com/doctest/doctest)
 
-### Notes
-
-+ No check is performed whether contents of CNPs or even their sizes are representable as int types.
-
-
 ### Summary
 
 **CNTP (Shamir et al., CPM 2016)**
