@@ -11,8 +11,6 @@ namespace
     const int infinity = std::numeric_limits<int>::max() / 4;
 
     /// @brief Validates both profiles, and that they have the same number of positions.
-    /// @param u Source profile.
-    /// @param v Target profile.
     /// @throws std::invalid_argument on invalid or mismatched profiles.
     void validate(const std::vector<int> &u, const std::vector<int> &v)
     {
@@ -26,9 +24,6 @@ namespace
     }
 
     /// @brief Makes sure no input is large enough to overflow the DP's "infinity".
-    /// @param n Number of positions.
-    /// @param u Source profile.
-    /// @param v Target profile.
     /// @throws std::invalid_argument if n, any position value, or the largest possible cost is too large.
     void sanity(const std::size_t &n, const std::vector<int> &u, const std::vector<int> &v)
     {
@@ -63,8 +58,6 @@ namespace
     }
 
     /// @brief Lemma 3 preprocessing: drops positions that are 0 in both profiles.
-    /// @param u Source profile.
-    /// @param v Target profile.
     /// @return Number of remaining positions and the reduced profiles (p, q).
     /// @throws std::invalid_argument on invalid or mismatched profiles.
     std::tuple<int, std::vector<int>, std::vector<int>> precompute_lemma3(const std::vector<int> &u, const std::vector<int> &v)
@@ -91,8 +84,6 @@ namespace
 
     /// @brief Alg1/Alg2 preprocessing (Section 3.1 of Shamir et al.): drops positions where u is 0, and pads both
     /// ends with 1 if the first or last target is 0.
-    /// @param u Source profile.
-    /// @param v Target profile.
     /// @return Number of remaining positions and the reduced profiles (p, q). The count is -1 if v can't be reached
     /// from u, i.e. some position goes from 0 to a positive value.
     /// @throws std::invalid_argument on invalid or mismatched profiles.

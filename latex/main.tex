@@ -218,6 +218,19 @@
 % TODO: Insert a slide with supporting claims for segmental additions and deletions being relevant to model real cases.
 
 \begin{frame}
+    \frametitle{Custo de uma Transformação}
+
+    \begin{itemize}
+        \item O custo de um evento $(s,t,b)$ é o número de alterações $|b|$
+        \item O custo de uma sequência de eventos $\sigma(\mathbf{p,q})$, que transforma $\mathbf{p}$ em $\mathbf{q}$, é a soma dos custos de seus eventos, ou seja
+    \end{itemize}
+
+    \begin{equation*}
+        \delta_\sigma(\mathbf{p,q}) = \sum_{(s,t,b) \in \sigma(\mathbf{p,q})}|b|.
+    \end{equation*}
+\end{frame}
+
+\begin{frame}
     \frametitle{\textbf{\textit{Copy Number Transformation Problem}}}
 
     \begin{itemize}
@@ -417,90 +430,7 @@
 \end{frame}
 
 \begin{frame}
-    \frametitle{Copy-Number Tree}
-
-    Uma \textit{copy-number tree} $T$ é uma árvore binária cheia enraizada, com vértices $V(T)$, raíz $r(T)$, arestas $E(T)$ e folhas $L(T)$, tal que
-
-    \bigbreak
-
-    \begin{itemize}
-        \item Vértices correspondem a clones de cromossomos, ou seja, um perfil $\mathbf{y}_i$
-        \item A raíz corresponde ao \textit{clone normal}. Assumindo ser diploide, corresponde ao cromossomo onde todas as posições têm valor 2.
-        % TODO: Verificar se a ordem da transformação está correta (i em j ou j em i) 
-        \item Arestas entre vértices quaisquer $v_i$ e $v_j$ correspondem a uma sequência de eventos $\sigma(i,j)$ que transformam o vértice $\mathbf{y}_j$ em $\mathbf{y}_i$
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Células diploides}
-
-    Células diploides são aquelas cujos \textbf{cromossomos} se organizam em pares de cromossomos homólogos, e assim, para cada característica existem pelo menos \textbf{dois} genes.
-
-    \bigbreak
-
-    \begin{figure}[htbp]
-        \centering
-        \includegraphics[width=0.4\textwidth]{Assets/Images/diploid.jpg}
-        \caption{Micrografia eletrônica de uma célula somática.}
-        \label{fig:example}
-    \end{figure}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Tree}
-
-    \begin{itemize}
-        \item O custo de um evento $(s,t,b)$ é o número de alterações $|b|$
-        \item O custo de uma sequência de eventos, e portanto de uma aresta de $T$, é a soma dos custos dos eventos de $\sigma$, ou seja
-    \end{itemize}    
-
-    \begin{equation*}
-        \delta_\sigma(i,j) = \sum_{(s,t,b) \in \sigma(i,j)}|b|.
-    \end{equation*}
-
-    \begin{itemize}
-        \item O custo $\Delta(T)$ de uma CNT $T$ é a soma dos custos de todas as arestas de $T$.
-        \item Seja $e \in \mathbb{N}$ um limite superior para os valores das posições de qualquer perfil em $T$
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Tree Problem}
-
-    \textbf{CNT}: Dados $\mathbf{c_1, ..., c_k}$ perfis com $n$ posições e um inteiro $e$, encontrar uma CNT $T^*$, tal que
-
-    \bigbreak
-
-    \begin{itemize}
-        \item $T^*$ possui $k$ folhas em que $\mathbf{y_i} = \mathbf{c_i}$ para $i \in \{1,...,k\}$
-        \item $y_{i,s} \le e \text{ para todo } v_i \in V(T^*) \text{ e } s \in \{1,...,n\}$
-        \item $T^*$ tem custo mínimo
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Tree Problem}
-
-    \begin{itemize}
-        \item $r(T)$ é $\{2,2,...,2\}$ por definição. O mesmo vale para $T^*$
-        \item Para que $T$ seja estritamente binária, é possível separar ou colapsar nós internos sem perda de generalidade
-        % TODO: Explicitar o retorno sendo o menor custo entre as duas instâncias?
-        % TODO: É este o mecanismo quando k não é potência de 2?
-        \item Caso $d(r(T)) = 1$, resolve-se uma segunda instância do problema $(\mathbf{c_1,...,c_k,c_{k+1}}, e)$ onde $\mathbf{c_{k+1}} = \{2,...,2\}$
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Tree Problem}
-
-    \begin{itemize}
-        \item NP-difícil (\textit{Minimum Parsimony Philogeny})
-        \item PLI com $O(k^2n+kn\,log\,e)$ variáveis e $O(k^2n+kn\,log\,e)$ restrições.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Triplet Problem}
+    \frametitle{\textbf{\textit{Copy-Number Triplet Problem}}}
 
     \textbf{CN3}: Dados perfis $\mathbf{u}$ e $\mathbf{v}$ com $n$ posições, encontrar um perfil $\mathbf{m}$ com $n$ posições e duas sequências de eventos $\sigma(\mathbf{m,u})$ e $\sigma(\mathbf{m,v})$ tais que:
 
@@ -514,7 +444,122 @@
 
     \bigbreak
 
-    Equivale ao \textit{Copy-Number Tree Problem} com $k = 2$
+    \begin{itemize}
+        \item Classe: desconhecida (problema em aberto).
+        \item Algoritmos:
+        \begin{itemize}
+            \item DP-Alg1: tempo $O(nN^{10})$ \parencite{10.1007/978-3-319-43681-4_11}
+            \item DP-Alg2: tempo $O(nN^7)$ \parencite{10.1007/978-3-319-43681-4_11}
+            \item PLI: $O(n)$ variáveis e $O(n)$ restrições \parencite{10.1007/978-3-319-43681-4_11}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{DP-Alg1: Observações}
+
+    Extensão do Lema 3 para dois filhos \parencite{10.1007/978-3-319-43681-4_11}:
+
+    \bigbreak
+
+    \begin{itemize}
+        \item \textbf{Duas instâncias}: fixado $\mathbf{m}$, o custo é $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$, e cada termo é calculado pela DP do Lema 3. Os filhos compartilham apenas $m_i$ em cada posição.
+        \item \textbf{DP conjunta}: as duas DPs do Lema 3 são calculadas em paralelo, com $m_i$ como dimensão extra: $L[i,m,d_u,a_u,d_v,a_v]$.
+        \item \textbf{$m_{i-1}$ livre}: o custo de passar de $i-1$ para $i$ depende apenas das deleções e amplificações, então minimiza-se também sobre $m_{i-1}$.
+        \item \textbf{Limitadas}: existe solução ótima com sequências ordenadas, $m_i \le N$ e no máximo $N$ deleções e $N$ amplificações afetando cada posição, em cada filho (Lema 4).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{DP-Alg1}
+
+    {\small $L_i = L[i,m,d_u,a_u,d_v,a_v]$: custo mínimo de transformar $m_1, \dots, m_i$ em $u_1, \dots, u_i$ e $v_1, \dots, v_i$, com $m_i = m$, $d_u$/$a_u$ deleções/amplificações afetando $i$ em $\sigma(\mathbf{m,u})$ e $d_v$/$a_v$ em $\sigma(\mathbf{m,v})$ \parencite{10.1007/978-3-319-43681-4_11}.}
+
+    \vspace{-0.5em}
+
+    \begin{algorithm}[H]
+        \tiny
+        % Without the "end if" lines, so the whole algorithm fits in the slide
+        \algtext*{EndIf}
+        \caption{DP-Alg1}
+        \begin{algorithmic}
+            \Require $\mathbf{u}, \mathbf{v}$ com $n$ posições
+            \Ensure custo mínimo $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$
+            \For{$i \gets 1, \dots, n$ \textbf{e} $0 \le m, d_u, a_u, d_v, a_v \le N$}
+                \If{$u_i > 0$ \textbf{e} ($d_u \ge m$ \textbf{ou} $u_i \ne m - d_u + a_u$)}
+                    \State $L_i \gets \infty$
+                \ElsIf{$v_i > 0$ \textbf{e} ($d_v \ge m$ \textbf{ou} $v_i \ne m - d_v + a_v$)}
+                    \State $L_i \gets \infty$
+                \ElsIf{$u_i = 0$ \textbf{e} $d_u < m$}
+                    \State $L_i \gets \infty$
+                \ElsIf{$v_i = 0$ \textbf{e} $d_v < m$}
+                    \State $L_i \gets \infty$
+                \ElsIf{$i = 1$}
+                    \State $L_i \gets d_u + a_u + d_v + a_v$
+                \Else
+                    \State $L_i \gets \min_{m',d_u',a_u',d_v',a_v'} \{L[i-1,m',d_u',a_u',d_v',a_v']$
+                    \State \hspace{6em} $+ \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\}$
+                    \State \hspace{6em} $+ \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$
+                \EndIf
+            \EndFor
+            \State \Return $\min_{m,d_u,a_u,d_v,a_v} L[n,m,d_u,a_u,d_v,a_v]$
+        \end{algorithmic}
+    \end{algorithm}
+\end{frame}
+
+\begin{frame}
+    \frametitle{DP-Alg2: Observações}
+
+    Mesma tabela da DP-Alg1, com menos entradas e transições \parencite{10.1007/978-3-319-43681-4_11}:
+
+    \bigbreak
+
+    \begin{itemize}
+        \item \textbf{Amplificações determinadas}: se $u_i > 0$, então $a_u = u_i - m + d_u$, e só essas entradas são guardadas (o análogo vale para $v_i > 0$). Como $u_i$ e $v_i$ nunca são ambos $0$ (Lema 1), no máximo um entre $a_u$ e $a_v$ é livre: espaço $O(nN^4)$.
+        \item \textbf{Transições determinadas}: se $u_{i-1} > 0$ e $v_{i-1} > 0$, então $a_u' = u_{i-1} - m' + d_u'$ e $a_v' = v_{i-1} - m' + d_v'$, e a transição percorre apenas $m', d_u', d_v'$: tempo $O(N^3)$ por entrada.
+        \item \textbf{Após um zero} (Lemas 6 e 7): se $u_{i-1} = 0$, eventos que cobrem $i$ podem ser estendidos até $i-1$ sem custo, então pode-se fixar $d_u' = \max\{d_u, m'\}$ e $a_u' = a_u$, e a transição percorre apenas $m', d_v'$: tempo $O(N^2)$ por entrada. O análogo vale para $v_{i-1} = 0$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{DP-Alg2}
+
+    {\scriptsize $a_u = u_i - m + d_u$ se $u_i > 0$ (livre se $u_i = 0$); $a_u' = u_{i-1} - m' + d_u'$ se $u_{i-1} > 0$; análogo para $v$.}
+
+    \vspace{-0.5em}
+
+    \begin{algorithm}[H]
+        \tiny
+        % Without the "end if" lines, so the whole algorithm fits in the slide
+        \algtext*{EndIf}
+        \caption{DP-Alg2}
+        \begin{algorithmic}
+            \Require $\mathbf{u}, \mathbf{v}$ com $n$ posições, $u_i > 0$ \textbf{ou} $v_i > 0$
+            \Ensure custo mínimo $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$
+            \For{$i \gets 1, \dots, n$ \textbf{e} $0 \le m, d_u, d_v \le N$ \textbf{e} $a_u, a_v$}
+                \If{$u_i > 0$ \textbf{e} ($d_u \ge m$ \textbf{ou} $a_u \notin [0,N]$)}
+                    \State $L_i \gets \infty$
+                \ElsIf{$v_i > 0$ \textbf{e} ($d_v \ge m$ \textbf{ou} $a_v \notin [0,N]$)}
+                    \State $L_i \gets \infty$
+                \ElsIf{($u_i = 0$ \textbf{e} $d_u < m$) \textbf{ou} ($v_i = 0$ \textbf{e} $d_v < m$)}
+                    \State $L_i \gets \infty$
+                \ElsIf{$i = 1$}
+                    \State $L_i \gets d_u + a_u + d_v + a_v$
+                \ElsIf{$u_{i-1} > 0$ \textbf{e} $v_{i-1} > 0$}
+                    \State $L_i \gets \min_{m',d_u',d_v'} \{L[i-1,m',d_u',a_u',d_v',a_v']$
+                    \State \hspace{6em} $+ \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\}$
+                    \State \hspace{6em} $+ \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$
+                \ElsIf{$u_{i-1} = 0$}
+                    \State $L_i \gets \min_{m',d_v'} \{L[i-1,m',\max\{d_u,m'\},a_u,d_v',a_v']$
+                    \State \hspace{6em} $+ \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$
+                \Else
+                    \State $L_i \gets \min_{m',d_u'} \{L[i-1,m',d_u',a_u',\max\{d_v,m'\},a_v]$
+                    \State \hspace{6em} $+ \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\}\}$
+                \EndIf
+            \EndFor
+            \State \Return $\min_{m,d_u,a_u,d_v,a_v} L[n,m,d_u,a_u,d_v,a_v]$
+        \end{algorithmic}
+    \end{algorithm}
 \end{frame}
 
 % \begin{frame}
@@ -549,26 +594,82 @@
 %     \end{itemize}
 % \end{frame}
 
-% \begin{frame}
-%     \frametitle{CNT e CN3}
-    
-%     \begin{itemize}
-%         \item Sem perda de generalidade, para qualquer posição $1 \le i \le n$ ao menos um valor entre $u_i$ e $v_i$ é positivo.
-%         % TODO: Introduzir o conceito de sequência ordenada de eventos (possívelmente apenas falado)
-%         \item Dada uma sequência de eventos $\sigma(\mathbf{p,q})$ que transforma $\mathbf{p}$ em $\mathbf{q}$, existe uma sequência \textit{ordenada} que transforma $\mathbf{p}$ em $\mathbf{q}$ com custo no máximo $\delta_\sigma(\mathbf{p,q})$.
-%         \item TODO: PD de custo mínimo de ume sequência de \textbf{p} em \textbf{q}
-%         \item TODO: Lemma 4
-%     \end{itemize}
-% \end{frame}
+\begin{frame}
+    \frametitle{Copy-Number Tree}
+
+    Uma \textit{copy-number tree} $T$ é uma árvore binária cheia enraizada, com vértices $V(T)$, raíz $r(T)$, arestas $E(T)$ e folhas $L(T)$, tal que
+
+    \bigbreak
+
+    \begin{itemize}
+        \item Vértices correspondem a clones de cromossomos, ou seja, um perfil $\mathbf{y}_i$
+        \item A raíz corresponde ao \textit{clone normal}. Assumindo ser diploide, corresponde ao cromossomo onde todas as posições têm valor 2.
+        % TODO: Verificar se a ordem da transformação está correta (i em j ou j em i) 
+        \item Arestas entre vértices quaisquer $v_i$ e $v_j$ correspondem a uma sequência de eventos $\sigma(i,j)$ que transformam o vértice $\mathbf{y}_j$ em $\mathbf{y}_i$
+    \end{itemize}
+\end{frame}
 
 \begin{frame}
-    \frametitle{CNT e CN3}
-    
+    \frametitle{Células diploides}
+
+    Células diploides são aquelas cujos \textbf{cromossomos} se organizam em pares de cromossomos homólogos, e assim, para cada característica existem pelo menos \textbf{dois} genes.
+
+    \bigbreak
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.4\textwidth]{Assets/Images/diploid.jpg}
+        \caption{Micrografia eletrônica de uma célula somática.}
+        \label{fig:example}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree}
+
     \begin{itemize}
-        \item DP-Alg1: \textbf{CN3} em tempo $O(nN^{10})$ e espaço $O(nN^5)$
-        \item DP-Alg2: \textbf{CN3} em tempo $O(nN^{7})$  e espaço $O(nN^4)$
-        \item PLI: \textbf{CN3} com $O(n)$ variáveis e $O(n)$ restrições
-        \item PLI: \textbf{CNT} com $O(k^2n+kn\,log\,e)$ variáveis e $O(k^2n+kn\,log\,e)$ restrições.
+        \item O custo de uma aresta $(v_i,v_j)$ de $T$ é o custo $\delta_\sigma(i,j)$ de sua sequência de eventos $\sigma(i,j)$.
+        \item O custo $\Delta(T)$ de uma CNT $T$ é a soma dos custos de todas as arestas de $T$.
+        \item Seja $e \in \mathbb{N}$ um limite superior para os valores das posições de qualquer perfil em $T$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree Problem}
+
+    \textbf{CNT}: Dados $\mathbf{c_1, ..., c_k}$ perfis com $n$ posições e um inteiro $e$, encontrar uma CNT $T^*$, tal que
+
+    \bigbreak
+
+    \begin{itemize}
+        \item $T^*$ possui $k$ folhas em que $\mathbf{y_i} = \mathbf{c_i}$ para $i \in \{1,...,k\}$
+        \item $y_{i,s} \le e \text{ para todo } v_i \in V(T^*) \text{ e } s \in \{1,...,n\}$
+        \item $T^*$ tem custo mínimo
+    \end{itemize}
+
+    \bigbreak
+
+    O \textit{Copy-Number Triplet Problem} equivale ao caso $k = 2$
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree Problem}
+
+    \begin{itemize}
+        \item $r(T)$ é $\{2,2,...,2\}$ por definição. O mesmo vale para $T^*$
+        \item Para que $T$ seja estritamente binária, é possível separar ou colapsar nós internos sem perda de generalidade
+        % TODO: Explicitar o retorno sendo o menor custo entre as duas instâncias?
+        % TODO: É este o mecanismo quando k não é potência de 2?
+        \item Caso $d(r(T)) = 1$, resolve-se uma segunda instância do problema $(\mathbf{c_1,...,c_k,c_{k+1}}, e)$ onde $\mathbf{c_{k+1}} = \{2,...,2\}$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copy-Number Tree Problem}
+
+    \begin{itemize}
+        \item NP-difícil (\textit{Minimum Parsimony Philogeny})
+        \item PLI com $O(k^2n+kn\,log\,e)$ variáveis e $O(k^2n+kn\,log\,e)$ restrições.
     \end{itemize}
 \end{frame}
 

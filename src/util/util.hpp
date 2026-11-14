@@ -14,21 +14,17 @@ namespace util
     };
 
     /// @brief Seeds the shared random engine, for reproducible runs.
-    /// @param seed Seed to use.
     void seed(const unsigned &seed);
 
     /// @brief Checks whether an integer vector is a valid Copy-Number Profile.
-    /// @param u Profile to check.
     /// @throws std::invalid_argument if any position is negative.
     void validate(const std::vector<int> &u);
 
     /// @brief Prints a profile to std::cout, e.g. [2, 3, 1].
-    /// @param u Profile to print.
     void print(const std::vector<int> &u);
 
     /// @brief Simulates a CNT instance by evolving a random full binary tree from the diploid root (Section 5).
     /// @param k Number of leaves.
-    /// @param n Number of positions.
     /// @param m Maximum number of events per edge.
     /// @param rho Probability of an event being an amplification.
     /// @return The leaf profiles and the parameters that generated them.
@@ -38,7 +34,6 @@ namespace util
     /// @brief Generates a random pair of zero-free profiles at exactly distance k. With no zeros, the distance is half
     /// the total jump size of v - u (padded with 0 at both ends), so v - u is built from blocks of alternating sign
     /// whose heights add up to k.
-    /// @param n Number of positions.
     /// @param N Maximum position value.
     /// @param k Distance between the profiles.
     /// @return The source and target profiles, values in [1, N].

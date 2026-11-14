@@ -16,9 +16,6 @@
 #include <vector>
 
 /// @brief Times one call of an algorithm on a pair of profiles.
-/// @param algorithm Algorithm to run.
-/// @param u Source profile.
-/// @param v Target profile.
 /// @param k Expected distance, checked against the result.
 /// @return Elapsed time in nanoseconds.
 /// @throws std::runtime_error if the algorithm doesn't return k.
@@ -89,7 +86,6 @@ void benchmarks::cntp()
 
     const nlohmann::json benchmark = {{"n", n}, {"repeats", repeats}, {"seed", seed}, {"results", results}};
 
-    // Local time, e.g. benchmark_cntp_2026_11_10_14_05.json
     const std::time_t now = std::time(nullptr);
 
     std::ostringstream name;
