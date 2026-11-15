@@ -25,6 +25,7 @@
 *.nav
 *.snm
 *.vrb
+main.bbl-SAVE-ERROR
 
 # PDF and DVI output files (optional, if you don't want to track them)
 *.pdf

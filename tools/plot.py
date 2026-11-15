@@ -5,9 +5,9 @@ Usage:
     python3 tools/plot.py PATH [--k K]
 
 Example:
-    python3 tools/plot.py output/benchmark_cntp_2026_11_10_15_21.json --k 16
+    python3 tools/plot.py output/benchmark_cntp_2026_11_15_13_34.json --k 16
 
-For each distance k (or only the given one), saves <name>_k<k>.png to the output/ folder in
+For each distance k (or only the given one), saves <name>_k<k>.png to latex/assets/images/ in
 the project root, with the average time of each algorithm over increasing N and its standard
 deviation as error bars.
 """
@@ -19,7 +19,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "latex" / "assets" / "images"
 
 # Fixed order, so each algorithm keeps its color and marker in every figure
 ALGORITHMS = (

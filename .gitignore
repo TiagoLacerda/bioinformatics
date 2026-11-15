@@ -34,5 +34,3 @@
 # Misc
 /*.txt
 /*.json
-# Benchmark results and plots
-/output/

@@ -349,7 +349,7 @@
         \begin{column}{0.5\textwidth}
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=\textwidth]{assets/Images/piecewise.png}
+                \includegraphics[width=\textwidth]{assets/images/piecewise.png}
                 \caption{Função $f_i(d)$ \parencite{zeira2017linear}.}
             \end{figure}
         \end{column}
@@ -427,6 +427,31 @@
             \State $a_i \gets \max\{d_i^{min}, \min\{a_i, d_i^{max}\}\}$; $b_i \gets \max\{a_i, \min\{b_i, d_i^{max}\}\}$
         \end{algorithmic}
     \end{algorithm}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CNTP: Benchmark}
+
+    \begin{itemize}
+        \item Lema 3, Alg1 e Alg2 em C++ (g++ 16.1, \texttt{-O3}), Ryzen 7 5700X3D e 64 GB de RAM.
+        \item $n = 64$, $N \in \{2, 4, 8, \dots, 256\}$ e distância $k \in \{1, 2, 4, \dots, 64\}$.
+        \item Pares $(\mathbf{p}, \mathbf{q})$ sem zeros, com valores em $[1, N]$ e distância exatamente $k$.
+        \item 10 pares por $(N,k)$; os três algoritmos rodam sobre o mesmo par.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CNTP: Resultados}
+
+    \begin{figure}
+        \centering
+        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k8.png}
+        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k16.png}
+
+        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k32.png}
+        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k64.png}
+        \caption{Tempo médio por $N$, para $k \in \{8, 16, 32, 64\}$.}
+    \end{figure}
 \end{frame}
 
 \begin{frame}
@@ -562,6 +587,54 @@
     \end{algorithm}
 \end{frame}
 
+\begin{frame}
+    \frametitle{CN3: Benchmark}
+
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Artigo} \parencite{10.1007/978-3-319-43681-4_11}
+            \begin{itemize}
+                \small
+                \item DP e ILP (GUROBI v6.0.5), em Python.
+                \item Servidor com 16 CPUs de 2.6 GHz e 128 GB de RAM.
+                \item Geração das instâncias omitida.
+                \item Tempo médio por $n$ e $N$.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Este trabalho}
+            \begin{itemize}
+                \small
+                \item DP-Alg1 e DP-Alg2, em C++ (g++ 16.1, \texttt{-O3}).
+                \item Ryzen 7 5700X3D e 64 GB de RAM.
+                \item $\mathbf{u}$ e $\mathbf{v}$ com valores uniformes em $[0,N]$.
+                \item $N$ de 2 a 8; $n$ de 25 a 100 (passo 25) e de 100 a 1000 (passo 100).
+                \item 5 instâncias por $(n,N)$.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CN3: Resultados do Artigo}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.85\textwidth]{assets/images/paper_cn3_fig_s1.png}
+        \caption{Tempo médio da DP e do ILP por $n$ e $N$ \parencite{10.1007/978-3-319-43681-4_11}.}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CN3: Resultados}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.9\textwidth]{assets/images/benchmark_cn3_2026_11_15_18_29.png}
+        \caption{Tempo médio do DP-Alg1 e do DP-Alg2 por $n$ e $N$.}
+    \end{figure}
+\end{frame}
+
 % \begin{frame}
 %     \frametitle{Copy-Number Triplet Problem}
 
@@ -618,7 +691,7 @@
 
     \begin{figure}[htbp]
         \centering
-        \includegraphics[width=0.4\textwidth]{Assets/Images/diploid.jpg}
+        \includegraphics[width=0.4\textwidth]{assets/images/diploid.jpg}
         \caption{Micrografia eletrônica de uma célula somática.}
         \label{fig:example}
     \end{figure}

@@ -197,3 +197,21 @@ std::pair<std::vector<int>, std::vector<int>> util::random_pair(const int &n, co
 
     return {u, v};
 }
+
+std::vector<int> util::random_profile(const int &n, const int &N)
+{
+    if (n < 0 || N <= 0)
+    {
+        throw std::invalid_argument("n must be non-negative and N positive");
+    }
+
+    std::uniform_int_distribution<int> value(0, N);
+    std::vector<int> u(n);
+
+    for (int &x : u)
+    {
+        x = value(engine());
+    }
+
+    return u;
+}

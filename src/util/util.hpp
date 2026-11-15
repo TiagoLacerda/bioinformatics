@@ -39,4 +39,8 @@ namespace util
     /// @return The source and target profiles, values in [1, N].
     /// @throws std::invalid_argument if n or N is not positive, k is negative, or k > n(N - 1).
     std::pair<std::vector<int>, std::vector<int>> random_pair(const int &n, const int &N, const int &k);
+
+    /// @brief Generates a profile with values drawn uniformly from [0, N].
+    /// @throws std::invalid_argument if n is negative or N is not positive.
+    std::vector<int> random_profile(const int &n, const int &N);
 }
