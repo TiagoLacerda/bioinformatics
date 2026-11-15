@@ -635,50 +635,19 @@
     \end{figure}
 \end{frame}
 
-% \begin{frame}
-%     \frametitle{Copy-Number Triplet Problem}
-
-%     \begin{itemize}
-%         % TODO: Classe de problema
-%         \item TODO: Classe de problema
-%     \end{itemize}
-% \end{frame}
-
-% \begin{frame}
-%     \frametitle{Copy-Number Triplet Problem}
-
-%     \begin{itemize}
-%         \item Denota-se $\Delta(\mathbf{u,v})$ o valor mínimo $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$ associado a uma solução $(\mathbf{m}, \sigma(\mathbf{m,u}), \sigma(\mathbf{m,v}))$.
-%         \item Diz-se \textit{ótima} uma trinca $(\mathbf{m}, \sigma(\mathbf{m,u}), \sigma(\mathbf{m,v}))$ que satisfaz $\Delta(\mathbf{u,v})$.
-%         \item $\Delta(\mathbf{u,v})$ é simétrico e finito. Ainda, se $\delta_\sigma(\mathbf{u,v})$ é finito, $\mathbf{m} \leftarrow \mathbf{u}$ é solução trivial para o CN3. O análogo vale para $\delta_\sigma(\mathbf{v,u})$.
-%     \end{itemize}
-% \end{frame}
-
-% \begin{frame}
-%     \frametitle{Copy-Number Triplet Problem}
-
-%     \begin{itemize}
-%         \item $N=\text{max}\{\text{max}_{i=1}^{n}\{u_i\},\text{max}_{i=1}^{n}\{v_i\}\}$
-%         \item Sejam $\alpha \in \{\sigma(\textbf{m,u}),\sigma(\textbf{m,v})\}$ e $w \in \{-,+\}$, então
-        
-%         \begin{equation*}
-%             co(\alpha,w,i)=\sum_{(s,t,b) \, \in \, \alpha \, : \, s \le i \le t, \, sinal(b) \, = \, w} |b|.
-%         \end{equation*}
-%     \end{itemize}
-% \end{frame}
-
 \begin{frame}
     \frametitle{Copy-Number Tree}
 
-    Uma \textit{copy-number tree} $T$ é uma árvore binária cheia enraizada, com vértices $V(T)$, raíz $r(T)$, arestas $E(T)$ e folhas $L(T)$, tal que
+    Uma \textit{copy-number tree} $T$ é uma árvore binária cheia enraizada, com vértices $V(T)$, raiz $r(T)$, arestas $E(T)$ e folhas $L(T)$, tal que
 
     \bigbreak
 
     \begin{itemize}
         \item Vértices correspondem a clones de cromossomos, ou seja, um perfil $\mathbf{y}_i$
-        \item A raíz corresponde ao \textit{clone normal}. Assumindo ser diploide, corresponde ao cromossomo onde todas as posições têm valor 2.
-        % TODO: Verificar se a ordem da transformação está correta (i em j ou j em i) 
-        \item Arestas entre vértices quaisquer $v_i$ e $v_j$ correspondem a uma sequência de eventos $\sigma(i,j)$ que transformam o vértice $\mathbf{y}_j$ em $\mathbf{y}_i$
+        \item A raiz é o \textit{clone normal}, diploide: todas as posições têm valor 2.
+        \item Arestas entre vértices quaisquer $v_i$ e $v_j$ correspondem a uma sequência de eventos $\sigma(i,j)$ que transformam o vértice $\mathbf{y}_i$ em $\mathbf{y}_j$
+        \item O custo de uma aresta $(v_i,v_j)$ de $T$ é o custo $\delta_\sigma(i,j)$ de sua sequência de eventos $\sigma(i,j)$.
+        \item O custo $\Delta(T)$ de uma CNT $T$ é a soma dos custos de todas as arestas de $T$.
     \end{itemize}
 \end{frame}
 
@@ -698,19 +667,9 @@
 \end{frame}
 
 \begin{frame}
-    \frametitle{Copy-Number Tree}
+    \frametitle{\textbf{\textit{Copy-Number Tree Problem}}}
 
-    \begin{itemize}
-        \item O custo de uma aresta $(v_i,v_j)$ de $T$ é o custo $\delta_\sigma(i,j)$ de sua sequência de eventos $\sigma(i,j)$.
-        \item O custo $\Delta(T)$ de uma CNT $T$ é a soma dos custos de todas as arestas de $T$.
-        \item Seja $e \in \mathbb{N}$ um limite superior para os valores das posições de qualquer perfil em $T$
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Tree Problem}
-
-    \textbf{CNT}: Dados $\mathbf{c_1, ..., c_k}$ perfis com $n$ posições e um inteiro $e$, encontrar uma CNT $T^*$, tal que
+    \textbf{CNT}: Dados $\mathbf{c_1, ..., c_k}$ perfis com $n$ posições e um inteiro $e$, limite superior para os valores das posições de qualquer perfil em $T^*$, encontrar uma CNT $T^*$, tal que
 
     \bigbreak
 
@@ -722,38 +681,22 @@
 
     \bigbreak
 
-    O \textit{Copy-Number Triplet Problem} equivale ao caso $k = 2$
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Tree Problem}
-
     \begin{itemize}
-        \item $r(T)$ é $\{2,2,...,2\}$ por definição. O mesmo vale para $T^*$
-        \item Para que $T$ seja estritamente binária, é possível separar ou colapsar nós internos sem perda de generalidade
-        % TODO: Explicitar o retorno sendo o menor custo entre as duas instâncias?
-        % TODO: É este o mecanismo quando k não é potência de 2?
-        \item Caso $d(r(T)) = 1$, resolve-se uma segunda instância do problema $(\mathbf{c_1,...,c_k,c_{k+1}}, e)$ onde $\mathbf{c_{k+1}} = \{2,...,2\}$
+        \item Classe: \textbf{NP}-difícil (redução do \textit{Maximum Parsimony Phylogeny}).
+        \item Algoritmos:
+        \begin{itemize}
+            \item PLI: $O(k^2n+kn\log e)$ variáveis e $O(k^2n+kn\log e)$ restrições \parencite{10.1007/978-3-319-43681-4_11}
+        \end{itemize}
     \end{itemize}
 \end{frame}
 
 \begin{frame}
-    \frametitle{Copy-Number Tree Problem}
+    \frametitle{CNT: Observações}
 
     \begin{itemize}
-        \item NP-difícil (\textit{Minimum Parsimony Philogeny})
-        \item PLI com $O(k^2n+kn\,log\,e)$ variáveis e $O(k^2n+kn\,log\,e)$ restrições.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Trabalhos Relacionados}
-
-    \fullcite{cordonnier}
-
-    \begin{itemize}
-        \item Framework com função de custo por alteração
-        \item NP-hardness para janelas de tamanho arbitrário.
+        \item Sempre existe solução: o perfil diploide é ancestral de qualquer outro perfil.
+        \item Exigir que $T$ seja binária cheia não perde generalidade: vértices com mais de dois filhos são separados, e vértices internos com um só filho (exceto a raiz) são colapsados.
+        \item Como a raiz é fixa, ela pode ter um só filho. Para cobrir esse caso, resolve-se também a instância $(\mathbf{c_1,...,c_k,c_{k+1}}, e)$ com $\mathbf{c_{k+1}} = (2,...,2)$, e fica-se com a árvore de menor custo entre as duas.
     \end{itemize}
 \end{frame}
 
