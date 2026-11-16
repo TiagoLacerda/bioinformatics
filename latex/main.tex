@@ -9,6 +9,8 @@
 \usepackage{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing,positioning}
 
 \makeatletter
 \renewcommand\floatc@ruled[2]{{\@fs@cfont #2}\par}
@@ -785,6 +787,154 @@
     \bigbreak
 
     Como a construção é polinomial, o CNT é \textbf{NP}-difícil.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Futuros}
+
+    \begin{itemize}
+        \small
+        \item Implementar os PLIs do CN3 e do CNT e seus \textit{benchmarks}.
+        \item Corrigir a redução MPP $\to$ CNT \parencite{10.1007/978-3-319-43681-4_11}:
+        \begin{itemize}
+            \small
+            \item Permitir que a raiz do MPP tenha um único filho (ou incluir uma folha $(0, ..., 0)$), espelhando $\mathbf{c_{k+1}}$.
+            \item Usar muros de tamanho ímpar, que começam e terminam em 2, com $W$ igual ao número de 1s nos muros.
+        \end{itemize}
+    \end{itemize}
+
+    \vfill
+
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \centering
+            \scriptsize
+            Raiz do MPP com dois filhos
+
+            \medskip
+
+            \begin{tikzpicture}[
+                    level distance=9mm,
+                    every node/.style={inner sep=1.5pt},
+                    edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                    label/.style={midway,font=\tiny,inner sep=2pt},
+                    level 1/.style={sibling distance=15mm},
+                    level 2/.style={sibling distance=11mm}
+                ]
+                \node (mpp) {$0000$}
+                    child {node {$1000$} edge from parent node[label,left] {1}}
+                    child {node {$1001$} edge from parent node[label,right] {2}};
+
+                \node (cnt) at (3.3,0) {$2 \cdots 2$}
+                    child {node {$\mathbf{c_3}$} edge from parent node[label,left] {0}}
+                    child {node {$\phi(1000)$}
+                        child {node {$\mathbf{c_1}$} edge from parent node[label,left] {0}}
+                        child {node {$\mathbf{c_2}$} edge from parent node[label,right] {1}}
+                        edge from parent node[label,right] {$W{+}1$}};
+
+                \node at (0,-2.5) {MPP: 3};
+                \node at (3.3,-2.5) {CNT: $W + 2$};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \scriptsize
+            Paridade dos muros
+
+            \medskip
+
+            \begin{tikzpicture}[
+                    cell/.style={draw,minimum size=4mm,inner sep=0pt},
+                    true/.style={cell,fill=primary!25},
+                    brace/.style={decorate,decoration={brace,mirror,amplitude=2pt}}
+                ]
+                \node[anchor=east] at (0.1,0) {par};
+                \foreach \v/\s [count=\i] in {2/cell,1/cell,1/true,2/cell,1/cell}
+                    \node[\s] at (0.4*\i,0) {\v};
+                \draw[brace] (0.6,-0.28) -- (1.4,-0.28) node[midway,below=2pt] {1 deleção para os dois};
+
+                \node[anchor=east] at (0.1,-1.4) {ímpar};
+                \foreach \v/\s [count=\i] in {1/cell,2/cell,1/true,2/cell,1/cell}
+                    \node[\s] at (0.4*\i,-1.4) {\v};
+                \draw[brace] (1.0,-1.68) -- (1.4,-1.68) node[midway,below=2pt] {deleção própria};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Futuros}
+
+    \begin{itemize}
+        \small
+        \item Implementar os PLIs do CN3 e do CNT e seus \textit{benchmarks}.
+        \item Corrigir a redução MPP $\to$ CNT \parencite{10.1007/978-3-319-43681-4_11}:
+        \begin{itemize}
+            \small
+            \item Permitir que a raiz do MPP tenha um único filho (ou incluir uma folha $(0, ..., 0)$), espelhando $\mathbf{c_{k+1}}$.
+            \item Usar muros de tamanho ímpar, que começam e terminam em 2, com $W$ igual ao número de 1s nos muros.
+        \end{itemize}
+    \end{itemize}
+
+    \vfill
+
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \centering
+            \scriptsize
+            Raiz do MPP com um filho
+
+            \medskip
+
+            \begin{tikzpicture}[
+                    level distance=9mm,
+                    every node/.style={inner sep=1.5pt},
+                    edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                    label/.style={midway,font=\tiny,inner sep=2pt},
+                    level 1/.style={sibling distance=15mm},
+                    level 2/.style={sibling distance=11mm}
+                ]
+                \node (mpp) {$0000$}
+                    child {node {$1000$}
+                        child {node {$1000$} edge from parent node[label,left] {0}}
+                        child {node {$1001$} edge from parent node[label,right] {1}}
+                        edge from parent node[label,right] {1}};
+
+                \node (cnt) at (3.3,0) {$2 \cdots 2$}
+                    child {node {$\mathbf{c_3}$} edge from parent node[label,left] {0}}
+                    child {node {$\phi(1000)$}
+                        child {node {$\mathbf{c_1}$} edge from parent node[label,left] {0}}
+                        child {node {$\mathbf{c_2}$} edge from parent node[label,right] {1}}
+                        edge from parent node[label,right] {$W{+}1$}};
+
+                \node at (0,-2.5) {MPP: 2};
+                \node at (3.3,-2.5) {CNT: $W + 2$};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \scriptsize
+            Paridade dos muros
+
+            \medskip
+
+            \begin{tikzpicture}[
+                    cell/.style={draw,minimum size=4mm,inner sep=0pt},
+                    true/.style={cell,fill=primary!25},
+                    brace/.style={decorate,decoration={brace,mirror,amplitude=2pt}}
+                ]
+                \node[anchor=east] at (0.1,0) {par};
+                \foreach \v/\s [count=\i] in {2/cell,1/cell,1/true,2/cell,1/cell}
+                    \node[\s] at (0.4*\i,0) {\v};
+                \draw[brace] (0.6,-0.28) -- (1.4,-0.28) node[midway,below=2pt] {1 deleção para os dois};
+
+                \node[anchor=east] at (0.1,-1.4) {ímpar};
+                \foreach \v/\s [count=\i] in {1/cell,2/cell,1/true,2/cell,1/cell}
+                    \node[\s] at (0.4*\i,-1.4) {\v};
+                \draw[brace] (1.0,-1.68) -- (1.4,-1.68) node[midway,below=2pt] {deleção própria};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \begin{frame}[allowframebreaks]
