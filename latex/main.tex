@@ -700,6 +700,93 @@
     \end{itemize}
 \end{frame}
 
+\begin{frame}
+    \frametitle{\textit{Maximum Parsimony Phylogeny}}
+
+    \textbf{MPP}: Dados vetores binários $\mathbf{b_1, ..., b_k}$ de tamanho $n$ e um inteiro $h$, existe uma árvore binária cheia $T$ tal que
+
+    \bigbreak
+
+    \begin{itemize}
+        \item $T$ possui $k$ folhas rotuladas por $\mathbf{b_1, ..., b_k}$
+        \item A raiz de $T$ é rotulada por $(0, ..., 0)$
+        \item $\Delta(T)$, a soma das distâncias de Hamming entre os vetores de cada aresta, é no máximo $h$?
+    \end{itemize}
+
+    \bigbreak
+
+    \begin{itemize}
+        \item Classe: \textbf{NP}-completo \parencite{FOULDS198243}.
+        \item Redução para o CNT: uma troca de bit vira um evento sobre uma única posição.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Redução: Construção}
+
+    \begin{itemize}
+        \small
+        \item $e = 2$ e $k + 1$ perfis com $n + (n-1)nk$ posições.
+        \item $\mathbf{c_i} = \phi(b_{i,1})\,\Omega\,\phi(b_{i,2})\,\Omega \cdots \Omega\,\phi(b_{i,n})$, com $\phi(1) = 1$ e $\phi(0) = 2$ nas \textbf{posições verdadeiras}.
+        \item $\Omega = (2, 1, 2, 1, \dots)$ é um \textbf{muro} de tamanho $nk$: impede que um evento de custo baixo cubra mais de uma posição verdadeira.
+        \item $\mathbf{c_{k+1}} = (2, ..., 2)$: faz com que os muros sejam criados uma única vez, logo abaixo da raiz.
+        \item $W = (n-1)nk/2$ é o número de posições com valor 1 nos muros, ou seja, o custo de criá-los.
+    \end{itemize}
+
+    \bigbreak
+
+    \textbf{Afirmação}: o MPP admite $T$ com $\Delta(T) \le h$ se e somente se o CNT admite $T'$ com $\Delta(T') \le h + W$.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Redução: Exemplo}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{assets/images/paper_cnt_fig_2.png}
+        \caption{Instância e solução do MPP (esquerda) e do CNT (direita); posições afetadas em azul \parencite{10.1007/978-3-319-43681-4_11}.}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Redução: MPP $\Rightarrow$ CNT}
+
+    Dada $T$ com $\Delta(T) \le h$, constrói-se $T'$:
+
+    \bigbreak
+
+    \begin{itemize}
+        \item A raiz $(2, ..., 2)$ tem dois filhos: a folha $\mathbf{c_{k+1}}$, com custo 0, e $\phi(0, ..., 0)$ com os muros, com custo $W$ (uma deleção para cada 1 dos muros).
+        \item Cada vértice $\mathbf{b_i}$ de $T$ vira $\phi(\mathbf{b_i})$ em $T'$.
+        \item Cada troca de bit vira um evento sobre uma única posição verdadeira: $0 \to 1$ é uma deleção e $1 \to 0$ é uma amplificação.
+        \item Logo, $\Delta(T') = \Delta(T) + W \le h + W$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Redução: CNT $\Rightarrow$ MPP}
+
+    Dada $T'$ com $\Delta(T') \le h + W$:
+
+    \bigbreak
+
+    \begin{itemize}
+        \small
+        \item Se $h \ge nk + 1$: a árvore com todos os vértices internos rotulados por $(0, ..., 0)$ custa no máximo $nk \le h$.
+        \item Se $h \le nk$ (com $n \ge 4$, logo $h < W$), então $\Delta(T') < 2W$:
+        \begin{itemize}
+            \small
+            \item A raiz separa $\mathbf{c_{k+1}}$ das demais folhas; caso contrário, os muros seriam criados duas vezes, com custo $\ge 2W$.
+            \item Nenhum evento cobre duas posições verdadeiras: com $e = 2$ e folhas sem zeros, um evento só se aplica a um intervalo de valores iguais, e nivelar um muro exige $\ge nk$ eventos, com custo $> h$.
+            \item Cada evento altera no máximo uma posição verdadeira, então $\phi^{-1}$ aplicado aos vértices de $T'$ dá uma filogenia $T$ com $\Delta(T) \le h$.
+        \end{itemize}
+    \end{itemize}
+
+    \bigbreak
+
+    Como a construção é polinomial, o CNT é \textbf{NP}-difícil.
+\end{frame}
+
 \begin{frame}[allowframebreaks]
     \frametitle{Referências}
     \printbibliography
