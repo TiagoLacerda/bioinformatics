@@ -543,6 +543,60 @@
     $h = 1$: CNT $\Delta(T') = W + 1 \le h + W$, mas MPP $\Delta(T) = 4 > h$.
 \end{frame}
 
+\begin{frame}
+    \frametitle{Pequena e grande parcimônia}
+
+    \begin{itemize}
+        \small
+        \item \textbf{Grande parcimônia}: dadas as folhas, encontrar a topologia e os rótulos internos de custo mínimo. O MPP e o CNT são deste tipo.
+        \item \textbf{Pequena parcimônia}: dada também a topologia, encontrar apenas os rótulos internos.
+        \item No MPP, cada posição pode ser resolvida separadamente, por um algoritmo rápido sobre a árvore \parencite{Fitch1971,Sankoff1975}.
+        \item No CNT, os eventos cobrem segmentos, então as posições não são independentes.
+    \end{itemize}
+
+    \vfill
+
+    \begin{center}
+        \scriptsize
+        \begin{tikzpicture}[
+                level distance=8mm,
+                every node/.style={inner sep=1.5pt},
+                edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                level 1/.style={sibling distance=16mm},
+                level 2/.style={sibling distance=10mm}
+            ]
+            \node at (0,0.55) {Grande: topologia e rótulos};
+            \node[draw,dashed,rounded corners,minimum width=26mm,minimum height=10mm] at (0,-0.6) {?};
+            \foreach \x/\l in {-1.2/\mathbf{c_1},-0.4/\mathbf{c_2},0.4/\mathbf{c_3},1.2/\mathbf{c_4}}
+                \node at (\x,-1.6) {$\l$};
+
+            \node at (5,0.55) {Pequena: apenas rótulos};
+            \node at (5,0) {$2 \cdots 2$}
+                child {node {?}
+                    child {node {$\mathbf{c_1}$}}
+                    child {node {$\mathbf{c_2}$}}}
+                child {node {?}
+                    child {node {$\mathbf{c_3}$}}
+                    child {node {$\mathbf{c_4}$}}};
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalhos Futuros}
+
+    A dificuldade do MPP vem da escolha da topologia, então a redução não diz nada sobre a pequena parcimônia do CNT:
+
+    \bigbreak
+
+    \begin{itemize}
+        \small
+        \item \textbf{Complexidade}: a pequena parcimônia do CNT é \textbf{NP}-difícil quando $k$ faz parte da entrada?
+        \item \textbf{PLI}: implementar o PLI do CNT e fixar a topologia, obtendo uma solução exata para comparação.
+        \item \textbf{Algoritmos}: como o CNT é \textbf{NP}-difícil, buscar algoritmos aproximados, parametrizados (por exemplo, em $k$ ou $e$) ou heurísticos para resolvê-lo.
+    \end{itemize}
+\end{frame}
+
 \begin{frame}[allowframebreaks]
     \frametitle{Referências}
     \printbibliography
