@@ -7,23 +7,8 @@
 \addbibresource{references.bib}
 \usepackage{graphicx}
 \usepackage{xcolor}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathreplacing,positioning}
-
-\makeatletter
-\renewcommand\floatc@ruled[2]{{\@fs@cfont #2}\par}
-\makeatother
-\renewcommand{\algorithmicrequire}{\textbf{Entrada:}}
-\renewcommand{\algorithmicensure}{\textbf{Saída:}}
-\renewcommand{\algorithmicfor}{\textbf{para}}
-\renewcommand{\algorithmicdo}{\textbf{faça}}
-\renewcommand{\algorithmicif}{\textbf{se}}
-\renewcommand{\algorithmicthen}{\textbf{então}}
-\renewcommand{\algorithmicelse}{\textbf{senão}}
-\renewcommand{\algorithmicend}{\textbf{fim}}
-\renewcommand{\algorithmicreturn}{\textbf{retorne}}
 
 % \usefonttheme[onlymath]{serif}
 \usefonttheme{serif}
@@ -41,7 +26,7 @@
 \setbeamertemplate{bibliography item}{}
 \setbeamertemplate{frametitle continuation}{}
 
-\title{Problemas em \textit{Copy-Number Profiles}}
+\title{\textit{Copy-Number Tree Problem}}
 \author{Tiago Maia de Lacerda Brasil}
 \institute{PPGC - IC/UFF}
 \date{2026}
@@ -80,562 +65,63 @@
     \begin{itemize}
         \item Filogenética Computacional
         \item Estudo da evolução de células tumorais (câncer)
-        \item \textbf{\textit{Copy Number Triplet}}
         \item \textbf{\textit{Copy Number Tree}}
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Trabalho Relacionado}
-
-    \fullcite{zeira2017linear}
-
-    \begin{itemize}
-        \item \textbf{\textit{Copy Number Transformation Problem}}
     \end{itemize}
 \end{frame}
 
 \begin{frame}
     \frametitle{Copy-Number Profile}
 
-    Representação de um cromossomo como uma sequência de \textbf{posições} enumeradas de 1 a $n$ da esquerda para a direita.
-
-    \begin{equation*}
-        \mathbf{y}_i = \left[ y_{i,s} \right]
-    \end{equation*}
-    
-    \begin{itemize}
-        \item $1 \le s \le n$
-        \item $y_{i,s} \in \mathbb{N}$ 
-    \end{itemize}
-
-    \begin{equation*}
-        \text{ e.g. }n=3, \, y_i=[2,3,1]
-    \end{equation*}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Operation}
-
-    Operação, ou evento, sobre um CNP da forma $(s, t, b)$, onde
+    Um perfil $\mathbf{y}_i = [y_{i,1}, \dots, y_{i,n}]$, com $y_{i,s} \in \mathbb{N}$, dá o número de cópias de cada uma das $n$ posições de um cromossomo, da esquerda para a direita.
 
     \bigbreak
 
     \begin{itemize}
-        \item $1 \le s, t \le n$
-        \item $s \le t$
-        \item $b \in \mathbb{Z}$
+        \item $[2,3,1,4,5]$: a posição 2 tem 3 cópias, e a posição 3, uma.
     \end{itemize}
 
     \bigbreak
 
-    Assim, um evento $(s,t,b)$ em um perfil $\mathbf{y}_i$ produz um perfil $\mathbf{y}_i'$ tal que:
-
-    \begin{equation*}
-        y'_{i,\ell} = \begin{cases}
-            \text{max}\{y_{i,\ell} + b, 0\}, &
-            \text{se } s \le \ell \le t \text{ e } y_{i,\ell} \ne 0 \\
-            y_{i,\ell}, &
-            \text{caso contrário}
-        \end{cases}
-    \end{equation*}
+    Uma célula humana normal é diploide: todas as posições têm valor 2.
 \end{frame}
 
 \begin{frame}
     \frametitle{Copy-Number Operation}
 
-    Exemplos de eventos:
+    Um evento $(s, t, b)$, com $1 \le s \le t \le n$ e $b \in \mathbb{Z}$, soma $b$ às posições $s, \dots, t$ de um perfil, sem descer abaixo de 0.
 
     \bigbreak
 
-    \begin{center}
-        \begin{itemize}
-            \item $(2,4,\textcolor{red}{-2})$:
-            \begin{equation*}
-                [2,3,1,4,5] \mapsto [2,\textcolor{red}{\overline{\textcolor{black}{1,0,2}}},5]
-            \end{equation*}
-            \item $(1,5,\textcolor{blue}{+1})$:
-            \begin{equation*}
-                [2,1,0,2,5] \mapsto [\textcolor{blue}{\overline{\textcolor{black}{3,2,0,3,6}}}]
-            \end{equation*}
-        \end{itemize}
-    \end{center}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Copy-Number Operation}
-
-    Exemplos de eventos:
+    \begin{itemize}
+        \item $(2,4,\textcolor{red}{-2})$: $[2,3,1,4,5] \mapsto [2,\textcolor{red}{\overline{\textcolor{black}{1,0,2}}},5]$
+        \item $(1,5,\textcolor{blue}{+1})$: $[2,1,0,2,5] \mapsto [\textcolor{blue}{\overline{\textcolor{black}{3,2,0,3,6}}}]$
+    \end{itemize}
 
     \bigbreak
 
-    \begin{center}
-        \begin{itemize}
-            \item $(2,4,\textcolor{red}{-2})$:
-            \begin{equation*}
-                [2,3,1,4,5] \mapsto [2,\textcolor{red}{\overline{\textcolor{black}{1,0,2}}},5]
-            \end{equation*}
-            \item $(1,5,\textcolor{blue}{+1})$:
-            \begin{equation*}
-                [2,1,0,2,5] \mapsto [\textcolor{blue}{\overline{\textcolor{black}{3,2,0,3,6}}}]
-            \end{equation*}
-        \end{itemize}
-
-        \bigbreak
-
-        \begin{itemize}
-            \item A ordem dos eventos importa
-            \item Uma posição $\ell$, quando perdida, não pode ser recuperada 
-            \item Pode não haver uma sequência de eventos que leve de um determinado perfil a outro
-        \end{itemize}
-    \end{center}
+    Uma posição que chega a 0 não pode ser recuperada.
 \end{frame}
 
 
 \begin{frame}
     \frametitle{Copy-Number Transformation}
 
-    Uma sequência de \textit{Copy-Number Operations}.
+    Uma sequência de eventos $\sigma(\mathbf{p,q})$ que transforma $\mathbf{p}$ em $\mathbf{q}$, com custo $\delta_\sigma(\mathbf{p,q}) = \sum_{(s,t,b) \in \sigma(\mathbf{p,q})} |b|$.
 
     \bigbreak
-
-    Exemplos de transformações:
-
-    \bigbreak
-
-    \begin{center}
-        \begin{itemize}
-            \item $\sigma = \langle (2,4,\textcolor{blue}{+1}), (3,5,\textcolor{red}{-2}) \rangle$:
-            \begin{equation*}
-                [2,2,2,2,2] \mapsto [2,\textcolor{blue}{\overline{\textcolor{black}{3,3,3}}},2] \mapsto [2,3,\textcolor{red}{\overline{\textcolor{black}{1,1,0}}}]
-            \end{equation*}
-            \item $\sigma' = \langle (3,5,\textcolor{red}{-2}), (2,4,\textcolor{blue}{+1}) \rangle$:
-            \begin{equation*}
-                [2,2,2,2,2] \mapsto [2,2,\textcolor{red}{\overline{\textcolor{black}{0,0,0}}}] \mapsto [2,\textcolor{blue}{\overline{\textcolor{black}{3,0,0}}},0]
-            \end{equation*}
-        \end{itemize}
-    \end{center}
-\end{frame}
-
-% TODO: Insert a slide with supporting claims for segmental additions and deletions being relevant to model real cases.
-
-\begin{frame}
-    \frametitle{Custo de uma Transformação}
-
-    \begin{itemize}
-        \item O custo de um evento $(s,t,b)$ é o número de alterações $|b|$
-        \item O custo de uma sequência de eventos $\sigma(\mathbf{p,q})$, que transforma $\mathbf{p}$ em $\mathbf{q}$, é a soma dos custos de seus eventos, ou seja
-    \end{itemize}
-
-    \begin{equation*}
-        \delta_\sigma(\mathbf{p,q}) = \sum_{(s,t,b) \in \sigma(\mathbf{p,q})}|b|.
-    \end{equation*}
-\end{frame}
-
-\begin{frame}
-    \frametitle{\textbf{\textit{Copy Number Transformation Problem}}}
-
-    \begin{itemize}
-        \item \textbf{Entrada:} dois CNPs $\mathbf{p}$ e $\mathbf{q}$ com $n$ posições.
-        \item \textbf{Saída:} número mínimo de CNOs que transformam $\mathbf{p}$ em $\mathbf{q}$ (ou $\infty$, caso não exista tal sequência).
-        \item $N = \max_i \max\{p_i, q_i\}$: maior número de cópias de uma posição em $\mathbf{p}$ ou $\mathbf{q}$.
-    \end{itemize}
-
-    \bigbreak
-
-    \begin{itemize}
-        \item Neste problema, os CNOs são \textbf{unitários}: eventos $(s,t,b)$ com $|b| = 1$, ou seja, $b \in \{-1,+1\}$.
-        \item Classe: $\mathbf{P}$ (solucionável em tempo polinomial).
-        \item Algoritmos:
-        \begin{itemize}
-            \item Lema 3: tempo $O(nN^4)$ \parencite{10.1007/978-3-319-43681-4_11}
-            \item Alg1: tempo $O(nN^2)$ \parencite{zeira2017linear}
-            \item Alg2: tempo $O(n)$ \parencite{zeira2017linear}
-        \end{itemize}
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Lema 3}
-
-    {\small $G[i,d,a]$: custo mínimo de transformar $p_1, \dots, p_i$ em $q_1, \dots, q_i$, com exatamente $d$ deleções e $a$ amplificações afetando a posição $i$ \parencite{10.1007/978-3-319-43681-4_11}.}
-
-    \vspace{-0.5em}
-
-    \begin{algorithm}[H]
-        \footnotesize
-        \caption{Lema 3}
-        \begin{algorithmic}
-            \Require $\mathbf{p}, \mathbf{q}$ com $n$ posições
-            \Ensure custo mínimo de uma sequência que transforma $\mathbf{p}$ em $\mathbf{q}$
-            \For{$i \gets 1, \dots, n$ \textbf{e} $0 \le d, a \le N$}
-                \If{$q_i > 0$ \textbf{e} ($d \ge p_i$ \textbf{ou} $q_i \ne p_i - d + a$)}
-                    \State $G[i,d,a] \gets \infty$
-                \ElsIf{$q_i = 0$ \textbf{e} $d < p_i$}
-                    \State $G[i,d,a] \gets \infty$
-                \ElsIf{$i = 1$}
-                    \State $G[i,d,a] \gets d + a$
-                \Else
-                    \State $G[i,d,a] \gets \min_{0 \le d',a' \le N} \{G[i-1,d',a'] + \max\{d-d',0\}$
-                    \State \hspace{6em} $+ \max\{a-a',0\}\}$
-                \EndIf
-            \EndFor
-            \State \Return $\min_{0 \le d,a \le N} G[n,d,a]$
-        \end{algorithmic}
-    \end{algorithm}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Alg1: Observações}
-
-    Basta considerar CNTs ótimas que satisfazem quatro propriedades \parencite{zeira2017linear}:
-
-    \bigbreak
-
-    \begin{itemize}
-        \item \textbf{Ordenadas}: todas as deleções precedem todas as amplificações.
-        \item \textbf{Alongadas}: não há duas deleções (ou amplificações) em que uma termina na posição $i$ e a outra começa em $i+1$.
-        \item \textbf{Pulam zeros}: as deleções que cobrem um bloco de posições com $q_i = 0$ cobrem também as posições vizinhas, então não é preciso guardar informação dessas posições.
-        \item \textbf{Limitadas}: cada posição é afetada por no máximo $N$ deleções e $N$ amplificações.
-    \end{itemize}
-
-    \bigbreak
-
-    Como, se $q_i > 0$, o número de amplificações é determinado pelo de deleções ($a = d - u_i$), a dimensão $a$ da DP do Lema 3 pode ser removida.
-\end{frame}
-
-\begin{frame}
-    \frametitle{Alg1}
-
-    {\small $M[i,d]$: custo mínimo de transformar $p_1, \dots, p_i$ em $q_1, \dots, q_i$, com exatamente $d$ deleções afetando a posição $i$, onde $q_i > 0$ \parencite{zeira2017linear}.}
 
     \begin{itemize}
         \small
-        \item $u_i = p_i - q_i$ e $a(i,d) = d - u_i$
-        \item $prev(i)$: maior $j < i$ tal que $q_j > 0$
-        \item $Q_i = \max_{prev(i) < j < i}\{p_j\}$, ou $0$ se $prev(i) = i - 1$
-    \end{itemize}
-
-    \begin{algorithm}[H]
-        \footnotesize
-        \caption{Alg1}
-        \begin{algorithmic}
-            \Require $\mathbf{p}, \mathbf{q}$ com $n$ posições, $p_i > 0$ e $q_1, q_n > 0$
-            \Ensure $dist(\mathbf{p}, \mathbf{q})$
-            \For{$\max\{u_1, 0\} \le d < p_1$}
-                \State $M[1,d] \gets d + a(1,d)$
-            \EndFor
-            \For{$i \gets 2, \dots, n$ \textbf{tal que} $q_i > 0$ \textbf{e} $\max\{u_i, 0\} \le d < p_i$}
-                \State $M[i,d] \gets \min_{0 \le d' \le N} \{M[prev(i),d'] + \max\{d-d',0\}$
-                \State \hspace{6em} $+ \max\{a(i,d) - a(prev(i),d'),0\}$
-                \State \hspace{6em} $+ \max\{Q_i - \max\{d,d'\},0\}\}$
-            \EndFor
-            \State \Return $\min_{0 \le d \le N} M[n,d]$
-        \end{algorithmic}
-    \end{algorithm}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Alg2: Observações}
-
-    \begin{columns}
-        \begin{column}{0.5\textwidth}
-            \begin{itemize}
-                \small
-                \item Cada coluna $f_i(d) = M[i,d]$ é linear por partes, com no máximo três segmentos, de inclinações $0$, $1$ e $2$ \parencite{zeira2017linear}.
-                \item $f_i$ é descrita por apenas três valores: $base_i$, $a_i$ e $b_i$.
-                \item $base_i$, $a_i$ e $b_i$ são calculados em tempo constante a partir de $base_{prev(i)}$, $a_{prev(i)}$ e $b_{prev(i)}$.
-                \item $f_i$ é não decrescente, então $\min_d M[n,d] = base_n$.
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.5\textwidth}
-            \begin{figure}[htbp]
-                \centering
-                \includegraphics[width=\textwidth]{assets/images/piecewise.png}
-                \caption{Função $f_i(d)$ \parencite{zeira2017linear}.}
-            \end{figure}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Alg2}
-
-    Cada coluna $f_i(d) = M[i,d]$ é linear por partes, descrita por $base_i$, $a_i$ e $b_i$ \parencite{zeira2017linear}:
-
-    \begin{equation*}
-        f_i(d) = \begin{cases}
-            base_i, &
-            \text{se } d_i^{min} \le d \le a_i \\
-            (base_i - a_i) + d, &
-            \text{se } a_i \le d \le b_i \\
-            (base_i - a_i - b_i) + 2d, &
-            \text{se } b_i \le d \le d_i^{max}
-        \end{cases}
-    \end{equation*}
-
-    \begin{algorithm}[H]
-        \footnotesize
-        \caption{Alg2}
-        \begin{algorithmic}
-            \Require $\mathbf{p}, \mathbf{q}$ com $n$ posições, $p_i > 0$ e $q_1, q_n > 0$
-            \Ensure $dist(\mathbf{p}, \mathbf{q})$
-            \State $base_0 \gets 0$; $a_0 \gets 0$; $b_0 \gets 0$; $u_0 \gets 0$
-            \For{$i \gets 1, \dots, n$ \textbf{tal que} $q_i > 0$}
-                \State $j \gets prev(i)$
-                \State $(a_i, b_i, base_i) \gets \Call{PiecewiseAlg}{p_i, q_i, Q_i, u_j, a_j, b_j, base_j}$
-            \EndFor
-            \State \Return $base_n$
-        \end{algorithmic}
-    \end{algorithm}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Alg2}
-
-    \vspace{-1em}
-
-    \begin{algorithm}[H]
-        \scriptsize
-        % Without the "end if" lines, so the whole algorithm fits in the slide
-        \algtext*{EndIf}
-        \caption{PiecewiseAlg}
-        \begin{algorithmic}
-            \Require $p_i, q_i, Q_i, u_j, a_j, b_j, base_j$
-            \Ensure $a_i, b_i, base_i$
-            \State $R_i \gets u_j - u_i$; $d_i^{min} \gets \max\{u_i, 0\}$; $d_i^{max} \gets \max\{p_i - 1, 0\}$
-            \If{$R_i \ge 0$}
-                \If{$Q_i \le a_j$}
-                    \State $a_i \gets a_j - R_i$; $b_i \gets b_j$
-                \ElsIf{$a_j < Q_i \le b_j$}
-                    \State $a_i \gets Q_i - R_i$; $b_i \gets b_j$
-                \ElsIf{$b_j < Q_i$}
-                    \State $a_i \gets b_j - R_i$; $b_i \gets Q_i$
-                \EndIf
-            \ElsIf{$R_i < 0$}
-                \If{$Q_i \le a_j$}
-                    \State $a_i \gets a_j$; $b_i \gets b_j - R_i$
-                \ElsIf{$a_j < Q_i \le b_j$}
-                    \State $a_i \gets Q_i$; $b_i \gets b_j - R_i$
-                \ElsIf{$b_j < Q_i$}
-                    \State $a_i \gets \min\{Q_i, b_j - R_i\}$; $b_i \gets \max\{Q_i, b_j - R_i\}$
-                \EndIf
-            \EndIf
-            \State $base_i \gets base_j + \max\{Q_i - a_j, 0\} + \begin{cases}
-                0, & \text{se } d_i^{min} \le a_i \\
-                d_i^{min} - a_i, & \text{se } a_i < d_i^{min} \le b_i \\
-                2d_i^{min} - a_i - b_i, & \text{se } b_i < d_i^{min} \le d_i^{max}
-            \end{cases}$
-            \State $a_i \gets \max\{d_i^{min}, \min\{a_i, d_i^{max}\}\}$; $b_i \gets \max\{a_i, \min\{b_i, d_i^{max}\}\}$
-        \end{algorithmic}
-    \end{algorithm}
-\end{frame}
-
-\begin{frame}
-    \frametitle{CNTP: Benchmark}
-
-    \begin{itemize}
-        \item Lema 3, Alg1 e Alg2 em C++ (g++ 16.1, \texttt{-O3}), Ryzen 7 5700X3D e 64 GB de RAM.
-        \item $n = 64$, $N \in \{2, 4, 8, \dots, 256\}$ e distância $k \in \{1, 2, 4, \dots, 64\}$.
-        \item Pares $(\mathbf{p}, \mathbf{q})$ sem zeros, com valores em $[1, N]$ e distância exatamente $k$.
-        \item 10 pares por $(N,k)$; os três algoritmos rodam sobre o mesmo par.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{CNTP: Resultados}
-
-    \begin{figure}
-        \centering
-        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k8.png}
-        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k16.png}
-
-        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k32.png}
-        \includegraphics[height=0.36\textheight]{assets/images/benchmark_cntp_2026_11_15_13_34_k64.png}
-        \caption{Tempo médio por $N$, para $k \in \{8, 16, 32, 64\}$.}
-    \end{figure}
-\end{frame}
-
-\begin{frame}
-    \frametitle{\textbf{\textit{Copy-Number Triplet Problem}}}
-
-    \textbf{CN3}: Dados perfis $\mathbf{u}$ e $\mathbf{v}$ com $n$ posições, encontrar um perfil $\mathbf{m}$ com $n$ posições e duas sequências de eventos $\sigma(\mathbf{m,u})$ e $\sigma(\mathbf{m,v})$ tais que:
-
-    \bigbreak
-
-    \begin{itemize}
-        \item $\sigma(\mathbf{m,u})$ produz $\mathbf{u}$ a partir de $\mathbf{m}$
-        \item $\sigma(\mathbf{m,v})$ produz $\mathbf{v}$ a partir de $\mathbf{m}$
-        \item $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$ é mínimo
+        \item $\langle (2,4,\textcolor{blue}{+1}), (3,5,\textcolor{red}{-2}) \rangle$: $[2,2,2,2,2] \mapsto [2,\textcolor{blue}{\overline{\textcolor{black}{3,3,3}}},2] \mapsto [2,3,\textcolor{red}{\overline{\textcolor{black}{1,1,0}}}]$
+        \item $\langle (3,5,\textcolor{red}{-2}), (2,4,\textcolor{blue}{+1}) \rangle$: $[2,2,2,2,2] \mapsto [2,2,\textcolor{red}{\overline{\textcolor{black}{0,0,0}}}] \mapsto [2,\textcolor{blue}{\overline{\textcolor{black}{3,0,0}}},0]$
     \end{itemize}
 
     \bigbreak
 
-    \begin{itemize}
-        \item Classe: desconhecida (problema em aberto).
-        \item Algoritmos:
-        \begin{itemize}
-            \item DP-Alg1: tempo $O(nN^{10})$ \parencite{10.1007/978-3-319-43681-4_11}
-            \item DP-Alg2: tempo $O(nN^7)$ \parencite{10.1007/978-3-319-43681-4_11}
-            \item PLI: $O(n)$ variáveis e $O(n)$ restrições \parencite{10.1007/978-3-319-43681-4_11}
-        \end{itemize}
-    \end{itemize}
+    As duas custam 3, mas levam a perfis diferentes: a ordem importa.
 \end{frame}
 
-\begin{frame}
-    \frametitle{DP-Alg1: Observações}
-
-    Extensão do Lema 3 para dois filhos \parencite{10.1007/978-3-319-43681-4_11}:
-
-    \bigbreak
-
-    \begin{itemize}
-        \item \textbf{Duas instâncias}: fixado $\mathbf{m}$, o custo é $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$, e cada termo é calculado pela DP do Lema 3. Os filhos compartilham apenas $m_i$ em cada posição.
-        \item \textbf{DP conjunta}: as duas DPs do Lema 3 são calculadas em paralelo, com $m_i$ como dimensão extra: $L[i,m,d_u,a_u,d_v,a_v]$.
-        \item \textbf{$m_{i-1}$ livre}: o custo de passar de $i-1$ para $i$ depende apenas das deleções e amplificações, então minimiza-se também sobre $m_{i-1}$.
-        \item \textbf{Limitadas}: existe solução ótima com sequências ordenadas, $m_i \le N$ e no máximo $N$ deleções e $N$ amplificações afetando cada posição, em cada filho (Lema 4).
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{DP-Alg1}
-
-    {\small $L_i = L[i,m,d_u,a_u,d_v,a_v]$: custo mínimo de transformar $m_1, \dots, m_i$ em $u_1, \dots, u_i$ e $v_1, \dots, v_i$, com $m_i = m$, $d_u$/$a_u$ deleções/amplificações afetando $i$ em $\sigma(\mathbf{m,u})$ e $d_v$/$a_v$ em $\sigma(\mathbf{m,v})$ \parencite{10.1007/978-3-319-43681-4_11}.}
-
-    \vspace{-0.5em}
-
-    \begin{algorithm}[H]
-        \tiny
-        % Without the "end if" lines, so the whole algorithm fits in the slide
-        \algtext*{EndIf}
-        \caption{DP-Alg1}
-        \begin{algorithmic}
-            \Require $\mathbf{u}, \mathbf{v}$ com $n$ posições
-            \Ensure custo mínimo $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$
-            \For{$i \gets 1, \dots, n$ \textbf{e} $0 \le m, d_u, a_u, d_v, a_v \le N$}
-                \If{$u_i > 0$ \textbf{e} ($d_u \ge m$ \textbf{ou} $u_i \ne m - d_u + a_u$)}
-                    \State $L_i \gets \infty$
-                \ElsIf{$v_i > 0$ \textbf{e} ($d_v \ge m$ \textbf{ou} $v_i \ne m - d_v + a_v$)}
-                    \State $L_i \gets \infty$
-                \ElsIf{$u_i = 0$ \textbf{e} $d_u < m$}
-                    \State $L_i \gets \infty$
-                \ElsIf{$v_i = 0$ \textbf{e} $d_v < m$}
-                    \State $L_i \gets \infty$
-                \ElsIf{$i = 1$}
-                    \State $L_i \gets d_u + a_u + d_v + a_v$
-                \Else
-                    \State $L_i \gets \min_{m',d_u',a_u',d_v',a_v'} \{L[i-1,m',d_u',a_u',d_v',a_v']$
-                    \State \hspace{6em} $+ \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\}$
-                    \State \hspace{6em} $+ \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$
-                \EndIf
-            \EndFor
-            \State \Return $\min_{m,d_u,a_u,d_v,a_v} L[n,m,d_u,a_u,d_v,a_v]$
-        \end{algorithmic}
-    \end{algorithm}
-\end{frame}
-
-\begin{frame}
-    \frametitle{DP-Alg2: Observações}
-
-    Mesma tabela da DP-Alg1, com menos entradas e transições \parencite{10.1007/978-3-319-43681-4_11}:
-
-    \bigbreak
-
-    \begin{itemize}
-        \item \textbf{Amplificações determinadas}: se $u_i > 0$, então $a_u = u_i - m + d_u$, e só essas entradas são guardadas (o análogo vale para $v_i > 0$). Como $u_i$ e $v_i$ nunca são ambos $0$ (Lema 1), no máximo um entre $a_u$ e $a_v$ é livre: espaço $O(nN^4)$.
-        \item \textbf{Transições determinadas}: se $u_{i-1} > 0$ e $v_{i-1} > 0$, então $a_u' = u_{i-1} - m' + d_u'$ e $a_v' = v_{i-1} - m' + d_v'$, e a transição percorre apenas $m', d_u', d_v'$: tempo $O(N^3)$ por entrada.
-        \item \textbf{Após um zero} (Lemas 6 e 7): se $u_{i-1} = 0$, eventos que cobrem $i$ podem ser estendidos até $i-1$ sem custo, então pode-se fixar $d_u' = \max\{d_u, m'\}$ e $a_u' = a_u$, e a transição percorre apenas $m', d_v'$: tempo $O(N^2)$ por entrada. O análogo vale para $v_{i-1} = 0$.
-    \end{itemize}
-\end{frame}
-
-\begin{frame}
-    \frametitle{DP-Alg2}
-
-    {\scriptsize $a_u = u_i - m + d_u$ se $u_i > 0$ (livre se $u_i = 0$); $a_u' = u_{i-1} - m' + d_u'$ se $u_{i-1} > 0$; análogo para $v$.}
-
-    \vspace{-0.5em}
-
-    \begin{algorithm}[H]
-        \tiny
-        % Without the "end if" lines, so the whole algorithm fits in the slide
-        \algtext*{EndIf}
-        \caption{DP-Alg2}
-        \begin{algorithmic}
-            \Require $\mathbf{u}, \mathbf{v}$ com $n$ posições, $u_i > 0$ \textbf{ou} $v_i > 0$
-            \Ensure custo mínimo $\delta_\sigma(\mathbf{m,u}) + \delta_\sigma(\mathbf{m,v})$
-            \For{$i \gets 1, \dots, n$ \textbf{e} $0 \le m, d_u, d_v \le N$ \textbf{e} $a_u, a_v$}
-                \If{$u_i > 0$ \textbf{e} ($d_u \ge m$ \textbf{ou} $a_u \notin [0,N]$)}
-                    \State $L_i \gets \infty$
-                \ElsIf{$v_i > 0$ \textbf{e} ($d_v \ge m$ \textbf{ou} $a_v \notin [0,N]$)}
-                    \State $L_i \gets \infty$
-                \ElsIf{($u_i = 0$ \textbf{e} $d_u < m$) \textbf{ou} ($v_i = 0$ \textbf{e} $d_v < m$)}
-                    \State $L_i \gets \infty$
-                \ElsIf{$i = 1$}
-                    \State $L_i \gets d_u + a_u + d_v + a_v$
-                \ElsIf{$u_{i-1} > 0$ \textbf{e} $v_{i-1} > 0$}
-                    \State $L_i \gets \min_{m',d_u',d_v'} \{L[i-1,m',d_u',a_u',d_v',a_v']$
-                    \State \hspace{6em} $+ \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\}$
-                    \State \hspace{6em} $+ \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$
-                \ElsIf{$u_{i-1} = 0$}
-                    \State $L_i \gets \min_{m',d_v'} \{L[i-1,m',\max\{d_u,m'\},a_u,d_v',a_v']$
-                    \State \hspace{6em} $+ \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$
-                \Else
-                    \State $L_i \gets \min_{m',d_u'} \{L[i-1,m',d_u',a_u',\max\{d_v,m'\},a_v]$
-                    \State \hspace{6em} $+ \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\}\}$
-                \EndIf
-            \EndFor
-            \State \Return $\min_{m,d_u,a_u,d_v,a_v} L[n,m,d_u,a_u,d_v,a_v]$
-        \end{algorithmic}
-    \end{algorithm}
-\end{frame}
-
-\begin{frame}
-    \frametitle{CN3: Benchmark}
-
-    \begin{columns}[T]
-        \begin{column}{0.48\textwidth}
-            \textbf{Artigo} \parencite{10.1007/978-3-319-43681-4_11}
-            \begin{itemize}
-                \small
-                \item DP e ILP (GUROBI v6.0.5), em Python.
-                \item Servidor com 16 CPUs de 2.6 GHz e 128 GB de RAM.
-                \item Geração das instâncias omitida.
-                \item Tempo médio por $n$ e $N$.
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \textbf{Este trabalho}
-            \begin{itemize}
-                \small
-                \item DP-Alg1 e DP-Alg2, em C++ (g++ 16.1, \texttt{-O3}).
-                \item Ryzen 7 5700X3D e 64 GB de RAM.
-                \item $\mathbf{u}$ e $\mathbf{v}$ com valores uniformes em $[0,N]$.
-                \item $N$ de 2 a 8; $n$ de 25 a 100 (passo 25) e de 100 a 1000 (passo 100).
-                \item 5 instâncias por $(n,N)$.
-            \end{itemize}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-\begin{frame}
-    \frametitle{CN3: Resultados do Artigo}
-
-    \begin{figure}
-        \centering
-        \includegraphics[width=0.85\textwidth]{assets/images/paper_cn3_fig_s1.png}
-        \caption{Tempo médio da DP e do ILP por $n$ e $N$ \parencite{10.1007/978-3-319-43681-4_11}.}
-    \end{figure}
-\end{frame}
-
-\begin{frame}
-    \frametitle{CN3: Resultados}
-
-    \begin{figure}
-        \centering
-        \includegraphics[width=0.9\textwidth]{assets/images/benchmark_cn3_2026_11_15_18_29.png}
-        \caption{Tempo médio do DP-Alg1 e do DP-Alg2 por $n$ e $N$.}
-    \end{figure}
-\end{frame}
+% TODO: Insert a slide with supporting claims for segmental additions and deletions being relevant to model real cases.
 
 \begin{frame}
     \frametitle{Copy-Number Tree}
@@ -654,18 +140,31 @@
 \end{frame}
 
 \begin{frame}
-    \frametitle{Células diploides}
+    \frametitle{Copy-Number Tree: Exemplo}
 
-    Células diploides são aquelas cujos \textbf{cromossomos} se organizam em pares de cromossomos homólogos, e assim, para cada característica existem pelo menos \textbf{dois} genes.
+    \begin{center}
+        \begin{tikzpicture}[
+                level distance=15mm,
+                every node/.style={inner sep=2pt},
+                edge from parent/.style={draw,-latex,shorten >=2pt,shorten <=2pt},
+                event/.style={midway,font=\scriptsize,inner sep=3pt},
+                level 1/.style={sibling distance=50mm},
+                level 2/.style={sibling distance=30mm}
+            ]
+            \node {$[2,2,2,2]$}
+                child {node {$[2,1,1,2]$}
+                    child {node {$[2,1,0,2]$} edge from parent node[event,left] {$(3,3,\textcolor{red}{-1})$}}
+                    child {node {$[3,1,1,2]$} edge from parent node[event,right] {$(1,1,\textcolor{blue}{+1})$}}
+                    edge from parent node[event,left] {$(2,3,\textcolor{red}{-1})$}}
+                child {node {$[4,4,2,2]$} edge from parent node[event,right] {$(1,2,\textcolor{blue}{+2})$}};
+        \end{tikzpicture}
+    \end{center}
 
     \bigbreak
 
-    \begin{figure}[htbp]
-        \centering
-        \includegraphics[width=0.4\textwidth]{assets/images/diploid.jpg}
-        \caption{Micrografia eletrônica de uma célula somática.}
-        \label{fig:example}
-    \end{figure}
+    \begin{itemize}
+        \item $\Delta(T) = 1 + 1 + 1 + 2 = 5$
+    \end{itemize}
 \end{frame}
 
 \begin{frame}
@@ -684,11 +183,7 @@
     \bigbreak
 
     \begin{itemize}
-        \item Classe: \textbf{NP}-difícil (redução do \textit{Maximum Parsimony Phylogeny}).
-        \item Algoritmos:
-        \begin{itemize}
-            \item PLI: $O(k^2n+kn\log e)$ variáveis e $O(k^2n+kn\log e)$ restrições \parencite{10.1007/978-3-319-43681-4_11}
-        \end{itemize}
+        \item Classe: \textbf{NP}-difícil (redução do \textit{Maximum Parsimony Phylogeny}) \parencite{10.1007/978-3-319-43681-4_11}.
     \end{itemize}
 \end{frame}
 
@@ -699,6 +194,7 @@
         \item Sempre existe solução: o perfil diploide é ancestral de qualquer outro perfil.
         \item Exigir que $T$ seja binária cheia não perde generalidade: vértices com mais de dois filhos são separados, e vértices internos com um só filho (exceto a raiz) são colapsados.
         \item Como a raiz é fixa, ela pode ter um só filho. Para cobrir esse caso, resolve-se também a instância $(\mathbf{c_1,...,c_k,c_{k+1}}, e)$ com $\mathbf{c_{k+1}} = (2,...,2)$, e fica-se com a árvore de menor custo entre as duas.
+        \item Considerar apenas eventos com $|b| = 1$ não perde generalidade: um evento $(s,t,b)$ equivale a $|b|$ eventos $(s,t,\pm 1)$, com o mesmo custo.
     \end{itemize}
 \end{frame}
 
@@ -766,188 +262,277 @@
 \end{frame}
 
 \begin{frame}
-    \frametitle{Redução: CNT $\Rightarrow$ MPP}
+    \frametitle{Redução: CNT $\Rightarrow$ MPP, caso $h \ge nk + 1$}
 
     Dada $T'$ com $\Delta(T') \le h + W$:
 
     \bigbreak
 
     \begin{itemize}
-        \small
-        \item Se $h \ge nk + 1$: a árvore com todos os vértices internos rotulados por $(0, ..., 0)$ custa no máximo $nk \le h$.
-        \item Se $h \le nk$ (com $n \ge 4$, logo $h < W$), então $\Delta(T') < 2W$:
-        \begin{itemize}
-            \small
-            \item A raiz separa $\mathbf{c_{k+1}}$ das demais folhas; caso contrário, os muros seriam criados duas vezes, com custo $\ge 2W$.
-            \item Nenhum evento cobre duas posições verdadeiras: com $e = 2$ e folhas sem zeros, um evento só se aplica a um intervalo de valores iguais, e nivelar um muro exige $\ge nk$ eventos, com custo $> h$.
-            \item Cada evento altera no máximo uma posição verdadeira, então $\phi^{-1}$ aplicado aos vértices de $T'$ dá uma filogenia $T$ com $\Delta(T) \le h$.
-        \end{itemize}
+        \item A árvore com todos os vértices internos rotulados por $(0, ..., 0)$ já serve, sem usar $T'$.
+        \item Cada folha $\mathbf{b_i}$ difere de $(0, ..., 0)$ em no máximo $n$ bits, então essa árvore custa no máximo $nk \le h$.
     \end{itemize}
 
+    \vfill
+
+    \begin{center}
+        \scriptsize
+        \begin{tikzpicture}[
+                level distance=9mm,
+                every node/.style={inner sep=1.5pt},
+                edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                label/.style={midway,font=\tiny,inner sep=2pt},
+                sibling distance=16mm
+            ]
+            \node {$0000$}
+                child {node {$0000$}
+                    child {node {$0000$}
+                        child {node {$\mathbf{b_1} = 1000$} edge from parent node[label,left] {1}}
+                        child {node {$\mathbf{b_2} = 1001$} edge from parent node[label,right] {2}}
+                        edge from parent node[label,left] {0}}
+                    child {node {$\mathbf{b_3} = 0001$} edge from parent node[label,right] {1}}
+                    edge from parent node[label,left] {0}}
+                child {node {$\mathbf{b_4} = 0110$} edge from parent node[label,right] {2}};
+            \node at (0,-3.7) {$\Delta(T) = 1 + 2 + 1 + 2 = 6 \le nk = 16$};
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CNT $\Rightarrow$ MPP, caso $h \le nk$: Raiz}
+
+    Dada $T'$ com $\Delta(T') \le h + W$. Com $n \ge 4$, $h \le nk < W$, logo $\Delta(T') < 2W$.
+
     \bigbreak
+
+    \begin{itemize}
+        \item A raiz separa $\mathbf{c_{k+1}}$ das demais folhas; caso contrário, os muros seriam criados duas vezes, com custo $\ge 2W$.
+    \end{itemize}
+
+    \vfill
+
+    \begin{center}
+        \scriptsize
+        \begin{tikzpicture}[
+                level distance=9mm,
+                every node/.style={inner sep=1.5pt},
+                edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                label/.style={midway,font=\tiny,inner sep=2pt},
+                level 1/.style={sibling distance=18mm},
+                level 2/.style={sibling distance=10mm}
+            ]
+            \node {$2 \cdots 2$}
+                child {node {$\cdot$}
+                    child {node {$\mathbf{c_1}$}}
+                    child {node {$\mathbf{c_2}$}}
+                    edge from parent node[label,left] {$\ge W$}}
+                child {node {$\cdot$}
+                    child {node {$\mathbf{c_3}$}}
+                    child {node {$\mathbf{c_{k+1}}$}}
+                    edge from parent node[label,right] {$\ge W$}};
+            \node at (0,-2.5) {custo $\ge 2W$};
+
+            \node at (4.6,0) {$2 \cdots 2$}
+                child {node {$\mathbf{c_{k+1}}$} edge from parent node[label,left] {0}}
+                child {node {$R$}
+                    child {node {$\mathbf{c_1}$}}
+                    child {node {$\cdot$}
+                        child {node {$\mathbf{c_2}$}}
+                        child {node {$\mathbf{c_3}$}}}
+                    edge from parent node[label,right] {$\ge W$}};
+            \node at (4.6,-3.3) {muros criados uma vez, na aresta até $R$};
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CNT $\Rightarrow$ MPP, caso $h \le nk$: Muros}
+
+    \begin{itemize}
+        \item Nenhum evento cobre duas posições verdadeiras: com $e = 2$ e folhas sem zeros, um evento só se aplica a um intervalo de valores iguais, e nivelar um muro exige $\ge nk$ eventos, com custo $> h$.
+    \end{itemize}
+
+    \vfill
+
+    \begin{center}
+        \scriptsize
+        \begin{tikzpicture}[
+                cell/.style={draw,minimum size=4mm,inner sep=0pt},
+                true/.style={cell,fill=primary!25},
+                bad/.style={cell,text=red},
+                brace/.style={decorate,decoration={brace,amplitude=3pt}}
+            ]
+            \node[anchor=east] at (0.1,0) {perfil};
+            \foreach \v/\s [count=\i] in {2/true,2/cell,1/cell,2/cell,1/cell,2/cell,1/cell,1/true}
+                \node[\s] at (0.4*\i,0) {\v};
+            \draw[brace] (0.2,0.28) -- (3.4,0.28) node[midway,above=3pt] {evento $(s, t, b)$ sobre duas posições verdadeiras};
+
+            \node[anchor=east] at (0.1,-0.8) {$b = -1$};
+            \foreach \v/\s [count=\i] in {1/cell,1/cell,0/bad,1/cell,0/bad,1/cell,0/bad,0/bad}
+                \node[\s] at (0.4*\i,-0.8) {\v};
+            \node[anchor=west] at (3.6,-0.8) {os 1s viram 0, que não pode ser recuperado};
+
+            \node[anchor=east] at (0.1,-1.6) {$b = +1$};
+            \foreach \v/\s [count=\i] in {3/bad,3/bad,2/cell,3/bad,2/cell,3/bad,2/cell,2/cell}
+                \node[\s] at (0.4*\i,-1.6) {\v};
+            \node[anchor=west] at (3.6,-1.6) {os 2s viram $3 > e$};
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CNT $\Rightarrow$ MPP, caso $h \le nk$: Decodificação}
+
+    \begin{itemize}
+        \item Cada evento altera no máximo uma posição verdadeira, então $\phi^{-1}$ aplicado aos vértices de $T'$ dá uma filogenia $T$ com $\Delta(T) \le h$.
+    \end{itemize}
+
+    \vfill
+
+    \begin{center}
+        \small
+        \begin{tikzpicture}[
+                every node/.style={inner sep=2pt},
+                arrow/.style={-latex,shorten >=2pt,shorten <=2pt}
+            ]
+            \node (a) at (0,0) {$(1\,\Omega\,2\,\Omega\,2\,\Omega\,2)$};
+            \node (b) at (5.2,0) {$(1\,\Omega\,2\,\Omega\,2\,\Omega\,\textcolor{red}{1})$};
+            \node (c) at (0,-1.8) {$1000$};
+            \node (d) at (5.2,-1.8) {$100\textcolor{red}{1}$};
+
+            \draw[arrow] (a) -- (b) node[midway,above,font=\scriptsize] {1 deleção, custo 1};
+            \draw[arrow] (c) -- (d) node[midway,above,font=\scriptsize] {Hamming 1};
+            \draw[arrow] (a) -- (c) node[midway,left,font=\scriptsize] {$\phi^{-1}$};
+            \draw[arrow] (b) -- (d) node[midway,right,font=\scriptsize] {$\phi^{-1}$};
+        \end{tikzpicture}
+    \end{center}
+
+    \vfill
 
     Como a construção é polinomial, o CNT é \textbf{NP}-difícil.
 \end{frame}
 
 \begin{frame}
-    \frametitle{Trabalhos Futuros}
+    \frametitle{Questões em aberto}
+
+    A prova de que o CNT é \textbf{NP}-difícil \parencite{10.1007/978-3-319-43681-4_11} tem duas lacunas na volta (CNT $\Rightarrow$ MPP):
+
+    \bigbreak
+
+    \begin{itemize}
+        \item \textbf{Grau da raiz}: no CNT, a raiz tem um único filho relevante (o outro é $\mathbf{c_{k+1}}$); no MPP, a raiz tem dois.
+        \item \textbf{Paridade dos muros}: com muros de tamanho par, posições verdadeiras podem ser alteradas junto com os muros, sem custo extra.
+    \end{itemize}
+
+    \bigbreak
+
+    \begin{itemize}
+        \item Em ambos os casos, o CNT admite árvores mais baratas que $\Delta(T) + W$, e a afirmação falha.
+        \item Os contraexemplos foram verificados calculando as distâncias com o Alg2 e o Lema 3.
+        \item A versão em periódico \parencite{ElKebir2017} mantém a mesma prova.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Questão 1: Grau da raiz}
 
     \begin{itemize}
         \small
-        \item Implementar os PLIs do CN3 e do CNT e seus \textit{benchmarks}.
-        \item Corrigir a redução MPP $\to$ CNT \parencite{10.1007/978-3-319-43681-4_11}:
-        \begin{itemize}
-            \small
-            \item Permitir que a raiz do MPP tenha um único filho (ou incluir uma folha $(0, ..., 0)$), espelhando $\mathbf{c_{k+1}}$.
-            \item Usar muros de tamanho ímpar, que começam e terminam em 2, com $W$ igual ao número de 1s nos muros.
-        \end{itemize}
+        \item Na volta, a raiz da subárvore com as folhas do MPP vira a raiz do MPP, que deve ser $(0, ..., 0)$. Mas a aresta até ela pode alterar posições verdadeiras.
+        \item Um bit comum a todas as folhas custa 1 no CNT, na aresta única até essa raiz, e 2 no MPP, um em cada filho da raiz.
+        \item \textbf{Correção}: reduzir de uma variante do MPP em que a raiz pode ter um único filho, ou seja, com uma folha $(0, ..., 0)$ extra, espelhando $\mathbf{c_{k+1}}$.
     \end{itemize}
 
     \vfill
 
-    \begin{columns}[T]
-        \begin{column}{0.55\textwidth}
-            \centering
-            \scriptsize
-            Raiz do MPP com dois filhos
+    \begin{center}
+        \scriptsize
+        \begin{tikzpicture}[
+                level distance=9mm,
+                every node/.style={inner sep=1.5pt},
+                edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                label/.style={midway,font=\tiny,inner sep=2pt},
+                level 1/.style={sibling distance=15mm},
+                level 2/.style={sibling distance=11mm}
+            ]
+            \node at (0,0.6) {MPP original};
+            \node {$0000$}
+                child {node {$1000$} edge from parent node[label,left] {1}}
+                child {node {$1001$} edge from parent node[label,right] {2}};
+            \node at (0,-2.5) {custo 3};
 
-            \medskip
+            \node at (3.6,0.6) {MPP com a correção};
+            \node at (3.6,0) {$0000$}
+                child {node {$1000$}
+                    child {node {$1000$} edge from parent node[label,left] {0}}
+                    child {node {$1001$} edge from parent node[label,right] {1}}
+                    edge from parent node[label,right] {1}};
+            \node at (3.6,-2.5) {custo 2};
 
-            \begin{tikzpicture}[
-                    level distance=9mm,
-                    every node/.style={inner sep=1.5pt},
-                    edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
-                    label/.style={midway,font=\tiny,inner sep=2pt},
-                    level 1/.style={sibling distance=15mm},
-                    level 2/.style={sibling distance=11mm}
-                ]
-                \node (mpp) {$0000$}
-                    child {node {$1000$} edge from parent node[label,left] {1}}
-                    child {node {$1001$} edge from parent node[label,right] {2}};
-
-                \node (cnt) at (3.3,0) {$2 \cdots 2$}
-                    child {node {$\mathbf{c_3}$} edge from parent node[label,left] {0}}
-                    child {node {$\phi(1000)$}
-                        child {node {$\mathbf{c_1}$} edge from parent node[label,left] {0}}
-                        child {node {$\mathbf{c_2}$} edge from parent node[label,right] {1}}
-                        edge from parent node[label,right] {$W{+}1$}};
-
-                \node at (0,-2.5) {MPP: 3};
-                \node at (3.3,-2.5) {CNT: $W + 2$};
-            \end{tikzpicture}
-        \end{column}
-        \begin{column}{0.45\textwidth}
-            \centering
-            \scriptsize
-            Paridade dos muros
-
-            \medskip
-
-            \begin{tikzpicture}[
-                    cell/.style={draw,minimum size=4mm,inner sep=0pt},
-                    true/.style={cell,fill=primary!25},
-                    brace/.style={decorate,decoration={brace,mirror,amplitude=2pt}}
-                ]
-                \node[anchor=east] at (0.1,0) {par};
-                \foreach \v/\s [count=\i] in {2/cell,1/cell,1/true,2/cell,1/cell}
-                    \node[\s] at (0.4*\i,0) {\v};
-                \draw[brace] (0.6,-0.28) -- (1.4,-0.28) node[midway,below=2pt] {1 deleção para os dois};
-
-                \node[anchor=east] at (0.1,-1.4) {ímpar};
-                \foreach \v/\s [count=\i] in {1/cell,2/cell,1/true,2/cell,1/cell}
-                    \node[\s] at (0.4*\i,-1.4) {\v};
-                \draw[brace] (1.0,-1.68) -- (1.4,-1.68) node[midway,below=2pt] {deleção própria};
-            \end{tikzpicture}
-        \end{column}
-    \end{columns}
+            \node at (7.4,0.6) {CNT};
+            \node at (7.4,0) {$2 \cdots 2$}
+                child {node {$\mathbf{c_3}$} edge from parent node[label,left] {0}}
+                child {node {$\phi(1000)$}
+                    child {node {$\mathbf{c_1}$} edge from parent node[label,left] {0}}
+                    child {node {$\mathbf{c_2}$} edge from parent node[label,right] {1}}
+                    edge from parent node[label,right] {$W{+}1$}};
+            \node at (7.4,-2.5) {custo $W + 2$};
+        \end{tikzpicture}
+    \end{center}
 \end{frame}
 
 \begin{frame}
-    \frametitle{Trabalhos Futuros}
+    \frametitle{Questão 2: Paridade dos muros}
 
     \begin{itemize}
         \small
-        \item Implementar os PLIs do CN3 e do CNT e seus \textit{benchmarks}.
-        \item Corrigir a redução MPP $\to$ CNT \parencite{10.1007/978-3-319-43681-4_11}:
-        \begin{itemize}
-            \small
-            \item Permitir que a raiz do MPP tenha um único filho (ou incluir uma folha $(0, ..., 0)$), espelhando $\mathbf{c_{k+1}}$.
-            \item Usar muros de tamanho ímpar, que começam e terminam em 2, com $W$ igual ao número de 1s nos muros.
-        \end{itemize}
+        \item Com $\Omega_j = 2$ para $j$ ímpar e $|\Omega| = nk$ par, o muro termina em 1, ao lado da próxima posição verdadeira: a deleção que cria esse 1 também altera a posição, sem custo extra.
+        \item \textbf{Correção}: muros de tamanho ímpar, que começam e terminam em 2 (como na Fig.~2), com $W$ igual ao número de 1s nos muros.
     \end{itemize}
 
     \vfill
 
-    \begin{columns}[T]
-        \begin{column}{0.55\textwidth}
-            \centering
-            \scriptsize
-            Raiz do MPP com um filho
+    \begin{center}
+        \scriptsize
+        \begin{tikzpicture}[
+                level distance=8mm,
+                every node/.style={inner sep=1.5pt},
+                edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                label/.style={midway,font=\tiny,inner sep=2pt},
+                level 1/.style={sibling distance=15mm},
+                level 2/.style={sibling distance=11mm},
+                cell/.style={draw,minimum size=4mm,inner sep=0pt},
+                true/.style={cell,fill=primary!25},
+                brace/.style={decorate,decoration={brace,mirror,amplitude=2pt}}
+            ]
+            \node at (0,0.55) {MPP (raiz com um filho)};
+            \node {$0000$}
+                child {node {$1111$}
+                    child {node {$1111$} edge from parent node[label,left] {0}}
+                    child {node {$1111$} edge from parent node[label,right] {0}}
+                    edge from parent node[label,right] {4}};
+            \node at (0,-2.2) {custo 4};
 
-            \medskip
+            \node at (3.4,0.55) {CNT};
+            \node at (3.4,0) {$2 \cdots 2$}
+                child {node {$\mathbf{c_3}$} edge from parent node[label,left] {0}}
+                child {node {$\phi(1111)$}
+                    child {node {$\mathbf{c_1}$} edge from parent node[label,left] {0}}
+                    child {node {$\mathbf{c_2}$} edge from parent node[label,right] {0}}
+                    edge from parent node[label,right] {$W{+}1$}};
+            \node at (3.4,-2.2) {custo $W + 1$};
 
-            \begin{tikzpicture}[
-                    level distance=9mm,
-                    every node/.style={inner sep=1.5pt},
-                    edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
-                    label/.style={midway,font=\tiny,inner sep=2pt},
-                    level 1/.style={sibling distance=15mm},
-                    level 2/.style={sibling distance=11mm}
-                ]
-                \node (mpp) {$0000$}
-                    child {node {$1000$}
-                        child {node {$1000$} edge from parent node[label,left] {0}}
-                        child {node {$1001$} edge from parent node[label,right] {1}}
-                        edge from parent node[label,right] {1}};
+            \node[anchor=east] at (6.5,-0.3) {par};
+            \foreach \v/\s [count=\i] in {2/cell,1/cell,1/true,2/cell,1/cell}
+                \node[\s] at (6.4+0.4*\i,-0.3) {\v};
+            \draw[brace] (7.0,-0.58) -- (7.8,-0.58) node[midway,below=2pt] {1 deleção para os dois};
 
-                \node (cnt) at (3.3,0) {$2 \cdots 2$}
-                    child {node {$\mathbf{c_3}$} edge from parent node[label,left] {0}}
-                    child {node {$\phi(1000)$}
-                        child {node {$\mathbf{c_1}$} edge from parent node[label,left] {0}}
-                        child {node {$\mathbf{c_2}$} edge from parent node[label,right] {1}}
-                        edge from parent node[label,right] {$W{+}1$}};
-
-                \node at (0,-2.5) {MPP: 2};
-                \node at (3.3,-2.5) {CNT: $W + 2$};
-            \end{tikzpicture}
-        \end{column}
-        \begin{column}{0.45\textwidth}
-            \centering
-            \scriptsize
-            Paridade dos muros
-
-            \medskip
-
-            \begin{tikzpicture}[
-                    cell/.style={draw,minimum size=4mm,inner sep=0pt},
-                    true/.style={cell,fill=primary!25},
-                    brace/.style={decorate,decoration={brace,mirror,amplitude=2pt}}
-                ]
-                \node[anchor=east] at (0.1,0) {par};
-                \foreach \v/\s [count=\i] in {2/cell,1/cell,1/true,2/cell,1/cell}
-                    \node[\s] at (0.4*\i,0) {\v};
-                \draw[brace] (0.6,-0.28) -- (1.4,-0.28) node[midway,below=2pt] {1 deleção para os dois};
-
-                \node[anchor=east] at (0.1,-1.4) {ímpar};
-                \foreach \v/\s [count=\i] in {1/cell,2/cell,1/true,2/cell,1/cell}
-                    \node[\s] at (0.4*\i,-1.4) {\v};
-                \draw[brace] (1.0,-1.68) -- (1.4,-1.68) node[midway,below=2pt] {deleção própria};
-            \end{tikzpicture}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-\begin{frame}
-    \frametitle{Modelagem segmental}
-
-    \begin{itemize}
-        \footnotesize
-        \item \enquote{The top classes are dominated by either mutations (M class) or copy number changes (C class).} \parencite[p.~1127]{Ciriello2013}
-        \item \enquote{As a result, in a typical tumor, 25\% of the genome is affected by arm-level SCNAs and 10\% by focal SCNAs, with 2\% overlap.} \parencite[resultados]{Beroukhim2010}
-        \item \enquote{copy-number events often overlap and range across many adjacent genomic regions.} \parencite[p.~2]{10.1371/journal.pcbi.1003535}
-        \item \enquote{They map to real genomic rearrangements [\dots]: terminal and interstitial deletions, as well as unbalanced translocations, are single deletion events; tandem and inverted duplications are single amplification events} \parencite[p.~3]{10.1371/journal.pcbi.1003535}
-        \item \enquote{Copy number aberrations include segmental deletions and amplifications that affect large genomic regions, and are common in many cancer types} \parencite[seção~1]{10.1007/978-3-319-43681-4_11}
-    \end{itemize}
+            \node[anchor=east] at (6.5,-1.6) {ímpar};
+            \foreach \v/\s [count=\i] in {1/cell,2/cell,1/true,2/cell,1/cell}
+                \node[\s] at (6.4+0.4*\i,-1.6) {\v};
+            \draw[brace] (7.4,-1.88) -- (7.8,-1.88) node[midway,below=2pt] {deleção própria};
+        \end{tikzpicture}
+    \end{center}
 \end{frame}
 
 \begin{frame}[allowframebreaks]
