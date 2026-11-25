@@ -428,7 +428,7 @@
 
     \begin{itemize}
         \item Em ambos os casos, o CNT admite árvores mais baratas que $\Delta(T) + W$, e a afirmação falha.
-        \item Os contraexemplos foram verificados calculando as distâncias com o Alg2 e o Lema 3.
+        \item Os contraexemplos foram verificados calculando as distâncias exatas.
         \item A versão em periódico \parencite{ElKebir2017} mantém a mesma prova.
     \end{itemize}
 \end{frame}
@@ -580,6 +580,36 @@
                     child {node {$\mathbf{c_4}$}}};
         \end{tikzpicture}
     \end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Trabalho Relacionado}
+
+    \fullcite{Schmidt2023}
+
+    \begin{itemize}
+        \item Mesmo problema do CNT, com centenas a milhares de células individuais como folhas
+        \item Pequena parcimônia do CNT: nenhum algoritmo fortemente polinomial conhecido, nem para duas folhas
+        \item Propõe o ZCNT, uma relaxação do CNT em que eventos podem alterar posições com 0 cópias, cuja distância tem forma fechada e é uma métrica
+        \item Resolve em tempo polinomial duas relaxações da pequena parcimônia do ZCNT: sem exigir que os ancestrais sejam perfis válidos, ou com números de cópias fracionários
+        \item Lazac: método para a grande parcimônia do ZCNT, mais preciso e mais rápido que os métodos comparados, em simulações
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Lazac}
+
+    \begin{itemize}
+        \small
+        \item \textbf{Como funciona}: busca árvores por trocas de subárvores e avalia cada árvore com a pequena parcimônia relaxada do ZCNT, em tempo $O(nk)$ por árvore.
+        \item \textbf{Simulações}, contra MEDICC2, MEDALT, Sitka e WCND:
+        \begin{itemize}
+            \small
+            \item menor distância RF mediana em todas as configurações, menos uma;
+            \item o mais rápido em todas: menos de $\sim$250 s com 600 células, enquanto o MEDICC2 foi lento demais para mais de 150 células, com limite de 2 h.
+        \end{itemize}
+        \item \textbf{Otimalidade}: não há prova de quão perto do ótimo ficam as árvores encontradas; os resultados são apenas empíricos.
+    \end{itemize}
 \end{frame}
 
 \begin{frame}
