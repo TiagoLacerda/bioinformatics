@@ -4,7 +4,7 @@ Plot the CN3 benchmark times written by src/benchmarks.cpp, in the style of Fig.
 Usage:
     python3 tools/plot_cn3.py PATH
 
-Saves <name>.png to latex/assets/images/ in the project root, with the average time of each algorithm over
+Saves <name>.png to latex/slides/assets/images/ in the project root, with the average time of each algorithm over
 increasing n, one line per N, on a log scale.
 """
 
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FuncFormatter
 
-OUTPUT_DIR = Path(__file__).resolve().parent.parent / "latex" / "assets" / "images"
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "latex" / "slides" / "assets" / "images"
 
 # DP-Alg1 in warm colors, DP-Alg2 in cool colors; each N gets a shade within its algorithm's colormap
 ALGORITHMS = (
