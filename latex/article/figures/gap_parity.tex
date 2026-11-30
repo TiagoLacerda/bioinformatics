@@ -1,0 +1,44 @@
+\begin{figure}[htb]
+    \centering
+    \small
+    \begin{tikzpicture}[
+            level distance=8mm,
+            every node/.style={inner sep=1.5pt},
+            edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+            weight/.style={midway,font=\tiny,inner sep=2pt},
+            level 1/.style={sibling distance=15mm},
+            level 2/.style={sibling distance=11mm},
+            cell/.style={draw,minimum size=4mm,inner sep=0pt},
+            true/.style={cell,fill=primary!25},
+            brace/.style={decorate,decoration={brace,mirror,amplitude=2pt}}
+        ]
+        \node at (0,0.55) {MPP (raiz com um filho)};
+        \node {$0000$}
+            child {node {$1111$}
+                child {node {$1111$} edge from parent node[weight,left] {0}}
+                child {node {$1111$} edge from parent node[weight,right] {0}}
+                edge from parent node[weight,right] {4}};
+        \node at (0,-2.2) {custo 4};
+
+        \node at (3.8,0.55) {CNT};
+        \node at (3.8,0) {$2 \cdots 2$}
+            child {node {$\mathbf{c_3}$} edge from parent node[weight,left] {0}}
+            child {node {$\phi(1111)$}
+                child {node {$\mathbf{c_1}$} edge from parent node[weight,left] {0}}
+                child {node {$\mathbf{c_2}$} edge from parent node[weight,right] {0}}
+                edge from parent node[weight,right] {$W{+}1$}};
+        \node at (3.8,-2.2) {custo $W + 1$};
+
+        \node[anchor=east] at (7.3,-0.3) {par};
+        \foreach \v/\s [count=\i] in {2/cell,1/cell,1/true,2/cell,1/cell}
+            \node[\s] at (7.2+0.4*\i,-0.3) {\v};
+        \draw[brace] (7.8,-0.58) -- (8.6,-0.58) node[midway,below=2pt] {\scriptsize 1 deleção para os dois};
+
+        \node[anchor=east] at (7.3,-1.6) {ímpar};
+        \foreach \v/\s [count=\i] in {1/cell,2/cell,1/true,2/cell,1/cell}
+            \node[\s] at (7.2+0.4*\i,-1.6) {\v};
+        \draw[brace] (8.2,-1.88) -- (8.6,-1.88) node[midway,below=2pt] {\scriptsize deleção própria};
+    \end{tikzpicture}
+    \caption{Contraexemplo para a paridade dos muros, com $\mathbf{b_1} = \mathbf{b_2} = 1111$ (esquerda), e posição verdadeira (destacada) após um muro de tamanho par e ímpar (direita)}
+    \label{fig:gap_parity}
+\end{figure}

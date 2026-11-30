@@ -1,0 +1,26 @@
+\begin{algorithm}[!ht]
+\begin{footnotesize}
+\SetKwInOut{Input}{entrada}
+\SetKwInOut{Output}{saída}
+\SetAlgoLined
+\Input{perfis $\mathbf{p}, \mathbf{q}$ com $n$ posições, $p_i > 0$ para todo $i$ e $q_1, q_n > 0$}
+\Output{$\delta(\mathbf{p}, \mathbf{q})$}
+\Begin
+{
+    \For{$\max\{u_1, 0\} \leq d < p_1$}
+    {
+        $M[1,d] \gets d + a(1,d)$\;
+    }
+    \For{$i \gets 2$ \KwTo $n$ \textbf{tal que} $q_i > 0$}
+    {
+        \For{$\max\{u_i, 0\} \leq d < p_i$}
+        {
+            $M[i,d] \gets \min_{0 \leq d' \leq N} \{M[prev(i),d'] + \max\{d-d',0\} + \max\{a(i,d) - a(prev(i),d'),0\} + \max\{Q_i - \max\{d,d'\},0\}\}$\;
+        }
+    }
+    \Return{$\min_{0 \leq d \leq N} M[n,d]$}\;
+}
+\renewcommand{\thealgocf}{Alg1}
+\caption{Programação dinâmica para o CNTP em tempo $O(nN^2)$\label{alg:alg1}}
+\end{footnotesize}
+\end{algorithm}

@@ -1,0 +1,20 @@
+\begin{figure}[htb]
+    \centering
+    \small
+    \begin{tikzpicture}[
+            every node/.style={inner sep=2pt},
+            arrow/.style={-latex,shorten >=2pt,shorten <=2pt}
+        ]
+        \node (a) at (0,0) {$(1\,\Omega\,2\,\Omega\,2\,\Omega\,2)$};
+        \node (b) at (3.9,0) {$(1\,\Omega\,2\,\Omega\,2\,\Omega\,\textcolor{red}{1})$};
+        \node (c) at (0,-1.6) {$1000$};
+        \node (d) at (3.9,-1.6) {$100\textcolor{red}{1}$};
+
+        \draw[arrow] (a) -- (b) node[midway,above,font=\tiny] {custo 1};
+        \draw[arrow] (c) -- (d) node[midway,above,font=\tiny] {Hamming 1};
+        \draw[arrow] (a) -- (c) node[midway,left,font=\tiny] {$\phi^{-1}$};
+        \draw[arrow] (b) -- (d) node[midway,right,font=\tiny] {$\phi^{-1}$};
+    \end{tikzpicture}
+    \caption{Volta da redução, caso $h \leq nk$: cada evento altera no máximo uma posição verdadeira, e $\phi^{-1}$ recupera uma filogenia}
+    \label{fig:backward_decode}
+\end{figure}

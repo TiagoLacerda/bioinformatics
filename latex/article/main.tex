@@ -1,0 +1,472 @@
+\documentclass[article,a4paper,12pt,brazil,sumario=tradicional]{abntex2}
+\usepackage{titlesec}
+
+\setcounter{secnumdepth}{4}
+
+\titleformat{\paragraph}
+{\normalfont\normalsize}{\theparagraph}{1em}{}
+
+\usepackage{array}
+\usepackage[utf8]{inputenc}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\usepackage[hyphenbreaks]{breakurl}
+\usepackage[num,abnt-etal-text=it,abnt-etal-cite=0,abnt-etal-list=0]{abntex2cite}
+\usepackage[brazil]{babel}
+\usepackage[space]{grffile}
+\graphicspath{{./images/}}
+\setlength{\parindent}{3em}
+\setlength{\emergencystretch}{1em}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash\hspace{0pt}}p{#1}}
+
+\setlrmarginsandblock{3cm}{3cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection.}{1em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\normalsize}{\thesubsection.}{1em}{\MakeUppercase}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection.}{1em}{}
+
+\renewenvironment{quotation}
+  {\small\list{}{\rightmargin=0cm \leftmargin=2cm}%
+   \item\relax}
+  {\endlist}
+
+\hypersetup{%
+    pdfborder = {0 0 0}
+}
+
+% ---------- ADDED BY ME ----------
+
+\usepackage{float}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+
+\usepackage[linesnumbered,ruled,vlined,portuguese,onelanguage]{algorithm2e}
+\usepackage{subcaption}
+
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\definecolor{primary}{HTML}{E12885}
+
+\newtheorem{theorem}{Teorema}
+
+\theoremstyle{definition} % This style uses upright text
+\newtheorem{example}{Exemplo}
+\newtheorem{definition}{Problema}
+
+\citebrackets[]
+
+% ---------------------------------
+
+\titulo{PROBLEMAS DE EVOLUÇÃO DE PERFIS DE NÚMERO DE CÓPIAS}
+\autor{TIAGO MAIA DE LACERDA BRASIL}
+\local{Niterói}
+\data{2026}
+\instituicao{%
+  UNIVERSIDADE FEDERAL FLUMINENSE
+  \par
+  INSTITUTO DE COMPUTAÇÃO
+  \par
+  PROGRAMA DE PÓS-GRADUAÇÃO EM COMPUTAÇÃO}
+
+\begin{document}
+
+\textual
+
+\begin{center}
+\Large Problemas de Evolução de Perfis de Número de Cópias
+
+\textit{Copy-Number Profile Evolution Problems}
+\end{center}
+\vspace{.2cm}
+
+\begin{flushright}
+Tiago Maia de Lacerda Brasil\footnote{Programa de Pós-Graduação em Computação - UFF, tiagomlbrasil@gmail.com.}
+\end{flushright}
+
+\vspace{\onelineskip}
+
+\begin{center}
+    \textbf{Resumo}
+\end{center}
+
+\vspace{-.3cm}
+
+\noindent Alterações no número de cópias de segmentos do genoma são um tipo frequente de mutação em tumores, e a evolução de um tumor pode ser descrita por uma árvore filogenética cujos vértices são rotulados por perfis de número de cópias. São estudados três problemas sobre esses perfis: o \textit{Copy-Number Transformation Problem} (CNTP), que busca o número mínimo de eventos que transformam um perfil em outro; o \textit{Copy-Number Triplet Problem} (CN3), que busca um perfil pai de custo mínimo para dois perfis; e o \textit{Copy-Number Tree Problem} (CNT), que busca uma árvore de custo mínimo cujas folhas são os perfis dados. São implementados e comparados os algoritmos combinatórios da literatura para o CNTP e o CN3, reproduzindo o comportamento relatado na literatura. É revisada a redução do \textit{Maximum Parsimony Phylogeny} para o CNT, que prova sua NP-dificuldade, e são apresentadas duas lacunas na prova original, com contraexemplos e correções. Por fim, é discutida a pequena parcimônia do CNT, cuja complexidade segue em aberto.
+
+\vspace{.4cm}
+
+\noindent
+\textbf{Palavras-chaves}: perfis de número de cópias; filogenia de tumores; parcimônia; NP-dificuldade.
+
+\vspace{\onelineskip}
+
+\begin{center}
+    \textbf{Abstract}
+\end{center}
+
+\vspace{-.3cm}
+\begin{hyphenrules}{english}
+
+\noindent Copy-number changes of genome segments are a frequent type of mutation in tumors, and the evolution of a tumor can be described by a phylogenetic tree whose vertices are labeled by copy-number profiles. Three problems on these profiles are studied: the Copy-Number Transformation Problem (CNTP), which seeks the minimum number of events that transform one profile into another; the Copy-Number Triplet Problem (CN3), which seeks a minimum-cost parent profile for two profiles; and the Copy-Number Tree Problem (CNT), which seeks a minimum-cost tree whose leaves are the given profiles. The combinatorial algorithms from the literature for the CNTP and the CN3 are implemented and compared, reproducing the behavior reported in the literature. The reduction from the Maximum Parsimony Phylogeny problem to the CNT, which proves its NP-hardness, is revisited, and two gaps in the original proof are presented, with counterexamples and fixes. Finally, the small parsimony problem for the CNT is discussed, whose complexity remains open.
+
+\end{hyphenrules}
+\vspace{.4cm}
+
+\noindent \textbf{Keywords}: copy-number profiles; tumor phylogeny; parsimony; NP-hardness.
+
+\section{Introdução}
+
+O câncer é um processo evolutivo em que mutações somáticas se acumulam em uma população de células, de modo que um tumor é composto por subpopulações, ou clones, que compartilham conjuntos distintos de mutações \cite{ElKebir2016}. Um tipo frequente de mutação são as alterações no número de cópias (\textit{copy-number aberrations}), que amplificam ou deletam segmentos contíguos do genoma. Em um tumor típico, 25\% do genoma é afetado por alterações que cobrem um braço cromossômico inteiro e 10\% por alterações focais \cite{Beroukhim2010}, e uma das duas grandes classes de tumores é dominada por essas alterações \cite{Ciriello2013}.
+
+Alterações no número de cópias são estudadas também no contexto de rearranjos genômicos, área da genômica comparativa que modela a evolução de genomas por operações estruturais, como inversões e translocações, e numéricas, como deleções e duplicações. Os modelos clássicos supõem uma única cópia de cada gene, mas alterações numéricas são frequentes tanto na evolução de espécies quanto, em especial, em tumores, o que motiva modelos com múltiplas cópias \cite{Zeira2019}.
+
+Como esses eventos se sobrepõem e cobrem muitas regiões adjacentes, as posições do genoma não evoluem de forma independente, ao contrário do que supõem os modelos de substituição de nucleotídeos \cite{Schwarz2014}. O modelo de \textit{copy-number transformation} representa um cromossomo como um vetor de inteiros, o perfil de número de cópias, e uma alteração como um evento que soma um valor a um intervalo contíguo desse vetor \cite{Schwarz2014} \cite{Shamir2016}.
+
+Sobre esse modelo, El-Kebir \textit{et al.} \cite{ElKebir2016} definem o \textit{Copy-Number Triplet Problem} (CN3), que busca um perfil pai de custo mínimo para dois perfis, e o \textit{Copy-Number Tree Problem} (CNT), que busca uma árvore de custo mínimo cujas folhas são os perfis observados. Para o CN3 são dados algoritmos pseudo-polinomiais de programação dinâmica, e para o CNT é provada a NP-dificuldade, por redução do \textit{Maximum Parsimony Phylogeny}, e dada uma formulação de programação linear inteira. Ambos dependem da distância entre dois perfis, o \textit{Copy-Number Transformation Problem} (CNTP), resolvido em tempo linear por Shamir \textit{et al.} \cite{Shamir2016}.
+
+\subsection{Resultados Obtidos}
+
+Foram implementados os algoritmos combinatórios de El-Kebir \textit{et al.} \cite{ElKebir2016} e Shamir \textit{et al.} \cite{Shamir2016} para o CNTP (Lema 3, Alg1 e Alg2) e para o CN3 (DP-Alg1 e DP-Alg2), validados entre si e contra uma busca exaustiva. Seus tempos de execução foram comparados, reproduzindo o comportamento relatado por El-Kebir \textit{et al.} \cite{ElKebir2016} para o CN3.
+
+Ao revisar a prova de NP-dificuldade do CNT, foram identificadas duas lacunas na volta da redução, cada uma com um contraexemplo verificado computacionalmente. Para cada lacuna é proposta uma correção simples, que elimina o contraexemplo correspondente. No entanto, a prova precisa desses ajustes, além de uma contagem de custo rigorosa no passo que trata dos eventos que cruzam muros.
+
+\subsection{Organização do Trabalho}
+
+Na Seção 2 são apresentados os conceitos de complexidade utilizados, o modelo de perfis de número de cópias e os problemas de pequena e grande parcimônia. A Seção 3 apresenta o CNTP, o CN3 e o CNT, seus algoritmos, a redução que prova a NP-dificuldade do CNT e as lacunas encontradas nessa prova. São apresentados na Seção 4 a implementação e os resultados experimentais obtidos. A Seção 5 discute trabalhos relacionados que estendem esses problemas. Por fim, na Seção 6 são discutidos os resultados deste trabalho e oportunidades de trabalhos futuros.
+
+\section{Preliminares}
+
+Um problema de decisão é um problema cuja resposta, dado um valor de entrada, pode ser apenas "sim" ou "não".
+
+P é uma classe de complexidade de problemas que contém todos os problemas de decisão que podem ser resolvidos em tempo polinomial. Por outro lado, NP é uma classe de complexidade de problemas que contém todos os problemas de decisão cujas instâncias onde a resposta é "sim" possuem provas, ou certificados, que podem ser verificadas em tempo polinomial.
+
+Um problema $x$ é dito NP-difícil quando qualquer problema $y$ em NP pode ser reduzido a $x$ em tempo polinomial. Se $x$ é NP-difícil e pertence a NP, então $x$ é dito NP-completo. Como NP contém apenas problemas de decisão, apenas estes podem ser NP-completos. Já a NP-dificuldade se estende a problemas de otimização: se a versão de decisão de um problema é NP-difícil, a versão de otimização também é, pois resolvê-la resolve a versão de decisão, bastando comparar o ótimo com o limite dado.
+
+Um algoritmo é dito pseudo-polinomial quando seu tempo é polinomial nos valores numéricos da entrada, mas não necessariamente no número de \textit{bits} necessários para representá-los.
+
+\subsection{Perfis e Eventos}
+
+Um cromossomo é representado como uma sequência de posições numeradas de $1$ a $n$, da esquerda para a direita. Um perfil de número de cópias (\textit{copy-number profile}), ou simplesmente perfil, é um vetor $\mathbf{y} = [y_1, \dots, y_n]$, com $y_s \in \mathbb{N}$, que dá o número de cópias de cada posição. Uma célula humana normal é diploide, ou seja, todas as posições de seu perfil têm valor $2$.
+
+Um evento $(s, t, b)$, com $1 \leq s \leq t \leq n$ e $b \in \mathbb{Z}$, soma $b$ às posições $s, \dots, t$ de um perfil $\mathbf{y}$, produzindo um perfil $\mathbf{y}'$ tal que \cite{ElKebir2016}:
+
+\begin{equation*}
+    y'_\ell = \begin{cases}
+        \max\{y_\ell + b, 0\}, & \text{se } s \leq \ell \leq t \text{ e } y_\ell \neq 0 \\
+        y_\ell, & \text{caso contrário}
+    \end{cases}
+\end{equation*}
+
+Se $b > 0$ o evento é uma amplificação, e se $b < 0$, uma deleção. Uma posição que chega a $0$ não pode ser recuperada, de modo que pode não haver sequência de eventos que leve de um perfil a outro.
+
+Uma transformação $\sigma(\mathbf{p},\mathbf{q})$ é uma sequência de eventos que transforma $\mathbf{p}$ em $\mathbf{q}$. O custo de um evento é $|b|$, e o custo da transformação é a soma dos custos de seus eventos:
+
+\begin{equation*}
+    \delta_\sigma(\mathbf{p},\mathbf{q}) = \sum_{(s,t,b) \in \sigma(\mathbf{p},\mathbf{q})} |b|.
+\end{equation*}
+
+A distância $\delta(\mathbf{p},\mathbf{q})$ é o menor custo de uma transformação de $\mathbf{p}$ em $\mathbf{q}$, ou $\infty$ se esta não existe. Essa distância é também chamada de distância de número de cópias (\textit{copy-number distance}, CND) \cite{Zeira2020}. Sem perda de generalidade, podem ser considerados apenas eventos com $|b| = 1$, já que um evento $(s,t,b)$ equivale a $|b|$ eventos $(s,t,\pm 1)$ de mesmo custo.
+
+\begin{example}
+
+A transformação $\langle (2,4,+1), (3,5,-2) \rangle$ leva $[2,2,2,2,2]$ a $[2,3,3,3,2]$ e então a $[2,3,1,1,0]$. Já a transformação $\langle (3,5,-2), (2,4,+1) \rangle$, com os mesmos eventos em ordem inversa, leva $[2,2,2,2,2]$ a $[2,2,0,0,0]$ e então a $[2,3,0,0,0]$, pois as posições zeradas não são mais alteradas. Ambas custam 3, mas levam a perfis diferentes: a ordem dos eventos importa.
+
+\end{example}
+
+A distância $\delta$ não é simétrica nem sempre finita: por exemplo, $\delta([1],[0]) = 1$, mas $\delta([0],[1]) = \infty$. Ela satisfaz, no entanto, a desigualdade triangular, já que concatenar uma transformação de $\mathbf{x}$ a $\mathbf{y}$ com uma de $\mathbf{y}$ a $\mathbf{z}$ resulta em uma transformação de $\mathbf{x}$ a $\mathbf{z}$. Entre perfis sem zeros, ela é simétrica e finita.
+
+\subsection{Pequena e Grande Parcimônia}
+
+Uma árvore binária cheia é uma árvore enraizada em que cada vértice tem zero ou dois filhos. Dadas as folhas de uma árvore e uma função de custo entre seus rótulos, o problema da grande parcimônia (\textit{large parsimony}) busca a topologia e os rótulos dos vértices internos de custo total mínimo. Já o problema da pequena parcimônia (\textit{small parsimony}) recebe também a topologia, e busca apenas os rótulos internos (Figura \ref{fig:parsimony}).
+
+\input{figures/parsimony}
+
+Quando os rótulos são sequências cujas posições evoluem de forma independente, como na distância de Hamming, cada posição da pequena parcimônia pode ser resolvida separadamente, por um algoritmo rápido sobre a árvore \cite{Fitch1971} \cite{Sankoff1975}. Já para a grande parcimônia, Fitch \cite{Fitch1971} observa que não se conhecia algoritmo além de examinar praticamente todas as árvores possíveis, e de fato o problema é NP-completo \cite{Foulds1982}.
+
+\section{Desenvolvimento Teórico}
+
+Na Seção 3.1 é apresentado o CNTP e seus algoritmos. Na Seção 3.2 é apresentado o CN3, que generaliza o CNTP para dois perfis. Na Seção 3.3 é apresentado o CNT, cuja NP-dificuldade é revisada na Seção 3.4. Por fim, na Seção 3.5 são apresentadas as lacunas encontradas nessa prova.
+
+\subsection{\textit{Copy-Number Transformation Problem}}
+\label{cntp}
+
+\begin{definition}[CNTP]
+Dados dois perfis $\mathbf{p}$ e $\mathbf{q}$ com $n$ posições, encontrar $\delta(\mathbf{p},\mathbf{q})$, ou seja, o custo mínimo de uma transformação de $\mathbf{p}$ em $\mathbf{q}$.
+\end{definition}
+
+Seja $N = \max_i \max\{p_i, q_i\}$ o maior número de cópias de uma posição em $\mathbf{p}$ ou $\mathbf{q}$. Existe uma transformação ótima em que todas as deleções precedem todas as amplificações, e em que cada posição é afetada por no máximo $N$ deleções e $N$ amplificações \cite{ElKebir2016}. Isso permite uma programação dinâmica sobre as posições, o Lema 3 de El-Kebir \textit{et al.} \cite{ElKebir2016}, apresentado no Algoritmo \ref{alg:lemma3}, onde $G[i,d,a]$ é o custo mínimo de transformar $p_1, \dots, p_i$ em $q_1, \dots, q_i$ com exatamente $d$ deleções e $a$ amplificações afetando a posição $i$.
+
+\input{algorithms/lemma3}
+
+O custo de passar da posição $i-1$ para a posição $i$ é o número de eventos que começam em $i$, ou seja, $\max\{d-d',0\} + \max\{a-a',0\}$. A tabela tem $O(nN^2)$ entradas, cada uma calculada em tempo $O(N^2)$, totalizando tempo $O(nN^4)$.
+
+Shamir \textit{et al.} \cite{Shamir2016} mostram que basta considerar transformações ótimas que sejam ordenadas (deleções antes de amplificações), alongadas (não há duas deleções, ou amplificações, em que uma termina em $i$ e a outra começa em $i+1$), que pulam zeros (as deleções que cobrem um bloco de posições com $q_i = 0$ cobrem também as posições vizinhas) e limitadas (no máximo $N$ deleções e $N$ amplificações por posição). Após um pré-processamento que remove as posições com $p_i = 0$, sejam $u_i = p_i - q_i$, $prev(i)$ a maior posição $j < i$ tal que $q_j > 0$ e $Q_i = \max_{prev(i) < j < i}\{p_j\}$, ou $0$ se $prev(i) = i - 1$. Como, se $q_i > 0$, o número de amplificações é determinado pelo de deleções, $a(i,d) = d - u_i$, a dimensão $a$ da tabela pode ser removida, obtendo o Algoritmo \ref{alg:alg1}, de tempo $O(nN^2)$, onde $M[i,d]$ é o custo mínimo com exatamente $d$ deleções afetando a posição $i$.
+
+\input{algorithms/alg1}
+
+Por fim, cada coluna $f_i(d) = M[i,d]$ é linear por partes, com no máximo três segmentos, de inclinações $0$, $1$ e $2$ (Figura \ref{fig:piecewise}), e pode ser descrita por apenas três valores, $base_i$, $a_i$ e $b_i$ \cite{Shamir2016}:
+
+\begin{equation*}
+    f_i(d) = \begin{cases}
+        base_i, & \text{se } d_i^{min} \leq d \leq a_i \\
+        (base_i - a_i) + d, & \text{se } a_i \leq d \leq b_i \\
+        (base_i - a_i - b_i) + 2d, & \text{se } b_i \leq d \leq d_i^{max}
+    \end{cases}
+\end{equation*}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=7cm]{piecewise.png}
+    \caption{Função $f_i(d)$ \cite{Shamir2016}}
+    \label{fig:piecewise}
+\end{figure}
+
+Esses valores são calculados em tempo constante a partir dos valores de $prev(i)$ (Algoritmo \ref{alg:piecewise}), e como $f_i$ é não decrescente, $\min_d M[n,d] = base_n$. Assim, o Algoritmo \ref{alg:alg2} resolve o CNTP em tempo $O(n)$ \cite{Shamir2016}.
+
+\input{algorithms/alg2}
+
+\input{algorithms/piecewise}
+
+\subsection{\textit{Copy-Number Triplet Problem}}
+\label{cn3}
+
+\begin{definition}[CN3]
+Dados dois perfis $\mathbf{u}$ e $\mathbf{v}$ com $n$ posições, encontrar um perfil $\mathbf{m}$ com $n$ posições que minimize $\delta(\mathbf{m},\mathbf{u}) + \delta(\mathbf{m},\mathbf{v})$.
+\end{definition}
+
+A complexidade do CN3 é um problema em aberto. El-Kebir \textit{et al.} \cite{ElKebir2016} apresentam dois algoritmos de programação dinâmica e uma formulação de programação linear inteira com $O(n)$ variáveis e restrições. Seja $N = \max_i \max\{u_i, v_i\}$. Dois resultados simplificam o problema \cite{ElKebir2016}: as posições em que $u_i = v_i = 0$ podem ser removidas, pois basta fazer $m_i = 0$ nelas, sem custo (Lema 1); e existe uma solução ótima em que $m_i \leq N$ e cada posição é afetada por no máximo $N$ deleções e $N$ amplificações em cada filho (Lema 4).
+
+Fixado $\mathbf{m}$, o custo é a soma de duas instâncias do CNTP, e os dois filhos compartilham apenas $m_i$ em cada posição. Assim, o Algoritmo \ref{alg:dp_alg1} calcula as duas programações dinâmicas do Lema 3 em paralelo, com $m_i$ como dimensão extra, onde $L_i = L[i,m,d_u,a_u,d_v,a_v]$ é o custo mínimo de transformar $m_1, \dots, m_i$ em $u_1, \dots, u_i$ e $v_1, \dots, v_i$, com $m_i = m$, $d_u$ deleções e $a_u$ amplificações afetando $i$ em direção a $\mathbf{u}$, e $d_v$ e $a_v$ em direção a $\mathbf{v}$. O custo de passar de $i-1$ para $i$ é o número de eventos que começam em $i$, que não depende de $m_{i-1}$ nem de $m_i$. Assim, cada entrada minimiza sobre todos os estados de $i-1$, inclusive $m_{i-1}$, em tempo $O(N^5)$, e como a tabela tem $O(nN^5)$ entradas, o tempo total é $O(nN^{10})$.
+
+\input{algorithms/dp_alg1}
+
+O Algoritmo \ref{alg:dp_alg2} usa a mesma tabela, com menos entradas e transições \cite{ElKebir2016}. Se $u_i > 0$, então $a_u = u_i - m + d_u$, e só essas entradas são guardadas, e o análogo vale para $v_i > 0$. Como, pelo Lema 1, $u_i$ e $v_i$ nunca são ambos $0$, no máximo um entre $a_u$ e $a_v$ é livre, e a tabela tem $O(nN^4)$ entradas. Se $u_{i-1} > 0$ e $v_{i-1} > 0$, então $a_u'$ e $a_v'$ também são determinados, e a transição percorre apenas $m', d_u', d_v'$, em tempo $O(N^3)$. Se $u_{i-1} = 0$, os eventos que cobrem $i$ podem ser estendidos até $i-1$ sem custo, então pode-se fixar $d_u' = \max\{d_u, m'\}$ e $a_u' = a_u$, e a transição percorre apenas $m', d_v'$, em tempo $O(N^2)$ (Lemas 6 e 7). O análogo vale para $v_{i-1} = 0$. No total, o DP-Alg2 resolve o CN3 em tempo $O(nN^7)$.
+
+\input{algorithms/dp_alg2}
+
+\subsection{\textit{Copy-Number Tree Problem}}
+\label{cnt}
+
+Uma \textit{copy-number tree} $T$ é uma árvore binária cheia enraizada cujos vértices $v_i$ correspondem a clones, rotulados por perfis $\mathbf{y}_i$, e cuja raiz corresponde ao clone normal, de perfil $(2, \dots, 2)$. Cada aresta $(v_i, v_j)$ corresponde a uma transformação $\sigma(i,j)$ de $\mathbf{y}_i$ em $\mathbf{y}_j$, e o custo $\Delta(T)$ da árvore é a soma dos custos de suas arestas \cite{ElKebir2016}.
+
+\begin{definition}[CNT]
+Dados perfis $\mathbf{c_1}, \dots, \mathbf{c_k}$ com $n$ posições e um inteiro $e$, encontrar uma \textit{copy-number tree} $T^*$ de custo mínimo com $k$ folhas rotuladas por $\mathbf{c_1}, \dots, \mathbf{c_k}$, tal que $y_{i,s} \leq e$ para todo vértice $v_i$ e posição $s$.
+\end{definition}
+
+\input{figures/cnt_example}
+
+\begin{example}
+
+Considere a árvore da Figura \ref{fig:cnt_example}, com $n = 4$ posições e folhas $[2,1,0,2]$, $[3,1,1,2]$ e $[4,4,2,2]$. A partir da raiz diploide, uma deleção das posições 2 e 3 leva ao ancestral $[2,1,1,2]$, que então dá origem a duas folhas: uma por uma deleção da posição 3, que a zera, e outra por uma amplificação da posição 1. A outra folha da raiz é obtida por uma amplificação de duas cópias das posições 1 e 2, com custo 2. O custo da árvore é, portanto, $\Delta(T) = 1 + 1 + 1 + 2 = 5$.
+
+\end{example}
+
+\input{figures/wlog}
+
+Sempre existe solução, já que o perfil diploide é ancestral de qualquer outro perfil. Exigir que $T$ seja binária cheia não perde generalidade (Figura \ref{fig:wlog}), pois vértices com mais de dois filhos podem ser separados e vértices internos com um só filho, exceto a raiz, podem ser colapsados. Como a raiz é fixa, ela pode precisar de um só filho, e para cobrir esse caso resolve-se também a instância $(\mathbf{c_1}, \dots, \mathbf{c_k}, \mathbf{c_{k+1}}, e)$, com $\mathbf{c_{k+1}} = (2, \dots, 2)$, ficando-se com a árvore de menor custo entre as duas \cite{ElKebir2016}.
+
+Note que o CNT é um problema de grande parcimônia. O CN3 é relacionado, mas não é um caso particular: corresponde à pequena parcimônia em uma árvore com um vértice interno e duas folhas, com a raiz livre, enquanto no CNT a raiz é fixa. El-Kebir \textit{et al.} \cite{ElKebir2016} apresentam uma formulação de programação linear inteira para o CNT com $O(k^2n + kn\log e)$ variáveis e restrições, avaliada em 324 instâncias simuladas, das quais 302 foram resolvidas de forma ótima dentro de 5 horas.
+
+\subsection{NP-dificuldade do CNT}
+\label{reducao}
+
+A NP-dificuldade do CNT é provada por redução do \textit{Maximum Parsimony Phylogeny} (MPP), um problema de grande parcimônia sobre vetores binários.
+
+\begin{definition}[MPP]
+Dados vetores binários $\mathbf{b_1}, \dots, \mathbf{b_k}$ de tamanho $n$ e um inteiro $h$, determinar se existe uma árvore binária cheia $T$ com $k$ folhas rotuladas por $\mathbf{b_1}, \dots, \mathbf{b_k}$, raiz rotulada por $(0, \dots, 0)$, e cuja soma das distâncias de Hamming entre os vetores de cada aresta, $\Delta(T)$, é no máximo $h$.
+\end{definition}
+
+O MPP é NP-completo \cite{Foulds1982}. A construção usada por El-Kebir \textit{et al.} \cite{ElKebir2016} é a seguinte. Toma-se $e = 2$ e $k + 1$ perfis com $n + (n-1)nk$ posições, onde
+
+\begin{equation*}
+    \mathbf{c_i} = \phi(b_{i,1})\,\Omega\,\phi(b_{i,2})\,\Omega \cdots \Omega\,\phi(b_{i,n}),
+\end{equation*}
+
+com $\phi(1) = 1$ e $\phi(0) = 2$ nas chamadas posições verdadeiras, e $\Omega$ é um muro de tamanho $nk$ com $\Omega_j = 2$ se $j$ é ímpar e $1$ caso contrário. Os muros impedem que um evento de custo baixo cubra mais de uma posição verdadeira. O perfil $\mathbf{c_{k+1}} = (2, \dots, 2)$ faz com que os muros sejam criados uma única vez, logo abaixo da raiz, e $W = (n-1)nk/2$ é o número de posições com valor 1 nos muros, ou seja, o custo de criá-los. A afirmação é que o MPP admite $T$ com $\Delta(T) \leq h$ se e somente se o CNT admite $T'$ com $\Delta(T') \leq h + W$. A Figura \ref{fig:paper_fig_2} mostra um exemplo da construção.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\textwidth]{paper_cnt_fig_2.png}
+    \caption{Instância e solução do MPP (esquerda) e do CNT (direita), com as posições afetadas destacadas \cite{ElKebir2016}}
+    \label{fig:paper_fig_2}
+\end{figure}
+
+\begin{theorem}
+O CNT é NP-difícil \cite{ElKebir2016}.
+\end{theorem}
+
+\begin{proof}
+Na ida (MPP $\Rightarrow$ CNT), dada $T$ com $\Delta(T) \leq h$, constrói-se $T'$ cuja raiz $(2, \dots, 2)$ tem dois filhos: a folha $\mathbf{c_{k+1}}$, com custo 0, e $\phi(0, \dots, 0)$ com os muros, com custo $W$, já que cada 1 dos muros exige sua própria deleção. Cada vértice $\mathbf{b_i}$ de $T$ vira $\phi(\mathbf{b_i})$ em $T'$, e cada troca de bit vira um evento sobre uma única posição verdadeira: $0 \to 1$ é uma deleção e $1 \to 0$ é uma amplificação. Logo, $\Delta(T') = \Delta(T) + W \leq h + W$.
+
+\input{figures/backward_case1}
+
+Na volta (CNT $\Rightarrow$ MPP), dada $T'$ com $\Delta(T') \leq h + W$, há dois casos. Se $h \geq nk + 1$, a árvore com todos os vértices internos rotulados por $(0, \dots, 0)$ já serve, pois cada folha difere de $(0, \dots, 0)$ em no máximo $n$ bits, e assim custa no máximo $nk \leq h$ (Figura \ref{fig:backward_case1}).
+
+Se $h \leq nk$, assume-se $n \geq 4$, o que não perde generalidade, pois acrescentar posições nulas a todos os vetores não altera nenhuma distância de Hamming. Então $W = (n-1)nk/2 > nk \geq h$, já que $(n-1)/2 > 1$, e assim $\Delta(T') < 2W$. Segue que:
+
+\input{figures/backward_root}
+
+(1) A raiz separa $\mathbf{c_{k+1}}$ das demais folhas, pois caso contrário os muros seriam criados duas vezes, com custo $\geq 2W$ (Figura \ref{fig:backward_root}).
+
+\input{figures/backward_walls}
+
+(2) Nenhum evento cobre duas posições verdadeiras: como $e = 2$ e as folhas não têm zeros, um evento só se aplica a um intervalo de valores iguais, e nivelar um muro exigiria pelo menos $nk$ eventos, com custo maior que $h$ (Figura \ref{fig:backward_walls}).
+
+\input{figures/backward_decode}
+
+(3) Cada evento altera no máximo uma posição verdadeira, então $\phi^{-1}$ aplicado aos vértices de $T'$ dá uma filogenia $T$ com $\Delta(T) \leq h$ (Figura \ref{fig:backward_decode}).
+
+Como a construção é polinomial, o CNT é NP-difícil.
+\end{proof}
+
+Note que a redução é feita entre versões de decisão, mas a NP-dificuldade se estende à versão de otimização do CNT, como visto na Seção 2. Além disso, a versão de decisão do CNT pertence a NP: um certificado é a própria árvore, com os rótulos de seus vértices internos, e cada aresta pode ser verificada em tempo $O(n)$ pelo Algoritmo \ref{alg:alg2}, totalizando tempo $O(kn)$. Assim, a versão de decisão do CNT é NP-completa. Do mesmo modo, a versão de decisão do CN3 pertence a NP, tomando $\mathbf{m}$ como certificado, que pelo Lema 4 pode ser limitado por $N$, mas sua dificuldade segue em aberto. Como o DP-Alg2 é pseudo-polinomial, se o CN3 for NP-difícil, só poderá sê-lo no sentido fraco, a menos que P = NP.
+
+\subsection{Questões em Aberto na Redução}
+\label{lacunas}
+
+Ao revisar a volta da redução, foram identificadas duas lacunas. Em ambas, o CNT admite árvores mais baratas que $\Delta(T) + W$, e a afirmação falha. A versão em periódico \cite{ElKebir2017} mantém a mesma prova.
+
+\subsubsection{Grau da Raiz}
+
+No passo (3), a raiz da subárvore com as folhas do MPP é decodificada como a raiz do MPP, que deve ser $(0, \dots, 0)$. No entanto, a aresta até essa raiz pode alterar posições verdadeiras, além de criar os muros. Assim, um bit comum a todas as folhas custa 1 no CNT, na aresta única até essa raiz, mas 2 no MPP, um em cada filho da raiz.
+
+\input{figures/gap_root}
+
+\begin{example}
+
+Considere $\mathbf{b_1} = 1000$ e $\mathbf{b_2} = 1001$ (Figura \ref{fig:gap_root}). No MPP original, a raiz $0000$ deve ter $\mathbf{b_1}$ e $\mathbf{b_2}$ como filhos, com custo $1 + 2 = 3$. Já o CNT admite a árvore em que a raiz tem como filhos $\mathbf{c_3}$, com custo 0, e $\phi(1000)$ com os muros, com custo $W + 1$, que por sua vez tem como filhos $\mathbf{c_1}$ e $\mathbf{c_2}$, com custos 0 e 1, totalizando $W + 2$. Com $h = 2$, o CNT admite $T'$ com $\Delta(T') = W + 2 \leq h + W$, mas o MPP não admite $T$ com $\Delta(T) \leq h$.
+
+\end{example}
+
+A correção é reduzir de uma variante do MPP em que a raiz pode ter um único filho, o que equivale a incluir uma folha $(0, \dots, 0)$, espelhando $\mathbf{c_{k+1}}$. Assim, a raiz da subárvore é decodificada como o único filho da raiz do MPP, e os custos voltam a diferir exatamente por $W$: na Figura \ref{fig:gap_root}, o MPP com a correção custa 2. Essa variante segue NP-completa, pois corresponde ao problema original de Foulds e Graham \cite{Foulds1982}, cuja árvore não é enraizada: enraizá-la no vetor $(0, \dots, 0)$ resulta em uma raiz com um único filho.
+
+\subsubsection{Paridade dos Muros}
+
+Pela definição, $\Omega_j = 2$ se $j$ é ímpar e $1$ caso contrário. Com $|\Omega| = nk$ par, o muro termina em 1, ao lado da próxima posição verdadeira. Assim, na aresta que cria os muros, a deleção do último 1 de um muro também pode alterar essa posição verdadeira, sem custo extra, e o custo dos muros e o dos bits deixam de ser separáveis.
+
+\input{figures/gap_parity}
+
+\begin{example}
+
+Considere $\mathbf{b_1} = \mathbf{b_2} = 1111$, com $n = 4$, $k = 2$, $nk = 8$ e $W = 12$ (Figura \ref{fig:gap_parity}). Mesmo com a correção anterior, o MPP custa 4. Já no CNT, criar $\phi(1111)$ com os muros a partir de $(2, \dots, 2)$ custa 13 deleções, uma por bloco de posições com valor 1: a primeira posição verdadeira forma um bloco sozinha, e as outras três se juntam ao último 1 do muro anterior. Assim, o CNT custa $W + 1$, e com $h = 1$ admite $T'$ com $\Delta(T') = W + 1 \leq h + W$, mas o MPP não admite $T$ com $\Delta(T) \leq h$.
+
+\end{example}
+
+A correção é usar muros de tamanho ímpar, que começam e terminam em 2, como de fato aparece na Figura \ref{fig:paper_fig_2}, com $W$ igual ao número de 1s nos muros. Assim, toda posição verdadeira com valor 1 fica entre dois 2s e exige sua própria deleção.
+
+Os dois contraexemplos foram confirmados calculando as distâncias exatas com o Algoritmo \ref{alg:alg2}. Além disso, o passo (2) é informal: na aresta que sai da raiz, os muros ainda não existem, e uma deleção larga é possível. Isso não parece tornar nenhuma árvore mais barata, mas a afirmação não vale literalmente.
+
+\section{Implementação Prática}
+
+Os algoritmos da Seção 3 foram implementados em C++ e compilados com g++ 16.1 e a opção \texttt{-O3}. Os experimentos foram executados em uma máquina com CPU AMD Ryzen 7 5700X3D e 64 GB de RAM. O código fonte implementado neste trabalho pode ser encontrado em https://github.com/TiagoLacerda/bioinformatics.
+
+As programações dinâmicas guardam apenas duas camadas da tabela por vez, de modo que o espaço utilizado pelo Lema 3, pelo DP-Alg1 e pelo DP-Alg2 é $O(N^2)$, $O(N^5)$ e $O(N^4)$, respectivamente. Os algoritmos para o CNTP foram testados entre si, e os algoritmos para o CN3 foram comparados com uma busca exaustiva em 3300 instâncias aleatórias, sem nenhuma divergência. Nos experimentos a seguir, a resposta de cada algoritmo também é conferida a cada execução.
+
+\subsection{CNTP}
+
+Para cada $N = [2, 4, 8, \dots, 256]$ e cada distância $k = [1, 2, 4, \dots, 64]$, foram gerados 10 pares de perfis $(\mathbf{p}, \mathbf{q})$ sem zeros, com $n = 64$ posições, valores em $[1, N]$ e distância exatamente $k$, e os três algoritmos foram executados sobre o mesmo par. Entre perfis sem zeros, a distância é metade da soma dos saltos de $\mathbf{q} - \mathbf{p}$, acrescido de 0 nas duas extremidades, o que permite gerar pares com distância conhecida.
+
+\input{figures/benchmark_cntp}
+
+A Figura \ref{fig:benchmark_cntp} e a Tabela \ref{tab:cntp} mostram os tempos obtidos. O Lema 3 cresce cerca de $7.6$ vezes de $N = 128$ para $N = 256$, perto de $N^3$ e abaixo das 16 vezes do limite $O(nN^4)$, pois, quando $q_i > 0$, $a$ é determinado por $d$, e as entradas inválidas são descartadas. O Alg1 cresce cerca de 4 vezes nesse intervalo, como esperado de $O(nN^2)$, e o Alg2 permanece praticamente constante em $N$, como esperado de $O(n)$. A distância $k$ quase não afeta o tempo.
+
+\begin{table}[htb]
+    \centering
+    \caption{Tempo médio dos algoritmos para o CNTP, sobre todos os valores de $k$, com $n = 64$}
+    \label{tab:cntp}
+    \begin{tabular}{cccc}
+        \hline
+        $N$ & Lema 3 & Alg1 & Alg2 \\
+        \hline
+        64 & 9,0 ms & 170 $\mu$s & 2,6 $\mu$s \\
+        128 & 61 ms & 447 $\mu$s & 3,5 $\mu$s \\
+        256 & 464 ms & 1,8 ms & 4,9 $\mu$s \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{CN3}
+
+Foi reproduzido o experimento da Figura S1 de El-Kebir \textit{et al.} \cite{ElKebir2016}, que compara os tempos da programação dinâmica e da formulação de programação linear inteira para o CN3 em função de $n$ e $N$, desconsiderando a última. A geração das instâncias não é descrita no artigo, então, para cada $N = [2, 3, \dots, 8]$ e $n = [25, 50, 75, 100, 200, \dots, 1000]$, foram gerados 5 pares de perfis com valores uniformes em $[0, N]$. Para cada par, o DP-Alg2 é executado uma vez sem medição, servindo de resposta de referência e aquecendo a memória, e então o DP-Alg1 e o DP-Alg2 são medidos, alternando a ordem entre os pares.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{paper_cn3_fig_s1.png}
+        \caption{Programação dinâmica e linear inteira, em Python \cite{ElKebir2016}}
+        \label{fig:benchmark_cn3_paper}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{benchmark_cn3_2026_11_15_18_29.png}
+        \caption{DP-Alg1 e DP-Alg2, em C++}
+        \label{fig:benchmark_cn3_ours}
+    \end{subfigure}
+    \caption{Tempo médio dos algoritmos para o CN3 por $n$ e $N$}
+    \label{fig:benchmark_cn3}
+\end{figure}
+
+A Figura \ref{fig:benchmark_cn3} e a Tabela \ref{tab:cn3} mostram os tempos obtidos. Como o artigo não informa os tempos numericamente, os valores da coluna Artigo foram estimados a partir da Figura S1, em escala logarítmica, e são aproximados. A razão entre os tempos do artigo e os do DP-Alg2 fica entre 150 e 220 para todo $N$, o que indica que a diferença se deve à linguagem e à máquina, e não à complexidade. Além disso, o crescimento em $N$ dos dois é compatível com $O(nN^7)$, o que sugere que a programação dinâmica do artigo é o DP-Alg2. No artigo, valores pequenos de $n$ têm um custo fixo alto, enquanto aqui o crescimento em $n$ é quase linear.
+
+O DP-Alg1 é de 8 a 63 vezes mais lento que o DP-Alg2, bem menos que o fator $N^3$ sugerido pelos limites $O(nN^{10})$ e $O(nN^7)$, pois a maior parte das entradas de sua tabela é inválida e descartada.
+
+\begin{table}[htb]
+    \centering
+    \caption{Tempo médio dos algoritmos para o CN3, com $n = 1000$}
+    \label{tab:cn3}
+    \begin{tabular}{ccccc}
+        \hline
+        $N$ & Artigo (aprox.) & DP-Alg2 & Razão & DP-Alg1 \\
+        \hline
+        2 & 0,075 s & 0,0005 s & 150 & 0,0040 s \\
+        3 & 0,38 s & 0,0020 s & 190 & 0,029 s \\
+        4 & 1,45 s & 0,0088 s & 165 & 0,16 s \\
+        5 & 4,5 s & 0,026 s & 175 & 0,71 s \\
+        6 & 12 s & 0,057 s & 210 & 2,2 s \\
+        7 & 28 s & 0,138 s & 203 & 6,6 s \\
+        8 & 60 s & 0,271 s & 221 & 17,1 s \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Trabalhos Relacionados}
+
+O MEDICC \cite{Schwarz2014} foi o primeiro método a usar o modelo de eventos segmentais para reconstruir filogenias de tumores, calculando distâncias por meio de transdutores de estados finitos e reconstruindo árvores e ancestrais de forma heurística.
+
+
+Zeira e Raphael \cite{Zeira2020} estendem o CNTP com pesos por tamanho, posição e tipo do evento, mostrando que a distância ponderada pode ser calculada em tempo polinomial por um programa linear cuja matriz de restrições é totalmente unimodular. Eles também generalizam as transformações ordenadas para transformações semi-ordenadas, em três fases: deleções, amplificações e novas deleções, em que as posições que devem terminar em 0 são zeradas já na primeira fase.
+
+Zaccaria \textit{et al.} \cite{Zaccaria2018} estendem o CNT para amostras de sequenciamento que misturam vários clones em proporções desconhecidas, alternando uma formulação de programação linear inteira para os perfis, que estende a de El-Kebir \textit{et al.}, e um programa linear para as proporções. A complexidade desse problema segue em aberto. Como medida de similaridade entre perfis, os autores usam o custo mínimo de uma árvore com duas folhas e raiz livre, que é exatamente o CN3.
+
+Schmidt \textit{et al.} \cite{Schmidt2023} observam que a pequena parcimônia do CNT não foi analisada na literatura, e que nem para o CN3 se conhece algoritmo fortemente polinomial. Os autores propõem o modelo ZCNT, uma relaxação do CNT em que eventos podem alterar posições com 0 cópias, cuja distância tem forma fechada e, ao contrário de $\delta$, é uma métrica:
+
+\begin{equation*}
+    d(\mathbf{p}, \mathbf{p}') = \tfrac{1}{2} \, \| \Delta(\mathbf{p}) - \Delta(\mathbf{p}') \|_1,
+\end{equation*}
+
+
+\noindent onde $\Delta$ dá as diferenças entre posições vizinhas. Com ela, são resolvidas em tempo polinomial duas relaxações da pequena parcimônia do ZCNT: sem exigir que os ancestrais sejam perfis válidos, ou com números de cópias fracionários. Para árvores binárias, é dada também uma 2-aproximação para a pequena parcimônia do ZCNT, em tempo linear. A partir disso, o algoritmo Lazac resolve a grande parcimônia do ZCNT por uma busca em árvores por trocas de subárvores, avaliando cada árvore com a pequena parcimônia relaxada. Em simulações, contra MEDICC2, MEDALT, Sitka e WCND, o Lazac obteve a menor distância de Robinson-Foulds mediana à árvore simulada em todas as configurações menos uma, e foi o mais rápido em todas. Não há, no entanto, prova de quão perto do ótimo ficam as árvores encontradas, sendo os resultados apenas empíricos.
+
+\section{Conclusão}
+
+Foram estudados três problemas sobre perfis de número de cópias: o CNTP, o CN3 e o CNT. Os algoritmos combinatórios da literatura para os dois primeiros foram implementados e comparados, e o comportamento relatado por El-Kebir \textit{et al.} para o CN3 foi reproduzido, com tempos cerca de 200 vezes menores e crescimento compatível com $O(nN^7)$.
+
+A prova de NP-dificuldade do CNT foi revisada, e foram identificadas duas lacunas na volta da redução: o grau da raiz, já que no CNT a raiz tem um único filho relevante, enquanto no MPP tem dois; e a paridade dos muros, já que muros de tamanho par permitem alterar posições verdadeiras sem custo extra. Para cada uma foi apresentado um contraexemplo, verificado computacionalmente, e uma correção simples, que o elimina. No entanto, a prova, também na versão em periódico, precisa desses ajustes, além de uma contagem de custo rigorosa no passo que trata dos eventos que cruzam muros.
+
+A dificuldade do MPP vem da escolha da topologia, uma vez que, fixada a topologia, cada posição pode ser resolvida rapidamente. Por isso, a redução não diz nada sobre a pequena parcimônia do CNT, cuja complexidade segue em aberto. Próximos passos para este trabalho incluem determinar se a pequena parcimônia do CNT é NP-difícil, implementar a formulação de programação linear inteira do CNT, fixando a topologia para obter uma solução exata de comparação, e buscar algoritmos aproximados, parametrizados ou heurísticos para o CNT. Uma possível abordagem para a pequena parcimônia vem da observação de que, entre perfis sem zeros, a distância CNT coincide com a do ZCNT, que se decompõe por pares de posições vizinhas.
+
+\clearpage
+\bibliography{references}
+
+\newpage
+\renewcommand{\listfigurename}{APÊNDICE A - Lista de ilustrações}
+\listoffigures
+
+\end{document}

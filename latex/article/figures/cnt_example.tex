@@ -1,0 +1,20 @@
+\begin{figure}[htb]
+    \centering
+    \begin{tikzpicture}[
+            level distance=15mm,
+            every node/.style={inner sep=2pt},
+            edge from parent/.style={draw,-latex,shorten >=2pt,shorten <=2pt},
+            event/.style={midway,font=\scriptsize,inner sep=3pt},
+            level 1/.style={sibling distance=50mm},
+            level 2/.style={sibling distance=30mm}
+        ]
+        \node {$[2,2,2,2]$}
+            child {node {$[2,1,1,2]$}
+                child {node {$[2,1,0,2]$} edge from parent node[event,left] {$(3,3,\textcolor{red}{-1})$}}
+                child {node {$[3,1,1,2]$} edge from parent node[event,right] {$(1,1,\textcolor{blue}{+1})$}}
+                edge from parent node[event,left] {$(2,3,\textcolor{red}{-1})$}}
+            child {node {$[4,4,2,2]$} edge from parent node[event,right] {$(1,2,\textcolor{blue}{+2})$}};
+    \end{tikzpicture}
+    \caption{Exemplo de uma \textit{copy-number tree} com $n = 4$ posições e custo $\Delta(T) = 1 + 1 + 1 + 2 = 5$}
+    \label{fig:cnt_example}
+\end{figure}

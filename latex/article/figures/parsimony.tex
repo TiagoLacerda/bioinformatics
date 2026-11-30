@@ -1,0 +1,36 @@
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \node[draw,dashed,rounded corners,minimum width=30mm,minimum height=12mm] at (0,0) {?};
+            \foreach \x/\l in {-1.35/\mathbf{c_1},-0.45/\mathbf{c_2},0.45/\mathbf{c_3},1.35/\mathbf{c_4}}
+                \node at (\x,-1.2) {$\l$};
+        \end{tikzpicture}
+        \caption{Grande parcimônia: topologia e rótulos desconhecidos}
+        \label{fig:parsimony_large}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[
+                level distance=9mm,
+                every node/.style={inner sep=1.5pt},
+                edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+                level 1/.style={sibling distance=18mm},
+                level 2/.style={sibling distance=10mm}
+            ]
+            \node {$2 \cdots 2$}
+                child {node {?}
+                    child {node {$\mathbf{c_1}$}}
+                    child {node {$\mathbf{c_2}$}}}
+                child {node {?}
+                    child {node {$\mathbf{c_3}$}}
+                    child {node {$\mathbf{c_4}$}}};
+        \end{tikzpicture}
+        \caption{Pequena parcimônia: apenas os rótulos internos são desconhecidos}
+        \label{fig:parsimony_small}
+    \end{subfigure}
+    \caption{Grande e pequena parcimônia}
+    \label{fig:parsimony}
+\end{figure}

@@ -1,0 +1,37 @@
+\begin{algorithm}[!ht]
+\begin{footnotesize}
+\SetKwInOut{Input}{entrada}
+\SetKwInOut{Output}{saída}
+\SetAlgoLined
+\Input{perfis $\mathbf{p}, \mathbf{q}$ com $n$ posições}
+\Output{custo mínimo de uma sequência de eventos que transforma $\mathbf{p}$ em $\mathbf{q}$}
+\Begin
+{
+    \For{$i \gets 1$ \KwTo $n$}
+    {
+        \For{$0 \leq d, a \leq N$}
+        {
+            \uIf{$q_i > 0$ \textbf{e} ($d \geq p_i$ \textbf{ou} $q_i \neq p_i - d + a$)}
+            {
+                $G[i,d,a] \gets \infty$\;
+            }
+            \uElseIf{$q_i = 0$ \textbf{e} $d < p_i$}
+            {
+                $G[i,d,a] \gets \infty$\;
+            }
+            \uElseIf{$i = 1$}
+            {
+                $G[i,d,a] \gets d + a$\;
+            }
+            \Else
+            {
+                $G[i,d,a] \gets \min_{0 \leq d',a' \leq N} \{G[i-1,d',a'] + \max\{d-d',0\} + \max\{a-a',0\}\}$\;
+            }
+        }
+    }
+    \Return{$\min_{0 \leq d,a \leq N} G[n,d,a]$}\;
+}
+\renewcommand{\thealgocf}{Lema 3}
+\caption{Programação dinâmica para o CNTP em tempo $O(nN^4)$\label{alg:lemma3}}
+\end{footnotesize}
+\end{algorithm}

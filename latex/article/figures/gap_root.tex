@@ -1,0 +1,37 @@
+\begin{figure}[htb]
+    \centering
+    \small
+    \begin{tikzpicture}[
+            level distance=9mm,
+            every node/.style={inner sep=1.5pt},
+            edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+            weight/.style={midway,font=\tiny,inner sep=2pt},
+            level 1/.style={sibling distance=15mm},
+            level 2/.style={sibling distance=11mm}
+        ]
+        \node at (0,0.6) {MPP original};
+        \node {$0000$}
+            child {node {$1000$} edge from parent node[weight,left] {1}}
+            child {node {$1001$} edge from parent node[weight,right] {2}};
+        \node at (0,-2.5) {custo 3};
+
+        \node at (4.2,0.6) {MPP com a correção};
+        \node at (4.2,0) {$0000$}
+            child {node {$1000$}
+                child {node {$1000$} edge from parent node[weight,left] {0}}
+                child {node {$1001$} edge from parent node[weight,right] {1}}
+                edge from parent node[weight,right] {1}};
+        \node at (4.2,-2.5) {custo 2};
+
+        \node at (8.6,0.6) {CNT};
+        \node at (8.6,0) {$2 \cdots 2$}
+            child {node {$\mathbf{c_3}$} edge from parent node[weight,left] {0}}
+            child {node {$\phi(1000)$}
+                child {node {$\mathbf{c_1}$} edge from parent node[weight,left] {0}}
+                child {node {$\mathbf{c_2}$} edge from parent node[weight,right] {1}}
+                edge from parent node[weight,right] {$W{+}1$}};
+        \node at (8.6,-2.5) {custo $W + 2$};
+    \end{tikzpicture}
+    \caption{Contraexemplo para o grau da raiz, com $\mathbf{b_1} = 1000$ e $\mathbf{b_2} = 1001$}
+    \label{fig:gap_root}
+\end{figure}

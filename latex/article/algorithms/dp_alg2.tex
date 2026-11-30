@@ -1,0 +1,49 @@
+\begin{algorithm}[!ht]
+\begin{footnotesize}
+\SetKwInOut{Input}{entrada}
+\SetKwInOut{Output}{saída}
+\SetAlgoLined
+\Input{perfis $\mathbf{u}, \mathbf{v}$ com $n$ posições, com $u_i > 0$ \textbf{ou} $v_i > 0$ para todo $i$}
+\Output{custo mínimo $\delta(\mathbf{m},\mathbf{u}) + \delta(\mathbf{m},\mathbf{v})$}
+\Begin
+{
+    \For{$i \gets 1$ \KwTo $n$}
+    {
+        \For{$0 \leq m, d_u, d_v \leq N$ \textbf{e} $a_u, a_v$}
+        {
+            \uIf{$u_i > 0$ \textbf{e} ($d_u \geq m$ \textbf{ou} $a_u \notin [0,N]$)}
+            {
+                $L_i \gets \infty$\;
+            }
+            \uElseIf{$v_i > 0$ \textbf{e} ($d_v \geq m$ \textbf{ou} $a_v \notin [0,N]$)}
+            {
+                $L_i \gets \infty$\;
+            }
+            \uElseIf{($u_i = 0$ \textbf{e} $d_u < m$) \textbf{ou} ($v_i = 0$ \textbf{e} $d_v < m$)}
+            {
+                $L_i \gets \infty$\;
+            }
+            \uElseIf{$i = 1$}
+            {
+                $L_i \gets d_u + a_u + d_v + a_v$\;
+            }
+            \uElseIf{$u_{i-1} > 0$ \textbf{e} $v_{i-1} > 0$}
+            {
+                $L_i \gets \min_{m',d_u',d_v'} \{L[i-1,m',d_u',a_u',d_v',a_v'] + \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\} + \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$\;
+            }
+            \uElseIf{$u_{i-1} = 0$}
+            {
+                $L_i \gets \min_{m',d_v'} \{L[i-1,m',\max\{d_u,m'\},a_u,d_v',a_v'] + \max\{d_v-d_v',0\} + \max\{a_v-a_v',0\}\}$\;
+            }
+            \Else
+            {
+                $L_i \gets \min_{m',d_u'} \{L[i-1,m',d_u',a_u',\max\{d_v,m'\},a_v] + \max\{d_u-d_u',0\} + \max\{a_u-a_u',0\}\}$\;
+            }
+        }
+    }
+    \Return{$\min_{m,d_u,a_u,d_v,a_v} L[n,m,d_u,a_u,d_v,a_v]$}\;
+}
+\renewcommand{\thealgocf}{DP-Alg2}
+\caption{Programação dinâmica para o CN3 em tempo $O(nN^7)$\label{alg:dp_alg2}}
+\end{footnotesize}
+\end{algorithm}

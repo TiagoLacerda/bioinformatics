@@ -1,0 +1,20 @@
+\begin{figure}[htb]
+    \centering
+    \small
+    \begin{tikzpicture}[
+            level distance=9mm,
+            every node/.style={inner sep=1.5pt},
+            edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+            weight/.style={midway,font=\tiny,inner sep=2pt},
+            sibling distance=16mm
+        ]
+        \node {$0000$}
+            child {node {$0000$}
+                child {node {$1000$} edge from parent node[weight,left] {1}}
+                child {node {$1001$} edge from parent node[weight,right] {2}}
+                edge from parent node[weight,left] {0}}
+            child {node {$0001$} edge from parent node[weight,right] {1}};
+    \end{tikzpicture}
+    \caption{Volta da redução, caso $h \geq nk + 1$: vértices internos rotulados por $(0, \dots, 0)$, com custo $1 + 2 + 1 = 4 \leq nk = 12$}
+    \label{fig:backward_case1}
+\end{figure}

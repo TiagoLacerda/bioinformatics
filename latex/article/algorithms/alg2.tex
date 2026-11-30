@@ -1,0 +1,21 @@
+\begin{algorithm}[!ht]
+\begin{footnotesize}
+\SetKwInOut{Input}{entrada}
+\SetKwInOut{Output}{saída}
+\SetAlgoLined
+\Input{perfis $\mathbf{p}, \mathbf{q}$ com $n$ posições, $p_i > 0$ para todo $i$ e $q_1, q_n > 0$}
+\Output{$\delta(\mathbf{p}, \mathbf{q})$}
+\Begin
+{
+    $base_0 \gets 0$; $a_0 \gets 0$; $b_0 \gets 0$; $u_0 \gets 0$\;
+    \For{$i \gets 1$ \KwTo $n$ \textbf{tal que} $q_i > 0$}
+    {
+        $j \gets prev(i)$\;
+        $(a_i, b_i, base_i) \gets$ \textsc{PiecewiseAlg}$(p_i, q_i, Q_i, u_j, a_j, b_j, base_j)$\;
+    }
+    \Return{$base_n$}\;
+}
+\renewcommand{\thealgocf}{Alg2}
+\caption{Algoritmo para o CNTP em tempo $O(n)$\label{alg:alg2}}
+\end{footnotesize}
+\end{algorithm}

@@ -1,0 +1,24 @@
+\begin{figure}[htb]
+    \centering
+    \small
+    \begin{tikzpicture}[
+            level distance=9mm,
+            every node/.style={inner sep=1.5pt},
+            edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+            weight/.style={midway,font=\tiny,inner sep=2pt},
+            level 1/.style={sibling distance=15mm},
+            level 2/.style={sibling distance=9mm}
+        ]
+        \node {$2 \cdots 2$}
+            child {node {$\cdot$}
+                child {node {$\mathbf{c_1}$}}
+                child {node {$\mathbf{c_2}$}}
+                edge from parent node[weight,left] {$\geq W$}}
+            child {node {$\cdot$}
+                child {node {$\mathbf{c_3}$}}
+                child {node {$\mathbf{c_{k+1}}$}}
+                edge from parent node[weight,right] {$\geq W$}};
+    \end{tikzpicture}
+    \caption{Volta da redução, caso $h \leq nk$: se a raiz não separa $\mathbf{c_{k+1}}$, os muros são criados duas vezes, com custo $\geq 2W$}
+    \label{fig:backward_root}
+\end{figure}

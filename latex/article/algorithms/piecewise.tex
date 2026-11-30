@@ -1,0 +1,50 @@
+\begin{algorithm}[!ht]
+\begin{footnotesize}
+\SetKwInOut{Input}{entrada}
+\SetKwInOut{Output}{saída}
+\SetAlgoLined
+\Input{$p_i, q_i, Q_i, u_j, a_j, b_j, base_j$}
+\Output{$a_i, b_i, base_i$}
+\Begin
+{
+    $R_i \gets u_j - u_i$; $d_i^{min} \gets \max\{u_i, 0\}$; $d_i^{max} \gets \max\{p_i - 1, 0\}$\;
+    \eIf{$R_i \geq 0$}
+    {
+        \uIf{$Q_i \leq a_j$}
+        {
+            $a_i \gets a_j - R_i$; $b_i \gets b_j$\;
+        }
+        \uElseIf{$a_j < Q_i \leq b_j$}
+        {
+            $a_i \gets Q_i - R_i$; $b_i \gets b_j$\;
+        }
+        \Else
+        {
+            $a_i \gets b_j - R_i$; $b_i \gets Q_i$\;
+        }
+    }
+    {
+        \uIf{$Q_i \leq a_j$}
+        {
+            $a_i \gets a_j$; $b_i \gets b_j - R_i$\;
+        }
+        \uElseIf{$a_j < Q_i \leq b_j$}
+        {
+            $a_i \gets Q_i$; $b_i \gets b_j - R_i$\;
+        }
+        \Else
+        {
+            $a_i \gets \min\{Q_i, b_j - R_i\}$; $b_i \gets \max\{Q_i, b_j - R_i\}$\;
+        }
+    }
+    $base_i \gets base_j + \max\{Q_i - a_j, 0\} + \begin{cases}
+        0, & \text{se } d_i^{min} \leq a_i \\
+        d_i^{min} - a_i, & \text{se } a_i < d_i^{min} \leq b_i \\
+        2d_i^{min} - a_i - b_i, & \text{se } b_i < d_i^{min} \leq d_i^{max}
+    \end{cases}$\;
+    $a_i \gets \max\{d_i^{min}, \min\{a_i, d_i^{max}\}\}$; $b_i \gets \max\{a_i, \min\{b_i, d_i^{max}\}\}$\;
+}
+\renewcommand{\thealgocf}{PiecewiseAlg}
+\caption{Cálculo de $base_i$, $a_i$ e $b_i$\label{alg:piecewise}}
+\end{footnotesize}
+\end{algorithm}

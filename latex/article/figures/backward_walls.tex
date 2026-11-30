@@ -1,0 +1,25 @@
+\begin{figure}[htb]
+    \centering
+    \small
+    \begin{tikzpicture}[
+            cell/.style={draw,minimum size=4mm,inner sep=0pt},
+            true/.style={cell,fill=primary!25},
+            bad/.style={cell,text=red},
+            brace/.style={decorate,decoration={brace,amplitude=3pt}}
+        ]
+        \node[anchor=east] at (0.1,0) {\scriptsize perfil};
+        \foreach \v/\s [count=\i] in {2/true,2/cell,1/cell,2/cell,1/cell,2/cell,1/cell,1/true}
+            \node[\s] at (0.4*\i,0) {\scriptsize\v};
+        \draw[brace] (0.2,0.28) -- (3.4,0.28) node[midway,above=3pt] {\scriptsize $(s, t, b)$};
+
+        \node[anchor=east] at (0.1,-0.8) {\scriptsize $b = -1$};
+        \foreach \v/\s [count=\i] in {1/cell,1/cell,0/bad,1/cell,0/bad,1/cell,0/bad,0/bad}
+            \node[\s] at (0.4*\i,-0.8) {\scriptsize\v};
+
+        \node[anchor=east] at (0.1,-1.6) {\scriptsize $b = +1$};
+        \foreach \v/\s [count=\i] in {3/bad,3/bad,2/cell,3/bad,2/cell,3/bad,2/cell,2/cell}
+            \node[\s] at (0.4*\i,-1.6) {\scriptsize\v};
+    \end{tikzpicture}
+    \caption{Volta da redução, caso $h \leq nk$: um evento que cobre duas posições verdadeiras (destacadas) zera os 1s ou leva os 2s a $3 > e$}
+    \label{fig:backward_walls}
+\end{figure}

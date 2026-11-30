@@ -1,0 +1,45 @@
+\begin{figure}[htb]
+    \centering
+    \small
+    \begin{tikzpicture}[
+            level distance=9mm,
+            every node/.style={inner sep=1.5pt},
+            edge from parent/.style={draw,-latex,shorten >=1pt,shorten <=1pt},
+            weight/.style={midway,font=\tiny,inner sep=2pt},
+            level 1/.style={sibling distance=11mm},
+            level 2/.style={sibling distance=10mm},
+            arrow/.style={-latex,thick,shorten >=4pt,shorten <=4pt}
+        ]
+        \node at (0,0) {$\mathbf{y}$}
+            child {node {$\mathbf{c_1}$}}
+            child {node {$\mathbf{c_2}$}}
+            child {node {$\mathbf{c_3}$}};
+        \draw[arrow] (0.9,-0.5) -- (1.6,-0.5);
+        \node at (2.6,0) {$\mathbf{y}$}
+            child {node {$\mathbf{c_1}$}}
+            child {node {$\mathbf{y}$}
+                child {node {$\mathbf{c_2}$}}
+                child {node {$\mathbf{c_3}$}}
+                edge from parent node[weight,right] {0}};
+        \node at (1.3,-2.9) {(a) separação};
+
+        \node at (5.4,0) {$\mathbf{x}$}
+            child {node {$\mathbf{y}$}
+                child {node {$\mathbf{z}$} edge from parent node[weight,right] {$\delta(\mathbf{y},\mathbf{z})$}}
+                edge from parent node[weight,right] {$\delta(\mathbf{x},\mathbf{y})$}};
+        \draw[arrow] (6.4,-0.8) -- (7.1,-0.8);
+        \node at (7.6,0) {$\mathbf{x}$}
+            child {node {$\mathbf{z}$} edge from parent node[weight,right] {$\delta(\mathbf{x},\mathbf{z})$}};
+        \node at (6.5,-2.9) {(b) colapso};
+
+        \node at (10.2,0) {$2 \cdots 2$}
+            child {node {$\mathbf{y}$}};
+        \draw[arrow] (10.8,-0.5) -- (11.5,-0.5);
+        \node at (12.6,0) {$2 \cdots 2$}
+            child {node {$\mathbf{y}$}}
+            child {node {$\mathbf{c_{k+1}}$} edge from parent node[weight,right] {0}};
+        \node at (11.4,-2.9) {(c) raiz};
+    \end{tikzpicture}
+    \caption{Generalidade das árvores binárias cheias: (a) um vértice com três filhos é separado com uma aresta de custo 0; (b) um vértice interno com um só filho é colapsado, com $\delta(\mathbf{x},\mathbf{z}) \leq \delta(\mathbf{x},\mathbf{y}) + \delta(\mathbf{y},\mathbf{z})$; (c) a raiz com um só filho recebe a folha $\mathbf{c_{k+1}} = (2, \dots, 2)$, de custo 0}
+    \label{fig:wlog}
+\end{figure}
