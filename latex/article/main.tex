@@ -186,7 +186,7 @@ Uma árvore binária cheia é uma árvore enraizada em que cada vértice tem zer
 
 \input{figures/parsimony}
 
-Quando os rótulos são sequências cujas posições evoluem de forma independente, como na distância de Hamming, cada posição da pequena parcimônia pode ser resolvida separadamente, por um algoritmo rápido sobre a árvore \cite{Fitch1971} \cite{Sankoff1975}. Já para a grande parcimônia, Fitch \cite{Fitch1971} observa que não se conhecia algoritmo além de examinar praticamente todas as árvores possíveis, e de fato o problema é NP-completo \cite{Foulds1982}.
+Quando os rótulos são sequências cujas posições evoluem de forma independente, como na distância de Hamming, cada posição da pequena parcimônia pode ser resolvida separadamente, por um algoritmo rápido sobre a árvore \cite{Fitch1971}. Já para a grande parcimônia, Fitch \cite{Fitch1971} observa que não se conhecia algoritmo além de examinar praticamente todas as árvores possíveis, e de fato o problema é NP-completo \cite{Foulds1982}.
 
 \section{Desenvolvimento Teórico}
 
@@ -199,7 +199,7 @@ Na Seção 3.1 é apresentado o CNTP e seus algoritmos. Na Seção 3.2 é aprese
 Dados dois perfis $\mathbf{p}$ e $\mathbf{q}$ com $n$ posições, encontrar $\delta(\mathbf{p},\mathbf{q})$, ou seja, o custo mínimo de uma transformação de $\mathbf{p}$ em $\mathbf{q}$.
 \end{definition}
 
-Seja $N = \max_i \max\{p_i, q_i\}$ o maior número de cópias de uma posição em $\mathbf{p}$ ou $\mathbf{q}$. Existe uma transformação ótima em que todas as deleções precedem todas as amplificações, e em que cada posição é afetada por no máximo $N$ deleções e $N$ amplificações \cite{ElKebir2016}. Isso permite uma programação dinâmica sobre as posições, o Lema 3 de El-Kebir \textit{et al.} \cite{ElKebir2016}, apresentado no Algoritmo \ref{alg:lemma3}, onde $G[i,d,a]$ é o custo mínimo de transformar $p_1, \dots, p_i$ em $q_1, \dots, q_i$ com exatamente $d$ deleções e $a$ amplificações afetando a posição $i$.
+Seja $N = \max_i \max\{p_i, q_i\}$ o maior número de cópias de uma posição em $\mathbf{p}$ ou $\mathbf{q}$. Existe uma transformação ótima em que todas as deleções precedem todas as amplificações, e em que cada posição é afetada por no máximo $N$ deleções e $N$ amplificações \cite{ElKebir2016} \cite{Shamir2016}. Isso permite uma programação dinâmica sobre as posições, o Lema 3 de El-Kebir \textit{et al.} \cite{ElKebir2016}, apresentado no Algoritmo \ref{alg:lemma3}, onde $G[i,d,a]$ é o custo mínimo de transformar $p_1, \dots, p_i$ em $q_1, \dots, q_i$ com exatamente $d$ deleções e $a$ amplificações afetando a posição $i$.
 
 \input{algorithms/lemma3}
 
@@ -343,7 +343,7 @@ Considere $\mathbf{b_1} = 1000$ e $\mathbf{b_2} = 1001$ (Figura \ref{fig:gap_roo
 
 \end{example}
 
-A correção é reduzir de uma variante do MPP em que a raiz pode ter um único filho, o que equivale a incluir uma folha $(0, \dots, 0)$, espelhando $\mathbf{c_{k+1}}$. Assim, a raiz da subárvore é decodificada como o único filho da raiz do MPP, e os custos voltam a diferir exatamente por $W$: na Figura \ref{fig:gap_root}, o MPP com a correção custa 2. Essa variante segue NP-completa, pois corresponde ao problema original de Foulds e Graham \cite{Foulds1982}, cuja árvore não é enraizada: enraizá-la no vetor $(0, \dots, 0)$ resulta em uma raiz com um único filho.
+A correção é reduzir de uma variante do MPP em que a raiz pode ter um único filho, o que equivale a incluir uma folha $(0, \dots, 0)$, espelhando $\mathbf{c_{k+1}}$. Assim, a raiz da subárvore é decodificada como o único filho da raiz do MPP, e os custos voltam a diferir exatamente por $W$: na Figura \ref{fig:gap_root}, o MPP com a correção custa 2. Essa variante segue NP-completa, pois corresponde ao problema de Foulds e Graham \cite{Foulds1982}, que busca uma árvore não enraizada de custo mínimo contendo os vetores dados, aqui $\mathbf{b_1}, \dots, \mathbf{b_k}$ e $(0, \dots, 0)$.
 
 \subsubsection{Paridade dos Muros}
 
@@ -438,7 +438,7 @@ O DP-Alg1 é de 8 a 63 vezes mais lento que o DP-Alg2, bem menos que o fator $N^
 
 \section{Trabalhos Relacionados}
 
-O MEDICC \cite{Schwarz2014} foi o primeiro método a usar o modelo de eventos segmentais para reconstruir filogenias de tumores, calculando distâncias por meio de transdutores de estados finitos e reconstruindo árvores e ancestrais de forma heurística.
+O MEDICC \cite{Schwarz2014} usa o modelo de eventos segmentais para reconstruir filogenias de tumores, calculando distâncias por meio de transdutores de estados finitos e reconstruindo árvores e ancestrais de forma heurística.
 
 
 Zeira e Raphael \cite{Zeira2020} estendem o CNTP com pesos por tamanho, posição e tipo do evento, mostrando que a distância ponderada pode ser calculada em tempo polinomial por um programa linear cuja matriz de restrições é totalmente unimodular. Eles também generalizam as transformações ordenadas para transformações semi-ordenadas, em três fases: deleções, amplificações e novas deleções, em que as posições que devem terminar em 0 são zeradas já na primeira fase.
