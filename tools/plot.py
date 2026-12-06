@@ -2,13 +2,13 @@
 Plot the benchmark times written by src/benchmarks.cpp.
 
 Usage:
-    python3 tools/plot.py PATH [--k K]
+    python3 tools/plot.py PATH [--k K] [--out DIR]
 
 Example:
     python3 tools/plot.py output/benchmark_cntp_2026_11_15_13_34.json --k 16
 
-For each distance k (or only the given one), saves <name>_k<k>.png to latex/slides/assets/images/ in
-the project root, with the average time of each algorithm over increasing N and its standard
+For each distance k (or only the given one), saves <name>_k<k>.png to DIR (default: latex/slides/assets/images/ in
+the project root), with the average time of each algorithm over increasing N and its standard
 deviation as error bars.
 """
 
@@ -29,19 +29,20 @@ ALGORITHMS = (
 )
 
 
-def parse_args() -> tuple[str, int | None]:
+def parse_args() -> tuple[str, int | None, Path]:
     """
     Parse command line arguments.
 
-    Returns the path to the benchmark file and the distance to plot, if given.
+    Returns the path to the benchmark file, the distance to plot, if given, and the output directory.
     """
     parser = argparse.ArgumentParser("plot")
     parser.add_argument("path", help="Caminho do arquivo .json do benchmark")
     parser.add_argument("--k", type=int, default=None, help="Distância a plotar (padrão: todas)")
+    parser.add_argument("--out", type=Path, default=OUTPUT_DIR, help="Output directory")
 
     args = parser.parse_args()
 
-    return args.path, args.k
+    return args.path, args.k, args.out
 
 
 def style_axes(ax: plt.Axes) -> None:
@@ -111,17 +112,17 @@ def plot_k(benchmark: dict, k: int, path: Path) -> None:
 
 
 def main():
-    path, k = parse_args()
+    path, k, output_dir = parse_args()
 
     with open(path) as file:
         benchmark = json.load(file)
 
     ks = sorted({r["k"] for r in benchmark["results"]}) if k is None else [k]
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     for k in ks:
-        output = OUTPUT_DIR / f"{Path(path).stem}_k{k}.png"
+        output = output_dir / f"{Path(path).stem}_k{k}.png"
         plot_k(benchmark, k, output)
         print(f"Saved {output}")
 

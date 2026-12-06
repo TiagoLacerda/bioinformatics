@@ -34,3 +34,6 @@
 # Misc
 /*.txt
 /*.json
+
+# LIPIcs template source (needed files live in latex/article)
+/LIPIcs_2021_Version_Sample/

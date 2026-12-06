@@ -25,9 +25,13 @@
 *.nav
 *.snm
 *.vrb
+*.vtc
 
 # PDF and DVI output files (optional, if you don't want to track them)
 *.pdf
+!cc-by.pdf
+!lipics-logo-bw.pdf
+!orcid.pdf
 *.dvi
 *.ps
 

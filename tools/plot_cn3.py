@@ -2,9 +2,9 @@
 Plot the CN3 benchmark times written by src/benchmarks.cpp, in the style of Fig. S1 of El-Kebir et al.
 
 Usage:
-    python3 tools/plot_cn3.py PATH
+    python3 tools/plot_cn3.py PATH [--out DIR]
 
-Saves <name>.png to latex/slides/assets/images/ in the project root, with the average time of each algorithm over
+Saves <name>.png to DIR (default: latex/slides/assets/images/ in the project root), with the average time of each algorithm over
 increasing n, one line per N, on a log scale.
 """
 
@@ -28,7 +28,9 @@ ALGORITHMS = (
 def main():
     parser = argparse.ArgumentParser("plot_cn3")
     parser.add_argument("path", help="Caminho do arquivo .json do benchmark")
-    path = parser.parse_args().path
+    parser.add_argument("--out", type=Path, default=OUTPUT_DIR, help="Output directory")
+    args = parser.parse_args()
+    path = args.path
 
     with open(path) as file:
         benchmark = json.load(file)
@@ -66,8 +68,8 @@ def main():
     ax.set_ylabel("log$_{10}$(s)", fontfamily="serif")
     ax.legend(loc="center left", bbox_to_anchor=(1, 0.5), fontsize="small")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    output = OUTPUT_DIR / f"{Path(path).stem}.png"
+    args.out.mkdir(parents=True, exist_ok=True)
+    output = args.out / f"{Path(path).stem}.png"
 
     fig.tight_layout()
     fig.savefig(output)

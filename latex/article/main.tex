@@ -1,123 +1,59 @@
-\documentclass[article,a4paper,12pt,brazil,sumario=tradicional]{abntex2}
-\usepackage{titlesec}
-
-\setcounter{secnumdepth}{4}
-
-\titleformat{\paragraph}
-{\normalfont\normalsize}{\theparagraph}{1em}{}
-
-\usepackage{array}
-\usepackage[utf8]{inputenc}
-\usepackage{indentfirst}
-\usepackage{hyperref}
-\usepackage[hyphenbreaks]{breakurl}
-\usepackage[num,abnt-etal-text=it,abnt-etal-cite=0,abnt-etal-list=0]{abntex2cite}
-\usepackage[brazil]{babel}
-\usepackage[space]{grffile}
-\graphicspath{{./images/}}
-\setlength{\parindent}{3em}
-\setlength{\emergencystretch}{1em}
-
-\newcolumntype{C}[1]{>{\centering\arraybackslash\hspace{0pt}}p{#1}}
-
-\setlrmarginsandblock{3cm}{3cm}{*}
-\setulmarginsandblock{3cm}{2cm}{*}
-\checkandfixthelayout
-
-\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection.}{1em}{\MakeUppercase}
-\titleformat{\subsection}{\normalfont\normalsize}{\thesubsection.}{1em}{\MakeUppercase}
-\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection.}{1em}{}
-
-\renewenvironment{quotation}
-  {\small\list{}{\rightmargin=0cm \leftmargin=2cm}%
-   \item\relax}
-  {\endlist}
-
-\hypersetup{%
-    pdfborder = {0 0 0}
-}
-
-% ---------- ADDED BY ME ----------
-
-\usepackage{float}
-\usepackage{amsthm}
-\usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{graphicx}
+\documentclass[a4paper,brazil,cleveref]{lipics-v2021}
 
 \usepackage[linesnumbered,ruled,vlined,portuguese,onelanguage]{algorithm2e}
-\usepackage{subcaption}
-
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathreplacing}
 \definecolor{primary}{HTML}{E12885}
 
-\newtheorem{theorem}{Teorema}
+\graphicspath{{./images/}}
 
-\theoremstyle{definition} % This style uses upright text
-\newtheorem{example}{Exemplo}
-\newtheorem{definition}{Problema}
+% The class renames algorithms to "Algorithm" at \begin{document}
+\AtBeginDocument{\renewcommand{\algorithmcfname}{\sffamily\bfseries{}Algoritmo}}
 
-\citebrackets[]
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\theoremstyle{definition}
+\newtheorem{exemplo}{Exemplo}
+\newtheorem{problema}{Problema}
 
-% ---------------------------------
+\bibliographystyle{plainurl}
 
-\titulo{PROBLEMAS DE EVOLUÇÃO DE PERFIS DE NÚMERO DE CÓPIAS}
-\autor{TIAGO MAIA DE LACERDA BRASIL}
-\local{Niterói}
-\data{2026}
-\instituicao{%
-  UNIVERSIDADE FEDERAL FLUMINENSE
-  \par
-  INSTITUTO DE COMPUTAÇÃO
-  \par
-  PROGRAMA DE PÓS-GRADUAÇÃO EM COMPUTAÇÃO}
+\title{Problemas de Evolução de Perfis de Número de Cópias}
+
+\author{Tiago Maia de Lacerda Brasil}{Programa de Pós-Graduação em Computação, Universidade Federal Fluminense, Niterói, Brasil}{tiagomlbrasil@gmail.com}{}{}
+
+\authorrunning{T.\,M. de Lacerda Brasil}
+
+\Copyright{Tiago Maia de Lacerda Brasil}
+
+\ccsdesc[500]{Applied computing~Computational biology}
+\ccsdesc[300]{Theory of computation~Problems, reductions and completeness}
+
+\keywords{perfis de número de cópias, filogenia de tumores, parcimônia, NP-dificuldade}
+
+\supplementdetails{Software}{https://github.com/TiagoLacerda/bioinformatics}
+
+%Editor-only macros:: begin (do not touch as author)%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\EventEditors{TBD}
+\EventNoEds{1}
+\EventLongTitle{TBD}
+\EventShortTitle{TBD}
+\EventAcronym{TBD}
+\EventYear{TBD}
+\EventDate{TBD}
+\EventLocation{TBD}
+\EventLogo{}
+\SeriesVolume{TBD}
+\ArticleNo{TBD}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
 
-\textual
+\maketitle
 
-\begin{center}
-\Large Problemas de Evolução de Perfis de Número de Cópias
-
-\textit{Copy-Number Profile Evolution Problems}
-\end{center}
-\vspace{.2cm}
-
-\begin{flushright}
-Tiago Maia de Lacerda Brasil\footnote{Programa de Pós-Graduação em Computação - UFF, tiagomlbrasil@gmail.com.}
-\end{flushright}
-
-\vspace{\onelineskip}
-
-\begin{center}
-    \textbf{Resumo}
-\end{center}
-
-\vspace{-.3cm}
-
-\noindent Alterações no número de cópias de segmentos do genoma são um tipo frequente de mutação em tumores, e a evolução de um tumor pode ser descrita por uma árvore filogenética cujos vértices são rotulados por perfis de número de cópias. São estudados três problemas sobre esses perfis: o \textit{Copy-Number Transformation Problem} (CNTP), que busca o número mínimo de eventos que transformam um perfil em outro; o \textit{Copy-Number Triplet Problem} (CN3), que busca um perfil pai de custo mínimo para dois perfis; e o \textit{Copy-Number Tree Problem} (CNT), que busca uma árvore de custo mínimo cujas folhas são os perfis dados. São implementados e comparados os algoritmos combinatórios da literatura para o CNTP e o CN3, reproduzindo o comportamento relatado na literatura. É revisada a redução do \textit{Maximum Parsimony Phylogeny} para o CNT, que prova sua NP-dificuldade, e são apresentadas duas lacunas na prova original, com contraexemplos e correções. Por fim, é discutida a pequena parcimônia do CNT, cuja complexidade segue em aberto.
-
-\vspace{.4cm}
-
-\noindent
-\textbf{Palavras-chaves}: perfis de número de cópias; filogenia de tumores; parcimônia; NP-dificuldade.
-
-\vspace{\onelineskip}
-
-\begin{center}
-    \textbf{Abstract}
-\end{center}
-
-\vspace{-.3cm}
-\begin{hyphenrules}{english}
-
-\noindent Copy-number changes of genome segments are a frequent type of mutation in tumors, and the evolution of a tumor can be described by a phylogenetic tree whose vertices are labeled by copy-number profiles. Three problems on these profiles are studied: the Copy-Number Transformation Problem (CNTP), which seeks the minimum number of events that transform one profile into another; the Copy-Number Triplet Problem (CN3), which seeks a minimum-cost parent profile for two profiles; and the Copy-Number Tree Problem (CNT), which seeks a minimum-cost tree whose leaves are the given profiles. The combinatorial algorithms from the literature for the CNTP and the CN3 are implemented and compared, reproducing the behavior reported in the literature. The reduction from the Maximum Parsimony Phylogeny problem to the CNT, which proves its NP-hardness, is revisited, and two gaps in the original proof are presented, with counterexamples and fixes. Finally, the small parsimony problem for the CNT is discussed, whose complexity remains open.
-
-\end{hyphenrules}
-\vspace{.4cm}
-
-\noindent \textbf{Keywords}: copy-number profiles; tumor phylogeny; parsimony; NP-hardness.
+\begin{abstract}
+Alterações no número de cópias de segmentos do genoma são um tipo frequente de mutação em tumores, e a evolução de um tumor pode ser descrita por uma árvore filogenética cujos vértices são rotulados por perfis de número de cópias. São estudados três problemas sobre esses perfis: o \textit{Copy-Number Transformation Problem} (CNTP), que busca o número mínimo de eventos que transformam um perfil em outro; o \textit{Copy-Number Triplet Problem} (CN3), que busca um perfil pai de custo mínimo para dois perfis; e o \textit{Copy-Number Tree Problem} (CNT), que busca uma árvore de custo mínimo cujas folhas são os perfis dados. São implementados e comparados os algoritmos combinatórios da literatura para o CNTP e o CN3, reproduzindo o comportamento relatado na literatura. É revisada a redução do \textit{Maximum Parsimony Phylogeny} para o CNT, que prova sua NP-dificuldade, e são apresentadas duas lacunas na prova original, com contraexemplos e correções. Por fim, é discutida a pequena parcimônia do CNT, cuja complexidade segue em aberto.
+\end{abstract}
 
 \section{Introdução}
 
@@ -172,11 +108,11 @@ Uma transformação $\sigma(\mathbf{p},\mathbf{q})$ é uma sequência de eventos
 
 A distância $\delta(\mathbf{p},\mathbf{q})$ é o menor custo de uma transformação de $\mathbf{p}$ em $\mathbf{q}$, ou $\infty$ se esta não existe. Essa distância é também chamada de distância de número de cópias (\textit{copy-number distance}, CND) \cite{Zeira2020}. Sem perda de generalidade, podem ser considerados apenas eventos com $|b| = 1$, já que um evento $(s,t,b)$ equivale a $|b|$ eventos $(s,t,\pm 1)$ de mesmo custo.
 
-\begin{example}
+\begin{exemplo}
 
 A transformação $\langle (2,4,+1), (3,5,-2) \rangle$ leva $[2,2,2,2,2]$ a $[2,3,3,3,2]$ e então a $[2,3,1,1,0]$. Já a transformação $\langle (3,5,-2), (2,4,+1) \rangle$, com os mesmos eventos em ordem inversa, leva $[2,2,2,2,2]$ a $[2,2,0,0,0]$ e então a $[2,3,0,0,0]$, pois as posições zeradas não são mais alteradas. Ambas custam 3, mas levam a perfis diferentes: a ordem dos eventos importa.
 
-\end{example}
+\end{exemplo}
 
 A distância $\delta$ não é simétrica nem sempre finita: por exemplo, $\delta([1],[0]) = 1$, mas $\delta([0],[1]) = \infty$. Ela satisfaz, no entanto, a desigualdade triangular, já que concatenar uma transformação de $\mathbf{x}$ a $\mathbf{y}$ com uma de $\mathbf{y}$ a $\mathbf{z}$ resulta em uma transformação de $\mathbf{x}$ a $\mathbf{z}$. Entre perfis sem zeros, ela é simétrica e finita.
 
@@ -195,9 +131,9 @@ Na Seção 3.1 é apresentado o CNTP e seus algoritmos. Na Seção 3.2 é aprese
 \subsection{\textit{Copy-Number Transformation Problem}}
 \label{cntp}
 
-\begin{definition}[CNTP]
+\begin{problema}[CNTP]
 Dados dois perfis $\mathbf{p}$ e $\mathbf{q}$ com $n$ posições, encontrar $\delta(\mathbf{p},\mathbf{q})$, ou seja, o custo mínimo de uma transformação de $\mathbf{p}$ em $\mathbf{q}$.
-\end{definition}
+\end{problema}
 
 Seja $N = \max_i \max\{p_i, q_i\}$ o maior número de cópias de uma posição em $\mathbf{p}$ ou $\mathbf{q}$. Existe uma transformação ótima em que todas as deleções precedem todas as amplificações, e em que cada posição é afetada por no máximo $N$ deleções e $N$ amplificações \cite{ElKebir2016} \cite{Shamir2016}. Isso permite uma programação dinâmica sobre as posições, o Lema 3 de El-Kebir \textit{et al.} \cite{ElKebir2016}, apresentado no Algoritmo \ref{alg:lemma3}, onde $G[i,d,a]$ é o custo mínimo de transformar $p_1, \dots, p_i$ em $q_1, \dots, q_i$ com exatamente $d$ deleções e $a$ amplificações afetando a posição $i$.
 
@@ -235,9 +171,9 @@ Esses valores são calculados em tempo constante a partir dos valores de $prev(i
 \subsection{\textit{Copy-Number Triplet Problem}}
 \label{cn3}
 
-\begin{definition}[CN3]
+\begin{problema}[CN3]
 Dados dois perfis $\mathbf{u}$ e $\mathbf{v}$ com $n$ posições, encontrar um perfil $\mathbf{m}$ com $n$ posições que minimize $\delta(\mathbf{m},\mathbf{u}) + \delta(\mathbf{m},\mathbf{v})$.
-\end{definition}
+\end{problema}
 
 A complexidade do CN3 é um problema em aberto. El-Kebir \textit{et al.} \cite{ElKebir2016} apresentam dois algoritmos de programação dinâmica e uma formulação de programação linear inteira com $O(n)$ variáveis e restrições. Seja $N = \max_i \max\{u_i, v_i\}$. Dois resultados simplificam o problema \cite{ElKebir2016}: as posições em que $u_i = v_i = 0$ podem ser removidas, pois basta fazer $m_i = 0$ nelas, sem custo (Lema 1); e existe uma solução ótima em que $m_i \leq N$ e cada posição é afetada por no máximo $N$ deleções e $N$ amplificações em cada filho (Lema 4).
 
@@ -254,17 +190,17 @@ O Algoritmo \ref{alg:dp_alg2} usa a mesma tabela, com menos entradas e transiç�
 
 Uma \textit{copy-number tree} $T$ é uma árvore binária cheia enraizada cujos vértices $v_i$ correspondem a clones, rotulados por perfis $\mathbf{y}_i$, e cuja raiz corresponde ao clone normal, de perfil $(2, \dots, 2)$. Cada aresta $(v_i, v_j)$ corresponde a uma transformação $\sigma(i,j)$ de $\mathbf{y}_i$ em $\mathbf{y}_j$, e o custo $\Delta(T)$ da árvore é a soma dos custos de suas arestas \cite{ElKebir2016}.
 
-\begin{definition}[CNT]
+\begin{problema}[CNT]
 Dados perfis $\mathbf{c_1}, \dots, \mathbf{c_k}$ com $n$ posições e um inteiro $e$, encontrar uma \textit{copy-number tree} $T^*$ de custo mínimo com $k$ folhas rotuladas por $\mathbf{c_1}, \dots, \mathbf{c_k}$, tal que $y_{i,s} \leq e$ para todo vértice $v_i$ e posição $s$.
-\end{definition}
+\end{problema}
 
 \input{figures/cnt_example}
 
-\begin{example}
+\begin{exemplo}
 
 Considere a árvore da Figura \ref{fig:cnt_example}, com $n = 4$ posições e folhas $[2,1,0,2]$, $[3,1,1,2]$ e $[4,4,2,2]$. A partir da raiz diploide, uma deleção das posições 2 e 3 leva ao ancestral $[2,1,1,2]$, que então dá origem a duas folhas: uma por uma deleção da posição 3, que a zera, e outra por uma amplificação da posição 1. A outra folha da raiz é obtida por uma amplificação de duas cópias das posições 1 e 2, com custo 2. O custo da árvore é, portanto, $\Delta(T) = 1 + 1 + 1 + 2 = 5$.
 
-\end{example}
+\end{exemplo}
 
 \input{figures/wlog}
 
@@ -277,9 +213,9 @@ Note que o CNT é um problema de grande parcimônia. O CN3 é relacionado, mas n
 
 A NP-dificuldade do CNT é provada por redução do \textit{Maximum Parsimony Phylogeny} (MPP), um problema de grande parcimônia sobre vetores binários.
 
-\begin{definition}[MPP]
+\begin{problema}[MPP]
 Dados vetores binários $\mathbf{b_1}, \dots, \mathbf{b_k}$ de tamanho $n$ e um inteiro $h$, determinar se existe uma árvore binária cheia $T$ com $k$ folhas rotuladas por $\mathbf{b_1}, \dots, \mathbf{b_k}$, raiz rotulada por $(0, \dots, 0)$, e cuja soma das distâncias de Hamming entre os vetores de cada aresta, $\Delta(T)$, é no máximo $h$.
-\end{definition}
+\end{problema}
 
 O MPP é NP-completo \cite{Foulds1982}. A construção usada por El-Kebir \textit{et al.} \cite{ElKebir2016} é a seguinte. Toma-se $e = 2$ e $k + 1$ perfis com $n + (n-1)nk$ posições, onde
 
@@ -296,9 +232,9 @@ com $\phi(1) = 1$ e $\phi(0) = 2$ nas chamadas posições verdadeiras, e $\Omega
     \label{fig:paper_fig_2}
 \end{figure}
 
-\begin{theorem}
+\begin{teorema}
 O CNT é NP-difícil \cite{ElKebir2016}.
-\end{theorem}
+\end{teorema}
 
 \begin{proof}
 Na ida (MPP $\Rightarrow$ CNT), dada $T$ com $\Delta(T) \leq h$, constrói-se $T'$ cuja raiz $(2, \dots, 2)$ tem dois filhos: a folha $\mathbf{c_{k+1}}$, com custo 0, e $\phi(0, \dots, 0)$ com os muros, com custo $W$, já que cada 1 dos muros exige sua própria deleção. Cada vértice $\mathbf{b_i}$ de $T$ vira $\phi(\mathbf{b_i})$ em $T'$, e cada troca de bit vira um evento sobre uma única posição verdadeira: $0 \to 1$ é uma deleção e $1 \to 0$ é uma amplificação. Logo, $\Delta(T') = \Delta(T) + W \leq h + W$.
@@ -337,11 +273,11 @@ No passo (3), a raiz da subárvore com as folhas do MPP é decodificada como a r
 
 \input{figures/gap_root}
 
-\begin{example}
+\begin{exemplo}
 
 Considere $\mathbf{b_1} = 1000$ e $\mathbf{b_2} = 1001$ (Figura \ref{fig:gap_root}). No MPP original, a raiz $0000$ deve ter $\mathbf{b_1}$ e $\mathbf{b_2}$ como filhos, com custo $1 + 2 = 3$. Já o CNT admite a árvore em que a raiz tem como filhos $\mathbf{c_3}$, com custo 0, e $\phi(1000)$ com os muros, com custo $W + 1$, que por sua vez tem como filhos $\mathbf{c_1}$ e $\mathbf{c_2}$, com custos 0 e 1, totalizando $W + 2$. Com $h = 2$, o CNT admite $T'$ com $\Delta(T') = W + 2 \leq h + W$, mas o MPP não admite $T$ com $\Delta(T) \leq h$.
 
-\end{example}
+\end{exemplo}
 
 A correção é reduzir de uma variante do MPP em que a raiz pode ter um único filho, o que equivale a incluir uma folha $(0, \dots, 0)$, espelhando $\mathbf{c_{k+1}}$. Assim, a raiz da subárvore é decodificada como o único filho da raiz do MPP, e os custos voltam a diferir exatamente por $W$: na Figura \ref{fig:gap_root}, o MPP com a correção custa 2. Essa variante segue NP-completa, pois corresponde ao problema de Foulds e Graham \cite{Foulds1982}, que busca uma árvore não enraizada de custo mínimo contendo os vetores dados, aqui $\mathbf{b_1}, \dots, \mathbf{b_k}$ e $(0, \dots, 0)$.
 
@@ -351,11 +287,11 @@ Pela definição, $\Omega_j = 2$ se $j$ é ímpar e $1$ caso contrário. Com $|\
 
 \input{figures/gap_parity}
 
-\begin{example}
+\begin{exemplo}
 
 Considere $\mathbf{b_1} = \mathbf{b_2} = 1111$, com $n = 4$, $k = 2$, $nk = 8$ e $W = 12$ (Figura \ref{fig:gap_parity}). Mesmo com a correção anterior, o MPP custa 4. Já no CNT, criar $\phi(1111)$ com os muros a partir de $(2, \dots, 2)$ custa 13 deleções, uma por bloco de posições com valor 1: a primeira posição verdadeira forma um bloco sozinha, e as outras três se juntam ao último 1 do muro anterior. Assim, o CNT custa $W + 1$, e com $h = 1$ admite $T'$ com $\Delta(T') = W + 1 \leq h + W$, mas o MPP não admite $T$ com $\Delta(T) \leq h$.
 
-\end{example}
+\end{exemplo}
 
 A correção é usar muros de tamanho ímpar, que começam e terminam em 2, como de fato aparece na Figura \ref{fig:paper_fig_2}, com $W$ igual ao número de 1s nos muros. Assim, toda posição verdadeira com valor 1 fica entre dois 2s e exige sua própria deleção.
 
@@ -462,11 +398,6 @@ A prova de NP-dificuldade do CNT foi revisada, e foram identificadas duas lacuna
 
 A dificuldade do MPP vem da escolha da topologia, uma vez que, fixada a topologia, cada posição pode ser resolvida rapidamente. Por isso, a redução não diz nada sobre a pequena parcimônia do CNT, cuja complexidade segue em aberto. Próximos passos para este trabalho incluem determinar se a pequena parcimônia do CNT é NP-difícil, implementar a formulação de programação linear inteira do CNT, fixando a topologia para obter uma solução exata de comparação, e buscar algoritmos aproximados, parametrizados ou heurísticos para o CNT. Uma possível abordagem para a pequena parcimônia vem da observação de que, entre perfis sem zeros, a distância CNT coincide com a do ZCNT, que se decompõe por pares de posições vizinhas.
 
-\clearpage
 \bibliography{references}
-
-\newpage
-\renewcommand{\listfigurename}{APÊNDICE A - Lista de ilustrações}
-\listoffigures
 
 \end{document}
